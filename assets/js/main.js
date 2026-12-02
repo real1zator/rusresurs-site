@@ -236,14 +236,18 @@
       form.dataset.mode = opts.mode || 'order';
       $$('.field', form).forEach((f) => f.classList.remove('has-error'));
     }
-    if (success) success.hidden = true;
+    if (success) {
+      success.hidden = true;
+      $('[data-draft-text]', success).value = '';
+      $('[data-draft-note]', success).textContent = '';
+    }
     const banner = $('[data-order-summary]', modal);
     if (banner) banner.remove();
 
     if (opts.mode === 'vacancy') {
       if (titleEl) titleEl.textContent = 'Отклик на вакансию';
       if (kickerEl) kickerEl.textContent = 'Работа в «РусРесурс»';
-      if (leadEl) leadEl.textContent = 'Перезвоним, уточним опыт и график, пригласим на оформление.';
+      if (leadEl) leadEl.textContent = 'Заполните черновик отклика, чтобы сохранить контакт и сообщить о себе.';
       setFieldVisible('company', false);
       setFieldVisible('profession', false);
       setFieldVisible('people', false);
@@ -258,9 +262,9 @@
         if (comment) comment.value = '';
       }
     } else {
-      if (titleEl) titleEl.textContent = opts.title || 'Рассчитаем смену и перезвоним';
+      if (titleEl) titleEl.textContent = opts.title || 'Запросить персонал';
       if (kickerEl) kickerEl.textContent = 'Заявка на персонал';
-      if (leadEl) leadEl.textContent = 'Ответим в рабочее время, в течение 15 минут. Если смена нужна срочно — позвоните: +7 (4012) 00-00-00.';
+      if (leadEl) leadEl.textContent = 'Укажите профессию, численность и график. Форма подготовит текст, который можно скопировать.';
       setFieldVisible('company', true);
       setFieldVisible('profession', true);
       setFieldVisible('people', true);
@@ -280,8 +284,7 @@
     if (typeof modal.showModal === 'function') modal.showModal();
     else modal.setAttribute('open', '');
     document.body.classList.add('modal-open');
-    const firstInput = form && form.querySelector('input[name="name"]');
-    if (firstInput) setTimeout(() => firstInput.focus({ preventScroll: true }), 80);
+    $('[data-close]', modal)?.focus({ preventScroll: true });
   }
 
   function closeOrder() {
@@ -299,7 +302,10 @@
     modal.addEventListener('click', (e) => {
       if (e.target === modal) closeOrder();
     });
-    modal.addEventListener('close', () => document.body.classList.remove('modal-open'));
+    modal.addEventListener('close', () => {
+      document.body.classList.remove('modal-open');
+      lastFocus.el?.focus({ preventScroll: true });
+    });
     modal.addEventListener('cancel', () => document.body.classList.remove('modal-open'));
   }
 
@@ -353,7 +359,19 @@
   const bindOrderForm = (f) => {
     const scope = f.closest('.modal__box') || f.parentElement;
     const successEl = scope ? scope.querySelector('[data-success]') : null;
-    const summaryEl = scope ? scope.querySelector('[data-success-text]') : null;
+    const draft = successEl?.querySelector('[data-draft-text]');
+    const note = successEl?.querySelector('[data-draft-note]');
+    successEl?.querySelector('[data-copy-draft]')?.addEventListener('click', async () => {
+      if (!draft || !note) return;
+      try {
+        await navigator.clipboard.writeText(draft.value);
+        note.textContent = 'Текст скопирован.';
+      } catch {
+        draft.focus();
+        draft.select();
+        note.textContent = 'Текст выделен. Скопируйте его вручную.';
+      }
+    });
 
     f.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -376,17 +394,24 @@
       if (firstInvalid) firstInvalid.focus({ preventScroll: true });
       if (!ok) return;
 
-      const mode = f.dataset.mode || 'order';
-      if (summaryEl) {
-        summaryEl.textContent = mode === 'vacancy'
-          ? 'Перезвоним в рабочее время, уточним опыт и пригласим на оформление.'
-          : 'Перезвоним в рабочее время и уточним детали: объект, график и дату старта.';
+      if (!successEl || !draft) return;
+      const fields = new FormData(f);
+      const lines = [
+        f.dataset.mode === 'vacancy' ? 'Отклик на вакансию' : 'Запрос на персонал',
+        scope?.querySelector('[data-order-summary]')?.textContent,
+      ];
+      for (const [key, label] of Object.entries({
+        name: 'Имя', phone: 'Телефон', company: 'Компания',
+        profession: 'Профессия', people: 'Человек', comment: 'Комментарий',
+      })) {
+        const input = f.elements.namedItem(key);
+        const value = String(fields.get(key) || '').trim();
+        if (value && !input?.closest('[hidden]')) lines.push(label + ': ' + value);
       }
+      draft.value = lines.filter(Boolean).join('\n');
       f.hidden = true;
-      if (successEl) {
-        successEl.hidden = false;
-        successEl.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
-      }
+      successEl.hidden = false;
+      draft.focus({ preventScroll: true });
     });
 
     f.addEventListener('input', (e) => {
