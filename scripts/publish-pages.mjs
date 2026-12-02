@@ -45,13 +45,21 @@ try {
   run(['init', '-b', 'gh-pages']);
   run(['config', 'user.name', name]);
   run(['config', 'user.email', email]);
+  run(['remote', 'add', 'origin', remote]);
+  const published = git(['ls-remote', '--heads', remote, 'refs/heads/gh-pages']);
+  if (published) {
+    run(['fetch', '--depth=1', 'origin', 'gh-pages']);
+    run(['update-ref', 'refs/heads/gh-pages', 'FETCH_HEAD']);
+  }
   run(['add', '-A']);
   run(['commit', '-m', 'Сборка сайта для GitHub Pages']);
-  run(['remote', 'add', 'origin', remote]);
-  run(['push', '-f', 'origin', 'HEAD:gh-pages']);
+  run(['push', 'origin', 'HEAD:gh-pages']);
 
   console.log('\nГотово. GitHub Pages обновится в течение минуты:');
   console.log('https://real1zator.github.io/rusresurs-site/');
 } finally {
-  fs.rmSync(tmp, { recursive: true, force: true });
+  const publishedPath = fs.realpathSync(tmp);
+  if (path.dirname(publishedPath) === fs.realpathSync(os.tmpdir()) && path.basename(publishedPath).startsWith('rr-pages-')) {
+    fs.rmSync(publishedPath, { recursive: true, force: true });
+  }
 }

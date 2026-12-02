@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { buildPwa } from './scripts/build-pwa.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -196,9 +197,11 @@ const orderModal = () => `
     <button class="modal__close" type="button" data-close aria-label="Закрыть">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 1l16 16M17 1L1 17" stroke="currentColor" stroke-width="1.5"/></svg>
     </button>
+    <div class="order-intro">
     <p class="modal__kicker" data-modal-kicker>Заявка на персонал</p>
-    <h2 class="modal__title" id="order-modal-title" data-modal-title>Рассчитаем смену и перезвоним</h2>
-    <p class="modal__lead" data-modal-lead>Ответим в рабочее время, в течение 15 минут. Если смена нужна срочно — позвоните: ${site.phoneDisplay}.</p>
+    <h2 class="modal__title" id="order-modal-title" data-modal-title>Запросить персонал</h2>
+    <p class="modal__lead" data-modal-lead>Соберите данные о смене. Готовый текст можно скопировать.</p>
+    </div>
     <form class="form" data-form="order" novalidate>
       <div class="form__row form__row--2">
         <label class="field">
@@ -236,20 +239,21 @@ const orderModal = () => `
       </label>
       <label class="check">
         <input type="checkbox" name="consent" required>
-        <span>Согласен на обработку персональных данных и принимаю <a href="privacy.html" target="_blank" rel="noopener">политику конфиденциальности</a></span>
+        <span>Понимаю, что форма готовит черновик в браузере</span>
       </label>
       <div class="form__actions">
-        <button class="btn btn--copper" type="submit">Отправить заявку</button>
-        <a class="form__phone" href="tel:${site.phoneHref}">${site.phoneDisplay}</a>
+        <button class="btn btn--copper" type="submit">Подготовить черновик</button>
+
       </div>
     </form>
     <div class="form-success" data-success hidden role="status" aria-live="polite">
-      <p class="form-success__mark">Заявка принята</p>
-      <p class="form-success__text" data-success-text>Перезвоним в рабочее время и уточним детали.</p>
+      <p class="form-success__mark">Черновик готов</p>
+      <p class="form-success__text" data-success-text>Данные остались в этой вкладке.</p>
+      <textarea class="field__input" data-draft-text aria-label="Текст черновика" readonly rows="6"></textarea>
       <div class="form-success__actions">
-        <a class="btn btn--copper" href="tel:${site.phoneHref}">Позвонить сейчас</a>
-        <a class="btn btn--ghost" href="${site.whatsapp}" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <button class="btn btn--copper" type="button" data-copy-draft>Скопировать текст</button>
       </div>
+      <p data-draft-note role="status"></p>
     </div>
   </div>
 </dialog>`;
@@ -322,8 +326,8 @@ const pages = [
   {
     file: 'index.html', layout: 'index.html',
     title: 'РусРесурс — рабочий персонал в Калининграде по договору',
-    desc: 'Аутсорсинг и аутстаффинг рабочего персонала в Калининграде: грузчики, разнорабочие, комплектовщики, операторы линий. Смена от 24 часов, договор, документы, замена.',
-    nav: 'home', bodyClass: 'page-home', og: 'hero-main.jpg', jsonld: true,
+    desc: 'Аутсорсинг и аутстаффинг рабочего персонала в Калининграде: грузчики, разнорабочие, комплектовщики, операторы линий. Расчёт смены, подбор профессий и сравнение форматов работы.',
+    nav: 'home', bodyClass: 'page-home', og: 'hero-portrait.jpg', jsonld: true,
   },
   {
     file: 'services.html', layout: 'services.html',
@@ -429,6 +433,7 @@ const tokenMap = {
   '{{BLOG_ALL}}': blogCards(articles.length, true),
   '{{BLOG_FILTERS}}': blogFilters(),
   '{{ORDER_MODAL}}': '',
+  '{{SHIFT_HERO}}': read('layout/shift-hero.html').trim(),
 };
 
 const layoutTemplate = read('layout/base.html');
@@ -517,6 +522,8 @@ for (const f of fs.readdirSync(path.join(src, 'img'))) {
     fs.copyFileSync(path.join(src, 'img', f), path.join(dist, 'assets', 'img', f));
   }
 }
+
+buildPwa(src, dist, [...pages.map(page => page.file), ...articles.map(article => 'blog-' + article.slug + '.html')]);
 
 /* sitemap + robots */
 const urls = pages.filter((p) => p.file !== '404.html').map((p) => `  <url><loc>${site.url}/${p.file === 'index.html' ? '' : p.file}</loc><changefreq>monthly</changefreq><priority>${p.file === 'index.html' ? '1.0' : '0.7'}</priority></url>`);
