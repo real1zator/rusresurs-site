@@ -457,7 +457,7 @@ function renderLayout({ title, desc, file, bodyClass, og, content, jsonldFlag })
     .replaceAll('{{ORDER_MODAL}}', orderModal())
     .replaceAll('{{CONTENT}}', content)
     .replaceAll('{{EXTRA_SCRIPTS}}', '')
-    .replaceAll('{{PRELOAD}}', '<link rel="preload" href="assets/fonts/GolosText-400-cyrillic-2.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/Oranienbaum-400-cyrillic-6.woff2" as="font" type="font/woff2" crossorigin>');
+    .replaceAll('{{PRELOAD}}', '<link rel="preload" href="assets/fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/oswald-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>');
 
   const ld = jsonldFlag ? `<script type="application/ld+json">${jsonld}</script>` : '';
   html = html.replace('{{JSONLD}}', ld);

@@ -11,8 +11,8 @@ export function buildPwa(src, dist, routes) {
     start_url: './',
     scope: './',
     display: 'standalone',
-    background_color: '#101e2b',
-    theme_color: '#101e2b',
+    background_color: '#0b0a08',
+    theme_color: '#0b0a08',
     icons: [192, 512].map(size => ({ src: 'assets/img/icon-' + size + '.png', sizes: size + 'x' + size, type: 'image/png' })),
   };
   manifest.icons.push({ src: 'assets/img/icon-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' });

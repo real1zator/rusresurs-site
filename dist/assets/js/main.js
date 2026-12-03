@@ -8,13 +8,18 @@
 
   /* ---------- header ---------- */
   const head = $('[data-site-head]');
+  const persistentOrder = $('.persistent-order');
   let lastStuck = false;
   const onScroll = () => {
-    if (!head) return;
-    const stuck = window.scrollY > 12;
-    if (stuck !== lastStuck) {
-      head.classList.toggle('is-stuck', stuck);
-      lastStuck = stuck;
+    if (head) {
+      const stuck = window.scrollY > 12;
+      if (stuck !== lastStuck) {
+        head.classList.toggle('is-stuck', stuck);
+        lastStuck = stuck;
+      }
+    }
+    if (persistentOrder) {
+      persistentOrder.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.72);
     }
   };
   onScroll();
