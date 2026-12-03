@@ -1,7 +1,6 @@
 /* Ink and copper palette, with a compact shared header. */
 :root { --header-h: 83px; }
 .site-head.is-stuck .header__in { min-height: var(--header-h); }
-.header__request { display: none; }
 .shift-hero {
   position: relative;
   isolation: isolate;
@@ -112,17 +111,6 @@
 .footer__demo { margin: 0; padding-block: 14px; color: #d0d5da; font-size: 13px; }
 @media (max-width: 760px) {
   :root { --header-h: 76px; }
-  .header__request {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 8px 13px;
-    border-radius: 999px;
-    border: 1px solid #e8a26b90;
-    background: transparent;
-    color: #ffdab7;
-    font: 600 13px var(--font-body);
-  }
   .page-home #services .svc-row { padding: 12px; }
   html { scroll-behavior: auto; overscroll-behavior-x: none; }
   .main { overflow-x: clip; }
@@ -144,4 +132,49 @@
   .shift-hero__links span { margin-top: 0; font-size: 12px; }
   .page-home .main > .section { padding-block: 44px; }
   .modal__box { padding: 22px 18px; }
+}
+
+/* One persistent action uses the dock on narrow screens and floats on desktop. */
+.persistent-order.btn { display: none; }
+@media (min-width: 1025px) {
+  .persistent-order.btn {
+    position: fixed;
+    right: clamp(24px, 3vw, 46px);
+    bottom: 24px;
+    z-index: 45;
+    display: inline-flex;
+    min-height: 48px;
+    background: #e8a26b;
+    color: #17212b;
+    border-color: #e8a26b;
+    box-shadow: 0 8px 24px #101e2b3d;
+  }
+  .persistent-order.btn:hover { background: #f6bc90; }
+  .footer { padding-bottom: max(80px, 5vw); }
+}
+@media (max-width: 1024px) {
+  .tabbar { animation: none; }
+  .tabbar button.tabbar__item--cta {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    min-width: 0;
+  }
+  .tabbar button .tabbar__cta-inner { color: #fffaf0; }
+}
+.action-prompt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding-block: 25px;
+  border-block: 1px solid #a85a2b47;
+}
+.action-prompt h2 { font-size: clamp(28px, 3vw, 42px); }
+.action-prompt p { margin: 8px 0 0; color: var(--steel); font-size: 15px; }
+.action-prompt__buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 760px) {
+  .action-prompt { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+  .action-prompt__buttons .btn { padding-inline: 14px; min-height: 44px; font-size: 13px; }
 }
