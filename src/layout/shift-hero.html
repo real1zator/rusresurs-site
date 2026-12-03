@@ -22,13 +22,13 @@
       <div><dt>20 000+</dt><dd>выходов на объекты</dd></div>
     </dl>
 
-    <div class="shift-console" data-console aria-label="Интерактивная схема смены">
+    <div class="shift-console" data-console aria-label="Интерактивный контур запуска смены">
       <div class="shift-console__head">
-        <p>Схема объекта</p>
-        <span><i></i>смена 08:00–20:00</span>
+        <p>Контур запуска</p>
+        <span><i></i>менеджер на связи</span>
       </div>
       <div class="shift-console__scene">
-        <svg class="shift-console__plan" viewBox="0 0 640 470" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Схема рабочих постов на складе">
+        <svg class="shift-console__plan shift-console__plan--desktop" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Технологичная схема запуска рабочей смены">
           <defs>
             <pattern id="console-grid" width="32" height="32" patternUnits="userSpaceOnUse">
               <path d="M32 0H0v32" fill="none" stroke="rgba(238,231,218,.055)" stroke-width="1"/>
@@ -37,51 +37,153 @@
               <stop offset="0" stop-color="#f0b447"/>
               <stop offset="1" stop-color="#c7652d"/>
             </linearGradient>
+            <marker id="console-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0L10 5L0 10Z" fill="rgba(240,180,71,.72)"/>
+            </marker>
           </defs>
-          <rect width="640" height="470" fill="url(#console-grid)"/>
-          <g class="plan-racks">
-            <rect x="58" y="86" width="124" height="164" rx="2"/>
-            <path d="M58 140h124M58 195h124M98 86v164M142 86v164"/>
-            <rect x="448" y="76" width="132" height="190" rx="2"/>
-            <path d="M448 132h132M448 194h132M492 76v190M536 76v190"/>
+
+          <rect width="640" height="400" fill="url(#console-grid)"/>
+
+          <g class="plan-circuit">
+            <path class="plan-route plan-route--soft" d="M320 150V84"/>
+            <path class="plan-route plan-route--soft" d="M320 168L130 106"/>
+            <path class="plan-route plan-route--soft" d="M320 168L510 106"/>
+            <path class="plan-route plan-route--soft" d="M320 232L510 294"/>
+            <path class="plan-route plan-route--soft" d="M320 232L130 294"/>
+            <path class="plan-route plan-route--soft" marker-end="url(#console-arrow)" d="M107 294V106"/>
           </g>
-          <g class="plan-equipment">
-            <rect x="232" y="112" width="142" height="82" rx="3"/>
-            <path d="M250 135h106M250 153h82M250 171h96"/>
-            <rect x="226" y="286" width="178" height="60" rx="3"/>
-            <path d="M244 316h142"/>
+
+          <path class="plan-route" d="M192 74L235 52L405 52L448 74L533 74L533 326L192 326"/>
+          <path class="plan-flow" d="M192 74L235 52L405 52L448 74L533 74L533 326L192 326"/>
+
+          <g class="plan-node">
+            <rect x="22" y="42" width="170" height="64" rx="2"/>
+            <path d="M22 66H65M149 42v20"/>
+            <text class="plan-node-title" x="60" y="70">Условия</text>
+            <text class="plan-node-sub" x="60" y="92">объём · сроки</text>
           </g>
-          <path class="plan-route plan-route--soft" d="M88 360V286h138v74"/>
-          <path class="plan-route plan-route--soft" d="M552 360v-94H404v94"/>
-          <path class="plan-route" d="M88 360h464"/>
-          <path class="plan-route" d="M226 316H88"/>
-          <path class="plan-route" d="M404 316h148"/>
-          <path class="plan-flow" d="M88 360h464"/>
-          <g class="plan-dock">
-            <rect x="36" y="334" width="52" height="52"/>
-            <path d="M36 360h52"/>
-            <rect x="552" y="334" width="52" height="52"/>
-            <path d="M552 360h52"/>
+          <g class="plan-node">
+            <rect x="235" y="20" width="170" height="64" rx="2"/>
+            <path d="M235 44H278M362 20v20"/>
+            <text class="plan-node-title" x="273" y="48">Договор</text>
+            <text class="plan-node-sub" x="273" y="70">SLA · ставка</text>
+          </g>
+          <g class="plan-node">
+            <rect x="448" y="42" width="170" height="64" rx="2"/>
+            <path d="M448 66H491M575 42v20"/>
+            <text class="plan-node-title" x="486" y="70">Люди</text>
+            <text class="plan-node-sub" x="486" y="92">веттинг · резерв</text>
+          </g>
+          <g class="plan-node">
+            <rect x="448" y="294" width="170" height="64" rx="2"/>
+            <path d="M448 318H491M575 294v20"/>
+            <text class="plan-node-title" x="486" y="322">Контроль</text>
+            <text class="plan-node-sub" x="486" y="344">табель · замены</text>
+          </g>
+          <g class="plan-node">
+            <rect x="22" y="294" width="170" height="64" rx="2"/>
+            <path d="M22 318H65M149 294v20"/>
+            <text class="plan-node-title" x="60" y="322">Результат</text>
+            <text class="plan-node-sub" x="60" y="344">акт · оплата</text>
+          </g>
+
+          <g class="plan-core">
+            <rect x="228" y="150" width="184" height="100" rx="2"/>
+            <path d="M228 176h-28M228 224h-28M412 176h28M412 224h28"/>
+            <path class="plan-core-scan" d="M246 236H394"/>
+            <text class="plan-core-kicker" x="320" y="174" text-anchor="middle">RR · control</text>
+            <text class="plan-core-title" x="320" y="204" text-anchor="middle">Менеджер</text>
+            <text class="plan-core-sub" x="320" y="226" text-anchor="middle">выход · замены · табель</text>
+            <circle cx="248" cy="162" r="3"/>
+            <circle cx="392" cy="162" r="3"/>
           </g>
         </svg>
 
-        <span class="shift-worker shift-worker--one" aria-hidden="true"></span>
-        <span class="shift-worker shift-worker--two" aria-hidden="true"></span>
-        <span class="shift-worker shift-worker--three" aria-hidden="true"></span>
+        <svg class="shift-console__plan shift-console__plan--mobile" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          <defs>
+            <pattern id="console-grid-mobile" width="32" height="32" patternUnits="userSpaceOnUse">
+              <path d="M32 0H0v32" fill="none" stroke="rgba(238,231,218,.055)" stroke-width="1"/>
+            </pattern>
+            <linearGradient id="console-amber-mobile" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f0b447"/>
+              <stop offset="1" stop-color="#c7652d"/>
+            </linearGradient>
+            <marker id="console-arrow-mobile" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0L10 5L0 10Z" fill="rgba(240,180,71,.72)"/>
+            </marker>
+          </defs>
 
-        <button class="station is-active" type="button" style="--x:13%;--y:76%" aria-label="Пост 01: Приёмка" data-kicker="Пост 01 · входной контроль" data-title="Приёмка" data-text="Грузчики и кладовщик встречают фуру, сверяют количество и сразу фиксируют расхождения." data-crew="3–6 человек" data-rate="грузчик · от 400 ₽/час"><span>01</span></button>
-        <button class="station" type="button" style="--x:42%;--y:67%" aria-label="Пост 02: Сборка заказов" data-kicker="Пост 02 · комплектация" data-title="Сборка заказов" data-text="Комплектовщики работают по ТСД или накладной, менеджер следит за темпом и ошибками." data-crew="4–12 человек" data-rate="комплектовщик · от 430 ₽/час"><span>02</span></button>
-        <button class="station" type="button" style="--x:48%;--y:32%" aria-label="Пост 03: Линия" data-kicker="Пост 03 · производство" data-title="Линия" data-text="Операторы линии и упаковщики держат ритм производства, замены выводятся без остановки участка." data-crew="5–15 человек" data-rate="оператор · от 450 ₽/час"><span>03</span></button>
-        <button class="station" type="button" style="--x:87%;--y:76%" aria-label="Пост 04: Погрузка" data-kicker="Пост 04 · отгрузка" data-title="Погрузка" data-text="Бригада закрывает док, водитель погрузчика ставит паллеты, старший смены подписывает табель." data-crew="3–8 человек" data-rate="водитель погрузчика · от 550 ₽/час"><span>04</span></button>
-        <button class="station station--control" type="button" style="--x:73%;--y:22%" aria-label="Пост 05: Менеджер объекта" data-kicker="Пост 05 · управление" data-title="Менеджер объекта" data-text="Один человек отвечает за выход, дисциплину, замены и документы. Заказчику не нужно собирать смену вручную." data-crew="1 менеджер + резерв" data-rate="включено в ставку"><span>05</span></button>
+          <rect width="640" height="400" fill="url(#console-grid-mobile)"/>
+
+          <g class="plan-circuit">
+            <path class="plan-route plan-route--soft" d="M42 42V338"/>
+            <path class="plan-route plan-route--soft" d="M42 42H86M42 116H86M42 190H86M42 264H86M42 338H86"/>
+            <path class="plan-route plan-route--soft" d="M516 42H560M516 116H560M516 190H560M516 264H560M516 338H560"/>
+            <path class="plan-route plan-route--soft" marker-end="url(#console-arrow-mobile)" d="M560 338C612 292 612 88 560 42"/>
+          </g>
+          <path class="plan-mobile-flow" d="M42 42V338"/>
+          <path class="plan-mobile-flow plan-mobile-flow--bus" d="M560 42V338"/>
+
+          <g class="plan-node plan-node--mobile">
+            <rect x="86" y="14" width="430" height="56" rx="2"/>
+            <path d="M86 34h22M494 14v18"/>
+            <text class="plan-node-title" x="112" y="39">Условия</text>
+            <text class="plan-node-sub" x="112" y="61">объём · сроки · ставка</text>
+            <text class="plan-node-status" x="494" y="42" text-anchor="end">brief</text>
+          </g>
+          <g class="plan-node plan-node--mobile">
+            <rect x="86" y="88" width="430" height="56" rx="2"/>
+            <path d="M86 108h22M494 88v18"/>
+            <text class="plan-node-title" x="112" y="113">Договор</text>
+            <text class="plan-node-sub" x="112" y="135">SLA · ответственность</text>
+            <text class="plan-node-status" x="494" y="116" text-anchor="end">contract</text>
+          </g>
+          <g class="plan-node plan-node--mobile">
+            <rect x="86" y="162" width="430" height="56" rx="2"/>
+            <path d="M86 182h22M494 162v18"/>
+            <text class="plan-node-title" x="112" y="187">Люди</text>
+            <text class="plan-node-sub" x="112" y="209">веттинг · основа · резерв</text>
+            <text class="plan-node-status" x="494" y="190" text-anchor="end">crew</text>
+          </g>
+          <g class="plan-node plan-node--mobile">
+            <rect x="86" y="236" width="430" height="56" rx="2"/>
+            <path d="M86 256h22M494 236v18"/>
+            <text class="plan-node-title" x="112" y="261">Контроль</text>
+            <text class="plan-node-sub" x="112" y="283">выход · табель · замены</text>
+            <text class="plan-node-status" x="494" y="264" text-anchor="end">control</text>
+          </g>
+          <g class="plan-node plan-node--mobile">
+            <rect x="86" y="310" width="430" height="56" rx="2"/>
+            <path d="M86 330h22M494 310v18"/>
+            <text class="plan-node-title" x="112" y="335">Результат</text>
+            <text class="plan-node-sub" x="112" y="357">акт · оплата по факту</text>
+            <text class="plan-node-status" x="494" y="338" text-anchor="end">close</text>
+          </g>
+
+          <g class="plan-core plan-core--mobile">
+            <rect x="524" y="122" width="96" height="156" rx="2"/>
+            <path d="M524 152h-8M524 200h-8M524 248h-8"/>
+            <text class="plan-core-kicker" x="571" y="151" text-anchor="middle">RR</text>
+            <text class="plan-core-title" x="571" y="179" text-anchor="middle">Control</text>
+            <text class="plan-core-sub" x="571" y="204" text-anchor="middle">менеджер</text>
+            <text class="plan-core-sub" x="571" y="228" text-anchor="middle">24/7</text>
+            <circle cx="571" cy="256" r="4"/>
+          </g>
+        </svg>
+
+        <button class="station station--step-1 is-active" type="button" style="--x:4.7%;--y:18.5%" aria-label="Этап 01: Обговариваем условия" data-kicker="Этап 01 · бриф и расчёт" data-title="Условия" data-text="Фиксируем объём работ, посты, график, ставку и критерии результата до старта смены." data-crew="15 минут на бриф" data-rate="расчёт до договора"><span>01</span></button>
+        <button class="station station--step-2" type="button" style="--x:38%;--y:13%" aria-label="Этап 02: Заключаем договор" data-kicker="Этап 02 · документы и ответственность" data-title="Договор" data-text="Закрепляем ответственность, SLA по заменам, порядок табеля, актов и оплаты." data-crew="юридическое оформление" data-rate="прозрачная ставка"><span>02</span></button>
+        <button class="station station--step-3" type="button" style="--x:71.2%;--y:18.5%" aria-label="Этап 03: Выводим людей" data-kicker="Этап 03 · подбор и резерв" data-title="Люди" data-text="Подбираем проверенных работников, собираем основной состав и резерв на случай замен." data-crew="основа + резерв" data-rate="от 400 ₽/час"><span>03</span></button>
+        <button class="station station--step-4" type="button" style="--x:71.2%;--y:81.5%" aria-label="Этап 04: Менеджер контролирует выход" data-kicker="Этап 04 · управление сменой" data-title="Контроль" data-text="Менеджер встречает людей, следит за дисциплиной, табелем и сразу закрывает замены." data-crew="менеджер объекта" data-rate="замены без остановки"><span>04</span></button>
+        <button class="station station--step-5 station--control" type="button" style="--x:4.7%;--y:81.5%" aria-label="Этап 05: Все довольны" data-kicker="Этап 05 · закрытие смены" data-title="Результат" data-text="Смена закрыта: табель и акты подтверждены, оплата только за фактически отработанные часы." data-crew="табель · акты" data-rate="оплата по факту"><span>05</span></button>
       </div>
       <div class="shift-console__readout" aria-live="polite">
-        <p class="shift-console__kicker" data-station-kicker>Пост 01 · входной контроль</p>
-        <h2 data-station-title>Приёмка</h2>
-        <p data-station-text>Грузчики и кладовщик встречают фуру, сверяют количество и сразу фиксируют расхождения.</p>
+        <p class="shift-console__kicker" data-station-kicker>Этап 01 · бриф и расчёт</p>
+        <h2 data-station-title>Условия</h2>
+        <p data-station-text>Фиксируем объём работ, посты, график, ставку и критерии результата до старта смены.</p>
         <div class="shift-console__meta">
-          <span data-station-crew>3–6 человек</span>
-          <span data-station-rate>грузчик · от 400 ₽/час</span>
+          <span data-station-crew>15 минут на бриф</span>
+          <span data-station-rate>расчёт до договора</span>
         </div>
       </div>
     </div>

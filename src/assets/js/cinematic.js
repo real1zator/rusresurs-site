@@ -38,82 +38,126 @@
 
   const magneticScroll = () => {
     const mobileSnap = window.matchMedia('(max-width: 760px) and (pointer: coarse)');
-    if (!document.body.classList.contains('page-home') || !mobileSnap.matches) return;
+    if (reduced || !document.body.classList.contains('page-home') || !mobileSnap.matches) return;
 
-    const blocks = Array.from(document.querySelectorAll('.main > section'));
-    if (blocks.length < 2) return;
+    const snapSelector = [
+      '.shift-hero__copy',
+      '.shift-console',
+      '.shift-hero__metrics',
+      '.shift-hero__links',
+      '.sec-head',
+      '.split__aside',
+      '.svc-row',
+      '.action-prompt',
+      '.ind-tile',
+      '.prof-card',
+      '.value-item',
+      '.step',
+      '.case-card',
+      '.rev-card',
+      '.post-card',
+      '.calc',
+      '.cta-band',
+      '.footer',
+    ].join(',');
+    const snapElements = Array.from(document.querySelectorAll(snapSelector))
+      .filter((el) => !el.closest('dialog, [hidden], .nav, .tabbar'))
+      .filter((el) => el.getClientRects().length);
+    if (snapElements.length < 2) return;
 
     let tracking = false;
-    let pending = false;
+    let triggered = false;
     let animating = false;
     let scrollToken = 0;
-    let snapTimer = 0;
+    let animationFrame = 0;
+    let activeCorrection = null;
     let startClientY = 0;
     let startScrollY = 0;
-    let lastTouchDelta = 0;
 
     const stopAnimation = () => {
       scrollToken += 1;
+      activeCorrection = null;
+      cancelAnimationFrame(animationFrame);
       if (animating) window.scrollTo({ top: window.scrollY, behavior: 'auto' });
       animating = false;
     };
 
-    const pointFor = (block, index) => {
-      if (index === 0) return 0;
+    const pointFor = (el) => {
+      if (!el) return 0;
       const head = document.querySelector('.site-head');
-      const offset = head ? Math.max(0, head.getBoundingClientRect().height - 8) : 0;
-      const top = block.getBoundingClientRect().top + window.scrollY;
+      const offset = head ? Math.max(0, head.getBoundingClientRect().height - 10) : 0;
+      const top = el.getBoundingClientRect().top + window.scrollY;
       return Math.max(0, Math.round(top - offset));
     };
 
-    const snapPoints = () => blocks
-      .map((block, index) => ({ block, top: pointFor(block, index) }))
-      .sort((a, b) => a.top - b.top);
+    const snapPoints = () => {
+      const points = [{ el: null, top: 0 }];
+      snapElements.forEach((el) => points.push({ el, top: pointFor(el) }));
+      points.sort((a, b) => a.top - b.top);
+      return points.reduce((unique, point) => {
+        const last = unique[unique.length - 1];
+        if (!last || point.top - last.top > 72) unique.push(point);
+        return unique;
+      }, []);
+    };
 
     const animateTo = (targetBlock) => {
       stopAnimation();
       const token = ++scrollToken;
-      const targetIndex = blocks.indexOf(targetBlock);
-      const resolveTarget = () => pointFor(targetBlock, targetIndex);
-      if (Math.abs(resolveTarget() - window.scrollY) < 10) return;
+      const resolveTarget = () => pointFor(targetBlock);
+      const start = window.scrollY;
+      if (Math.abs(resolveTarget() - start) < 10) return;
 
       animating = true;
-      window.scrollTo({ top: resolveTarget(), behavior: 'smooth' });
+      const duration = 520;
+      const started = performance.now();
+      const easeOut = (p) => 1 - Math.pow(1 - p, 4);
 
-      window.setTimeout(() => {
-        if (token !== scrollToken || tracking) return;
-        if (Math.abs(resolveTarget() - window.scrollY) > 28) {
-          window.scrollTo({ top: resolveTarget(), behavior: 'smooth' });
+      const finish = () => {
+        window.scrollTo({ top: resolveTarget(), behavior: 'auto' });
+        animating = false;
+        activeCorrection = null;
+      };
+
+      const step = (now) => {
+        if (token !== scrollToken) return;
+        const progress = Math.min(1, (now - started) / duration);
+        const target = resolveTarget();
+        window.scrollTo({ top: Math.round(start + (target - start) * easeOut(progress)), behavior: 'auto' });
+        if (progress < 1) {
+          animationFrame = requestAnimationFrame(step);
+        } else {
+          finish();
         }
-      }, 650);
+      };
 
+      activeCorrection = () => {
+        if (token !== scrollToken) return;
+        if (!animating && Math.abs(resolveTarget() - window.scrollY) > 4) {
+          window.scrollTo({ top: resolveTarget(), behavior: tracking ? 'auto' : 'smooth' });
+        }
+      };
+
+      animationFrame = requestAnimationFrame(step);
+      window.setTimeout(activeCorrection, 700);
       window.setTimeout(() => {
-        if (token === scrollToken) animating = false;
-      }, 950);
+        if (token === scrollToken && animating) finish();
+      }, 900);
     };
 
-    const completeSnap = () => {
-      if (!pending || tracking) return;
-      pending = false;
-
-      const scrollDelta = window.scrollY - startScrollY;
-      const direction = Math.abs(scrollDelta) > 4
-        ? Math.sign(scrollDelta)
-        : (lastTouchDelta < 0 ? 1 : -1);
+    const findTarget = (origin, direction) => {
       const points = snapPoints();
-      const target = direction > 0
-        ? points.find((point) => point.top > startScrollY + 24)
-        : points.slice().reverse().find((point) => point.top < startScrollY - 24);
-
-      if (!target) return;
-      if (direction > 0 && window.scrollY > target.top + 90) return;
-      if (direction < 0 && window.scrollY < target.top - 90) return;
-      animateTo(target.block);
+      return direction > 0
+        ? points.find((point) => point.top > origin + 18)
+        : points.slice().reverse().find((point) => point.top < origin - 18);
     };
 
-    const scheduleSnap = () => {
-      clearTimeout(snapTimer);
-      snapTimer = setTimeout(completeSnap, 125);
+    const beginSnap = (event, direction) => {
+      const target = findTarget(startScrollY, direction);
+      if (!target) return;
+      triggered = true;
+      if (event.cancelable) event.preventDefault();
+      animateTo(target.el);
     };
 
     window.addEventListener('touchstart', (event) => {
@@ -122,49 +166,36 @@
       if (document.body.classList.contains('nav-open')) return;
 
       stopAnimation();
-      clearTimeout(snapTimer);
       tracking = true;
-      pending = false;
+      triggered = false;
       startClientY = event.touches[0].clientY;
       startScrollY = window.scrollY;
-      lastTouchDelta = 0;
     }, { passive: true });
 
     window.addEventListener('touchmove', (event) => {
       if (!tracking || event.touches.length !== 1) return;
-      lastTouchDelta = event.touches[0].clientY - startClientY;
-    }, { passive: true });
-
-    window.addEventListener('touchend', (event) => {
-      if (!tracking) return;
-      tracking = false;
-      if (event.changedTouches.length) {
-        lastTouchDelta = event.changedTouches[0].clientY - startClientY;
+      const movement = startClientY - event.touches[0].clientY;
+      if (!triggered && Math.abs(movement) >= 32) {
+        beginSnap(event, movement > 0 ? 1 : -1);
       }
+      if (triggered && event.cancelable) event.preventDefault();
+    }, { passive: false });
 
-      const distance = Math.abs(lastTouchDelta);
-      const freeScrollDistance = Math.min(260, window.innerHeight * 0.34);
-      if (distance < 18 || distance > freeScrollDistance) return;
-
-      pending = true;
-      scheduleSnap();
+    window.addEventListener('touchend', () => {
+      tracking = false;
+      triggered = false;
+      if (activeCorrection) window.setTimeout(activeCorrection, 90);
     }, { passive: true });
 
     window.addEventListener('touchcancel', () => {
       tracking = false;
-      pending = false;
-      clearTimeout(snapTimer);
-    }, { passive: true });
-
-    window.addEventListener('scroll', () => {
-      if (!animating && pending && !tracking) scheduleSnap();
+      triggered = false;
     }, { passive: true });
 
     window.addEventListener('resize', () => {
       if (!mobileSnap.matches) {
-        pending = false;
         tracking = false;
-        clearTimeout(snapTimer);
+        triggered = false;
         stopAnimation();
       }
     });

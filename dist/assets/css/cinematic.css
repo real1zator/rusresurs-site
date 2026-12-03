@@ -578,7 +578,7 @@ h3, h4 {
 
 .shift-console__scene {
   position: relative;
-  aspect-ratio: 640 / 470;
+  aspect-ratio: 640 / 400;
   min-height: 290px;
   overflow: hidden;
 }
@@ -605,6 +605,124 @@ h3, h4 {
 .plan-equipment rect,
 .plan-equipment path {
   stroke: rgba(240, 180, 71, 0.35);
+}
+
+.plan-node rect {
+  fill: rgba(11, 10, 8, 0.72);
+  stroke: rgba(240, 180, 71, 0.42);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+
+.plan-node path {
+  fill: none;
+  stroke: rgba(240, 180, 71, 0.28);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.plan-node-title {
+  fill: var(--paper);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.plan-node-sub {
+  fill: rgba(236, 229, 215, 0.62);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 550;
+  letter-spacing: 0.015em;
+}
+
+.plan-core rect {
+  fill: rgba(15, 13, 10, 0.88);
+  stroke: rgba(240, 180, 71, 0.58);
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 18px rgba(240, 180, 71, 0.14));
+}
+
+.plan-core path {
+  fill: none;
+  stroke: rgba(240, 180, 71, 0.34);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+
+.plan-core circle {
+  fill: var(--copper-2);
+  filter: drop-shadow(0 0 7px rgba(240, 180, 71, 0.85));
+}
+
+.plan-core-scan {
+  stroke: url(#console-amber) !important;
+  stroke-width: 3 !important;
+  stroke-dasharray: 16 14;
+  animation: conveyorRun 1.7s linear infinite;
+}
+
+.plan-core-kicker {
+  fill: var(--copper-2);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.plan-core-title {
+  fill: var(--paper);
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.plan-core-sub {
+  fill: rgba(236, 229, 215, 0.66);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.shift-console__plan--mobile {
+  display: none;
+}
+
+.plan-mobile-flow {
+  fill: none;
+  stroke: url(#console-amber-mobile);
+  stroke-width: 3;
+  stroke-dasharray: 18 16;
+  stroke-linecap: square;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 7px rgba(240, 180, 71, 0.52));
+  animation: conveyorRun 1.7s linear infinite;
+}
+
+.plan-mobile-flow--bus {
+  stroke-width: 2;
+  opacity: 0.72;
+}
+
+.plan-node-status {
+  fill: rgba(240, 180, 71, 0.66);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.plan-core--mobile .plan-core-title {
+  font-size: 18px;
+  letter-spacing: 0.055em;
 }
 
 .plan-route {
@@ -1475,6 +1593,20 @@ body.page-home #industries {
     font-size: 15.5px;
   }
 
+  .shift-console__plan--desktop {
+    display: none;
+  }
+
+  .shift-console__plan--mobile {
+    display: block;
+  }
+
+  .station--step-1 { left: 6.6% !important; top: 10.5% !important; }
+  .station--step-2 { left: 6.6% !important; top: 29% !important; }
+  .station--step-3 { left: 6.6% !important; top: 47.5% !important; }
+  .station--step-4 { left: 6.6% !important; top: 66% !important; }
+  .station--step-5 { left: 6.6% !important; top: 84.5% !important; }
+
   .sec-head__title {
     font-size: clamp(34px, 10vw, 48px);
   }
@@ -1489,7 +1621,7 @@ body.page-home #industries {
   }
 
   .shift-hero--console .shift-hero__grid {
-    gap: 18px;
+    gap: 12px;
   }
 
   .shift-hero--console .shift-hero__copy {
@@ -1562,7 +1694,7 @@ body.page-home #industries {
 
   .shift-console__scene {
     aspect-ratio: auto;
-    height: clamp(180px, 29svh, 235px);
+    height: clamp(210px, 30svh, 240px);
     min-height: 0;
   }
 
@@ -1578,13 +1710,17 @@ body.page-home #industries {
     padding: 12px 13px;
   }
 
+  .shift-console__kicker {
+    font-size: 10.5px;
+  }
+
   .shift-console__readout h2 {
-    font-size: 22px;
+    font-size: 25px;
   }
 
   .shift-console__readout > p:not(.shift-console__kicker) {
-    font-size: 11px;
-    line-height: 1.38;
+    font-size: 12.5px;
+    line-height: 1.4;
   }
 
   .shift-console__meta {
@@ -1594,7 +1730,7 @@ body.page-home #industries {
 
   .shift-console__meta span {
     padding: 5px 6px;
-    font-size: 9px;
+    font-size: 9.5px;
   }
 
   .shift-hero--console .shift-hero__links {
