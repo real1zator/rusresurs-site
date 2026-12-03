@@ -186,6 +186,7 @@
 .page-home #services .svc-row__title { font-size: clamp(30px, 3.2vw, 48px); }
 .page-home #services .svc-row__desc { font-size: 16px; color: #435361; }
 .page-home #services .svc-row__media { border-radius: 8px; }
+.page-home #services .svc-row__media::before { content: none; }
 .page-home #services .svc-row__media img { filter: saturate(.88); border-radius: 0; }
 .page-home #services .svc-row__more {
   color: #8c4520;
@@ -230,4 +231,20 @@
   .page-home #services .svc-row { padding: 14px; gap: 14px; }
   .page-home #services .svc-row__media { aspect-ratio: 16 / 9; }
   .page-home #services .sec-head { margin-bottom: 25px; }
+}
+
+/* Keep the fixed chrome cheap to composite while the page scrolls. */
+.page-home .section--dark::before,
+.page-home .section--dark::after,
+.page-home .cta-band::before,
+.page-home .cta-band::after,
+.page-home .ring::after,
+.page-home .cta-band__seal { animation: none; }
+@media (max-width: 1024px) {
+  .site-head.is-stuck, .tabbar {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .tabbar { background: #101e2b; }
+  .page-home .site-head:not(.is-stuck) { background: #101e2bf0; }
 }
