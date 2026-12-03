@@ -46,56 +46,50 @@
     let tracking = false;
     let pending = false;
     let animating = false;
-    let animationFrame = 0;
+    let scrollToken = 0;
     let snapTimer = 0;
     let startClientY = 0;
     let startScrollY = 0;
     let lastTouchDelta = 0;
 
-    const restoreScrollBehavior = () => {
-      document.documentElement.style.scrollBehavior = '';
-    };
-
     const stopAnimation = () => {
-      if (!animating) return;
+      scrollToken += 1;
+      if (animating) window.scrollTo({ top: window.scrollY, behavior: 'auto' });
       animating = false;
-      cancelAnimationFrame(animationFrame);
-      restoreScrollBehavior();
     };
 
-    const snapPoints = () => {
+    const pointFor = (block, index) => {
+      if (index === 0) return 0;
       const head = document.querySelector('.site-head');
       const offset = head ? Math.max(0, head.getBoundingClientRect().height - 8) : 0;
-      return blocks.map((block, index) => {
-        const top = block.getBoundingClientRect().top + window.scrollY;
-        return index === 0 ? 0 : Math.max(0, Math.round(top - offset));
-      }).sort((a, b) => a - b);
+      const top = block.getBoundingClientRect().top + window.scrollY;
+      return Math.max(0, Math.round(top - offset));
     };
 
-    const animateTo = (target) => {
+    const snapPoints = () => blocks
+      .map((block, index) => ({ block, top: pointFor(block, index) }))
+      .sort((a, b) => a.top - b.top);
+
+    const animateTo = (targetBlock) => {
       stopAnimation();
-      const start = window.scrollY;
-      const distance = target - start;
-      if (Math.abs(distance) < 10) return;
+      const token = ++scrollToken;
+      const targetIndex = blocks.indexOf(targetBlock);
+      const resolveTarget = () => pointFor(targetBlock, targetIndex);
+      if (Math.abs(resolveTarget() - window.scrollY) < 10) return;
 
       animating = true;
-      document.documentElement.style.scrollBehavior = 'auto';
-      const duration = Math.min(860, Math.max(430, Math.abs(distance) * 0.48));
-      const started = performance.now();
-      const easeOut = (p) => 1 - Math.pow(1 - p, 4);
+      window.scrollTo({ top: resolveTarget(), behavior: 'smooth' });
 
-      const step = (now) => {
-        if (!animating) return;
-        const progress = Math.min(1, (now - started) / duration);
-        window.scrollTo(0, Math.round(start + distance * easeOut(progress)));
-        if (progress < 1) {
-          animationFrame = requestAnimationFrame(step);
-        } else {
-          animating = false;
-          restoreScrollBehavior();
+      window.setTimeout(() => {
+        if (token !== scrollToken || tracking) return;
+        if (Math.abs(resolveTarget() - window.scrollY) > 28) {
+          window.scrollTo({ top: resolveTarget(), behavior: 'smooth' });
         }
-      };
-      animationFrame = requestAnimationFrame(step);
+      }, 650);
+
+      window.setTimeout(() => {
+        if (token === scrollToken) animating = false;
+      }, 950);
     };
 
     const completeSnap = () => {
@@ -108,13 +102,13 @@
         : (lastTouchDelta < 0 ? 1 : -1);
       const points = snapPoints();
       const target = direction > 0
-        ? points.find((point) => point > startScrollY + 24)
-        : points.slice().reverse().find((point) => point < startScrollY - 24);
+        ? points.find((point) => point.top > startScrollY + 24)
+        : points.slice().reverse().find((point) => point.top < startScrollY - 24);
 
-      if (typeof target !== 'number') return;
-      if (direction > 0 && window.scrollY > target + 90) return;
-      if (direction < 0 && window.scrollY < target - 90) return;
-      animateTo(target);
+      if (!target) return;
+      if (direction > 0 && window.scrollY > target.top + 90) return;
+      if (direction < 0 && window.scrollY < target.top - 90) return;
+      animateTo(target.block);
     };
 
     const scheduleSnap = () => {
