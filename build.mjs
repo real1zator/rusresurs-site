@@ -327,7 +327,7 @@ const pages = [
     file: 'index.html', layout: 'index.html',
     title: 'РусРесурс — рабочий персонал в Калининграде по договору',
     desc: 'Аутсорсинг и аутстаффинг рабочего персонала в Калининграде: грузчики, разнорабочие, комплектовщики, операторы линий. Расчёт смены, подбор профессий и сравнение форматов работы.',
-    nav: 'home', bodyClass: 'page-home', og: 'hero-portrait.jpg', jsonld: true,
+    nav: 'home', bodyClass: 'page-home', og: 'warehouse-hero.webp', jsonld: true,
   },
   {
     file: 'services.html', layout: 'services.html',
