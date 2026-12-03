@@ -117,7 +117,8 @@
   }
 
   /* ---------- counters ---------- */
-  const fmt = (n) => new Intl.NumberFormat('ru-RU').format(n).replace(/\u00A0/g, ' ');
+  const numberFormat = new Intl.NumberFormat('ru-RU');
+  const fmt = (n) => numberFormat.format(n).replace(/\u00A0/g, ' ');
   const counters = $$('[data-count]');
   if (counters.length && !reduced) {
     const run = (el) => {
@@ -170,7 +171,16 @@
     };
     track.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
-    update();
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        update();
+        observer.disconnect();
+      });
+      observer.observe(slider);
+    } else {
+      update();
+    }
   });
 
   /* ---------- filters ---------- */

@@ -3,11 +3,11 @@
   'use strict';
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) return;
+  if (reduce || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
   /* ---------- мягкий параллакс фотографий ---------- */
   const media = Array.from(document.querySelectorAll(
-    '.media-split__media img, .svc-row__media img, .case-card__media img, .post-card__media img, .article-cover img'
+    '.media-split__media img, body:not(.page-home) .svc-row__media img, .case-card__media img, .post-card__media img, .article-cover img'
   ));
 
   if (media.length) {

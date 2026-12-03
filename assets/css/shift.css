@@ -178,3 +178,56 @@
   .action-prompt { grid-template-columns: minmax(0, 1fr); gap: 15px; }
   .action-prompt__buttons .btn { padding-inline: 14px; min-height: 44px; font-size: 13px; }
 }
+
+/* Service cards share one frame and keep their links visible on touch. */
+.page-home #services { border-top: 3px solid #ac653b; }
+.page-home #services .svc-list { border: 0; gap: 16px; }
+.page-home #services .svc-row { border-radius: 12px; }
+.page-home #services .svc-row__title { font-size: clamp(30px, 3.2vw, 48px); }
+.page-home #services .svc-row__desc { font-size: 16px; color: #435361; }
+.page-home #services .svc-row__media { border-radius: 8px; }
+.page-home #services .svc-row__media img { filter: saturate(.88); border-radius: 0; }
+.page-home #services .svc-row__more {
+  color: #8c4520;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  font-size: 15px;
+  font-weight: 650;
+}
+.page-home #services .svc-row:focus-visible { outline-offset: 3px; }
+.page-home .site-head::after,
+.page-home .brand__mark::after,
+.page-home .tabbar__cta-inner,
+.page-home .tabbar__cta-inner::after {
+  animation: none;
+}
+.page-home.modal-open .site-head { background: #101e2b; }
+@media (min-width: 761px) {
+  .page-home #services .svc-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
+    grid-template-areas: 'copy photo' 'link photo';
+    align-content: center;
+    row-gap: 12px;
+  }
+  .page-home #services .svc-row__body { grid-area: copy; align-self: end; }
+  .page-home #services .svc-row__media { grid-area: photo; }
+  .page-home #services .svc-row__more { grid-area: link; align-self: start; }
+}
+@media (max-width: 760px) {
+  .shift-hero__media img {
+    position: absolute;
+    inset: auto 0 0;
+    height: 63%;
+    object-position: 58% center;
+    mask-image: linear-gradient(180deg, transparent, #000 27%);
+  }
+  .shift-hero__media::after {
+    background: linear-gradient(180deg, #101e2b 0%, #101e2ba6 42%, #101e2b18 60%, #101e2b 96%);
+  }
+  .shift-hero .btn--outline-light { background: #101e2be8; }
+  .shift-hero__links { border-color: #b0bec780; }
+  .shift-hero__links a { min-height: 44px; }
+  .page-home #services .svc-row { padding: 14px; gap: 14px; }
+  .page-home #services .svc-row__media { aspect-ratio: 16 / 9; }
+  .page-home #services .sec-head { margin-bottom: 25px; }
+}

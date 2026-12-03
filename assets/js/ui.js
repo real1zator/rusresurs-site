@@ -1,4 +1,4 @@
-﻿/* РусРесурс — микро-взаимодействия: плавная смена страниц, «пилюля» в нижней панели */
+/* РусРесурс — микро-взаимодействия: плавная смена страниц, «пилюля» в нижней панели */
 (function () {
   'use strict';
 
@@ -43,7 +43,7 @@
 
   /* ---------- «проявление» фотографий при появлении ---------- */
   const imgs = Array.from(document.querySelectorAll(
-    '.svc-row__media img, .ind-tile img, .post-card__media img, .case-card__media img, .media-split__media img'
+    'body:not(.page-home) .svc-row__media img, body:not(.page-home) .ind-tile img, .post-card__media img, .case-card__media img, .media-split__media img'
   ));
   if (imgs.length && 'IntersectionObserver' in window && !reduce) {
     imgs.forEach((img) => img.classList.add('img-reveal'));
