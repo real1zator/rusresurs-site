@@ -29,8 +29,8 @@
     bar.querySelectorAll('.tabbar__item').forEach((item) => {
       item.addEventListener('click', (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+        if (item.matches('button')) return;
         moveTo(item, true);
-        if (item.classList.contains('tabbar__item--cta')) return;
         e.preventDefault();
         const href = item.getAttribute('href');
         setTimeout(() => { window.location.href = href; }, 190);

@@ -229,7 +229,7 @@
   function openOrder(opts) {
     if (!modal) return;
     opts = opts || {};
-    lastFocus.el = document.activeElement;
+    lastFocus.el = opts.trigger || document.activeElement;
     if (form) {
       form.hidden = false;
       form.reset();
@@ -324,7 +324,7 @@
   $$('[data-open-order]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      openOrder({ title: btn.dataset.title || '', comment: btn.dataset.comment || '' });
+      openOrder({ trigger: btn, title: btn.dataset.title || '', comment: btn.dataset.comment || '' });
     });
   });
 
