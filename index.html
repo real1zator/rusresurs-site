@@ -13,15 +13,16 @@
 <meta property="og:description" content="Аутсорсинг и аутстаффинг рабочего персонала в Калининграде: грузчики, разнорабочие, комплектовщики, операторы линий. Расчёт смены, подбор профессий и сравнение форматов работы.">
 <meta property="og:image" content="https://real1zator.github.io/rusresurs-site/assets/img/warehouse-hero.webp">
 <meta property="og:url" content="https://real1zator.github.io/rusresurs-site/">
-<meta name="theme-color" content="#0B1B2D">
+<meta name="theme-color" content="#0B0A08">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-192.png">
-<link rel="preload" href="assets/fonts/GolosText-400-cyrillic-2.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/Oranienbaum-400-cyrillic-6.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/oswald-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/main.css">
 <link rel="stylesheet" href="assets/css/shift.css">
 <link rel="stylesheet" href="assets/css/actions.css">
+<link rel="stylesheet" href="assets/css/cinematic.css">
 <link rel="manifest" href="manifest.webmanifest">
 <noscript><style>[data-reveal]{opacity:1;transform:none}.hero__media img{animation:none}</style></noscript>
 <script type="application/ld+json">{
@@ -106,21 +107,93 @@
 
 </div>
 <main id="main" class="main">
-<section class="shift-hero" id="top" aria-labelledby="shift-title">
+<section class="shift-hero shift-hero--console" id="top" aria-labelledby="shift-title" data-shift-console>
   <picture class="shift-hero__media" aria-hidden="true">
     <source media="(max-width: 760px)" srcset="assets/img/warehouse-hero-compact.webp">
     <img src="assets/img/warehouse-hero.webp" alt="" width="1920" height="1280" fetchpriority="high" decoding="async">
   </picture>
+  <div class="shift-hero__texture" aria-hidden="true"></div>
+
   <div class="wrap shift-hero__grid">
-    <div class="shift-hero__copy">
-      <p class="shift-hero__region">Калининград и область</p>
-      <h1 id="shift-title">Рабочий персонал<br>на вашу смену</h1>
-      <p class="shift-hero__lead">Подбираем персонал для складов, производств и строительных объектов. Работаем в формате аутсорсинга и аутстаффинга.</p>
+    <div class="shift-hero__copy" data-hero-copy>
+      <p class="shift-hero__region"><span></span>Калининград и область · с 2018 года</p>
+      <h1 id="shift-title"><span class="h1-line">Рабочая смена</span> <span class="h1-line h1-line--accent">под контролем</span></h1>
+      <p class="shift-hero__lead">Выводим проверенных людей на склады, производства и стройки. Оформление, табель, замены и дисциплина — на «РусРесурс».</p>
       <div class="shift-hero__actions">
         <a class="btn btn--copper" href="prices.html#calc">Рассчитать смену</a>
         <button class="btn btn--outline-light" type="button" data-open-order>Запросить персонал</button>
       </div>
+      <dl class="shift-hero__metrics" aria-label="Ключевые показатели">
+        <div><dt>от 24 ч</dt><dd>запуск типовой смены</dd></div>
+        <div><dt>600+</dt><dd>человек в штате</dd></div>
+        <div><dt>20 000+</dt><dd>выходов на объекты</dd></div>
+      </dl>
     </div>
+
+    <div class="shift-console" data-console aria-label="Интерактивная схема смены">
+      <div class="shift-console__head">
+        <p>Схема объекта</p>
+        <span><i></i>смена 08:00–20:00</span>
+      </div>
+      <div class="shift-console__scene">
+        <svg class="shift-console__plan" viewBox="0 0 640 470" role="img" aria-label="Схема рабочих постов на складе">
+          <defs>
+            <pattern id="console-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+              <path d="M32 0H0v32" fill="none" stroke="rgba(238,231,218,.055)" stroke-width="1"/>
+            </pattern>
+            <linearGradient id="console-amber" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f0b447"/>
+              <stop offset="1" stop-color="#c7652d"/>
+            </linearGradient>
+          </defs>
+          <rect width="640" height="470" fill="url(#console-grid)"/>
+          <g class="plan-racks">
+            <rect x="58" y="86" width="124" height="164" rx="2"/>
+            <path d="M58 140h124M58 195h124M98 86v164M142 86v164"/>
+            <rect x="448" y="76" width="132" height="190" rx="2"/>
+            <path d="M448 132h132M448 194h132M492 76v190M536 76v190"/>
+          </g>
+          <g class="plan-equipment">
+            <rect x="232" y="112" width="142" height="82" rx="3"/>
+            <path d="M250 135h106M250 153h82M250 171h96"/>
+            <rect x="226" y="286" width="178" height="60" rx="3"/>
+            <path d="M244 316h142"/>
+          </g>
+          <path class="plan-route plan-route--soft" d="M88 360V286h138v74"/>
+          <path class="plan-route plan-route--soft" d="M552 360v-94H404v94"/>
+          <path class="plan-route" d="M88 360h464"/>
+          <path class="plan-route" d="M226 316H88"/>
+          <path class="plan-route" d="M404 316h148"/>
+          <path class="plan-flow" d="M88 360h464"/>
+          <g class="plan-dock">
+            <rect x="36" y="334" width="52" height="52"/>
+            <path d="M36 360h52"/>
+            <rect x="552" y="334" width="52" height="52"/>
+            <path d="M552 360h52"/>
+          </g>
+        </svg>
+
+        <span class="shift-worker shift-worker--one" aria-hidden="true"></span>
+        <span class="shift-worker shift-worker--two" aria-hidden="true"></span>
+        <span class="shift-worker shift-worker--three" aria-hidden="true"></span>
+
+        <button class="station is-active" type="button" style="--x:13%;--y:76%" aria-label="Пост 01: Приёмка" data-kicker="Пост 01 · входной контроль" data-title="Приёмка" data-text="Грузчики и кладовщик встречают фуру, сверяют количество и сразу фиксируют расхождения." data-crew="3–6 человек" data-rate="грузчик · от 400 ₽/час"><span>01</span></button>
+        <button class="station" type="button" style="--x:42%;--y:67%" aria-label="Пост 02: Сборка заказов" data-kicker="Пост 02 · комплектация" data-title="Сборка заказов" data-text="Комплектовщики работают по ТСД или накладной, менеджер следит за темпом и ошибками." data-crew="4–12 человек" data-rate="комплектовщик · от 430 ₽/час"><span>02</span></button>
+        <button class="station" type="button" style="--x:48%;--y:32%" aria-label="Пост 03: Линия" data-kicker="Пост 03 · производство" data-title="Линия" data-text="Операторы линии и упаковщики держат ритм производства, замены выводятся без остановки участка." data-crew="5–15 человек" data-rate="оператор · от 450 ₽/час"><span>03</span></button>
+        <button class="station" type="button" style="--x:87%;--y:76%" aria-label="Пост 04: Погрузка" data-kicker="Пост 04 · отгрузка" data-title="Погрузка" data-text="Бригада закрывает док, водитель погрузчика ставит паллеты, старший смены подписывает табель." data-crew="3–8 человек" data-rate="водитель погрузчика · от 550 ₽/час"><span>04</span></button>
+        <button class="station station--control" type="button" style="--x:73%;--y:22%" aria-label="Пост 05: Менеджер объекта" data-kicker="Пост 05 · управление" data-title="Менеджер объекта" data-text="Один человек отвечает за выход, дисциплину, замены и документы. Заказчику не нужно собирать смену вручную." data-crew="1 менеджер + резерв" data-rate="включено в ставку"><span>05</span></button>
+      </div>
+      <div class="shift-console__readout" aria-live="polite">
+        <p class="shift-console__kicker" data-station-kicker>Пост 01 · входной контроль</p>
+        <h2 data-station-title>Приёмка</h2>
+        <p data-station-text>Грузчики и кладовщик встречают фуру, сверяют количество и сразу фиксируют расхождения.</p>
+        <div class="shift-console__meta">
+          <span data-station-crew>3–6 человек</span>
+          <span data-station-rate>грузчик · от 400 ₽/час</span>
+        </div>
+      </div>
+    </div>
+
     <nav class="shift-hero__links" aria-label="Подобрать персонал по задаче">
       <a href="outsourcing.html"><strong>Аутсорсинг</strong><span>Передать участок работ</span></a>
       <a href="outstaffing.html"><strong>Аутстаффинг</strong><span>Усилить свою смену</span></a>
@@ -149,7 +222,7 @@
           <p class="svc-row__desc">Берём участок работ целиком. Вы принимаете результат по акту.</p>
           <ul class="tags svc-row__tags"><li>Смена 8/12 ч</li><li>Свой менеджер</li><li>Оплата по факту</li></ul>
         </div>
-        <div class="svc-row__media"><img src="assets/img/service-outsourcing-560.webp" srcset="assets/img/service-outsourcing-560.webp 560w, assets/img/service-outsourcing-960.webp 960w" sizes="(max-width: 760px) 90vw, 40vw" alt="Двое рабочих переносят коробки на складе" loading="lazy" decoding="async"></div>
+        <div class="svc-row__media"><img src="assets/img/service-outsourcing-560.webp" srcset="assets/img/service-outsourcing-560.webp 560w, assets/img/service-outsourcing-960.webp 960w" sizes="(max-width: 760px) 90vw, 40vw" alt="Двое рабочих переносят коробки на складе" loading="eager" decoding="async"></div>
         <span class="svc-row__more">Об аутсорсинге</span>
       </a>
 
@@ -474,7 +547,7 @@
 
 <article class="case-card">
   <figure class="case-card__media">
-    <img src="assets/img/case-2-560.webp" srcset="assets/img/case-2-560.webp 560w, assets/img/case-2-960.webp 960w" sizes="(max-width: 760px) 90vw, 31vw" alt="" loading="lazy" decoding="async">
+    <img src="assets/img/blog-agro-560.webp" srcset="assets/img/blog-agro-560.webp 560w, assets/img/blog-agro-960.webp 960w" sizes="(max-width: 760px) 90vw, 31vw" alt="" loading="lazy" decoding="async">
     <span class="case-card__period">3 недели</span>
   </figure>
   <div class="case-card__body">
@@ -963,6 +1036,9 @@
 <script src="assets/js/calculator.js" defer></script>
 <script src="assets/js/motion.js" defer></script>
 <script src="assets/js/ui.js" defer></script>
+<script src="assets/js/vendor/gsap.min.js" defer></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/js/cinematic.js" defer></script>
 <script src="assets/js/pwa.js" defer></script>
 </body>
 </html>
