@@ -498,19 +498,6 @@
     }, { passive: true });
   });
 
-  /* ---------- лёгкое магнитное притяжение кнопок ---------- */
-  if (!reduced && window.matchMedia('(hover: hover)').matches) {
-    $$('.btn--copper').forEach((btn) => {
-      btn.addEventListener('pointermove', (e) => {
-        const r = btn.getBoundingClientRect();
-        const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
-        const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
-        btn.style.transform = 'translate(' + (dx * 4).toFixed(2) + 'px,' + (dy * 3 - 2).toFixed(2) + 'px)';
-      }, { passive: true });
-      btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
-    });
-  }
-
   /* ---------- бегущая строка: гарантируем бесшовность ---------- */
   $$('[data-ticker]').forEach((track) => {
     const rows = $$('.ticker__row', track);

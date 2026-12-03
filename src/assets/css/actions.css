@@ -1,0 +1,73 @@
+/* Short interaction feedback shared by actions, filters and navigation. */
+:root {
+  --action-motion: 190ms;
+  --action-ease: cubic-bezier(.2, .75, .25, 1);
+}
+:is(button, .btn, .acc__btn, .tabbar__item, .shift-hero__links a) {
+  transition:
+    translate var(--action-motion) var(--action-ease),
+    scale var(--action-motion) var(--action-ease),
+    background-color var(--action-motion) ease,
+    border-color var(--action-motion) ease,
+    color var(--action-motion) ease,
+    box-shadow var(--action-motion) ease;
+}
+:is(.btn, .tabbar__item):is(:hover, :active) { transform: none; }
+:is(button, .btn, .acc__btn, .tabbar__item, .shift-hero__links a):focus-visible {
+  outline: 2px solid #a35429;
+  outline-offset: 3px;
+}
+:is(.site-head, .shift-hero, .tabbar, .cta-band) :is(button, .btn, a):focus-visible {
+  outline-color: #ffcb99;
+}
+:is(.btn, .tabbar__item--cta) svg,
+:is(.slider-btn, .modal__close, .nav__toggle) svg {
+  transition: translate var(--action-motion) var(--action-ease), rotate var(--action-motion) var(--action-ease);
+}
+.tabbar__cta-inner {
+  transition: background-color var(--action-motion) ease, box-shadow var(--action-motion) ease;
+}
+.tabbar__item--cta .tabbar__cta-inner {
+  background-color: #a45428;
+  background-image: linear-gradient(150deg, #ba6a38, #8b421f);
+}
+.tabbar__item--cta .tabbar__cta-inner::after { animation: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.btn, .chip, .slider-btn, .modal__close):not(:disabled, [aria-disabled="true"]):hover {
+    translate: 0 -2px;
+  }
+  .btn:not(:disabled, [aria-disabled="true"]):hover {
+    box-shadow: 0 7px 16px #0e1c2826;
+  }
+  :is(.slider-btn, .btn) > svg { transform: none; }
+  :is(.slider-btn, .btn):not(:disabled, [aria-disabled="true"]):hover > svg {
+    translate: 2px 0;
+  }
+  .slider-btn[data-prev]:not(:disabled):hover > svg { translate: -2px 0; }
+  .modal__close:hover > svg { rotate: 12deg; }
+  :is(.nav__toggle:not(:disabled), .shift-hero__links a):hover { color: #f0ad79; }
+  .tabbar__item:hover { background-color: #f3efe612; }
+  .tabbar__item--cta:hover .tabbar__cta-inner { box-shadow: 0 0 0 2px #f4ba8a85; }
+}
+:is(button, .btn, .acc__btn, .tabbar__item, .shift-hero__links a):not(:disabled, [aria-disabled="true"]):active {
+  translate: 0 1px;
+  scale: .97;
+  transition-duration: 85ms;
+}
+.btn--copper:focus-visible::after { transform: translateX(130%); }
+@media (hover: none) {
+  .btn--copper:hover::after { transform: translateX(-130%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(button, .btn, .acc__btn, .tabbar__item, .shift-hero__links a),
+  :is(button, .btn, .acc__btn, .tabbar__item) :is(svg, .tabbar__cta-inner),
+  .btn--copper::after {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    translate: none !important;
+    scale: none !important;
+    rotate: none !important;
+  }
+}
