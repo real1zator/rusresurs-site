@@ -65,9 +65,14 @@ const ratesTable = () => `
 </table>
 </div>`;
 
+const cardImage = (image, alt, sizes) => {
+  const name = esc(image.replace(/\.jpg$/i, ''));
+  return `<img src="assets/img/${name}-560.webp" srcset="assets/img/${name}-560.webp 560w, assets/img/${name}-960.webp 960w" sizes="${sizes}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+};
+
 const industryTile = (it, i) => `
 <a class="ind-tile ${i < 2 ? 'ind-tile--wide' : ''}" href="industries.html#${it.id}">
-  <img src="assets/img/${it.img}" alt="${esc(it.title)}" loading="lazy" decoding="async">
+  ${cardImage(it.img, '', i < 2 ? '(max-width: 760px) 90vw, 46vw' : '(max-width: 760px) 90vw, 31vw')}
   <span class="ind-tile__shade"></span>
   <span class="ind-tile__body">
     <span class="ind-tile__kicker">${esc(it.kicker)}</span>
@@ -81,7 +86,7 @@ const industriesGrid = () => industries.map(industryTile).join('\n');
 const caseCard = (c) => `
 <article class="case-card">
   <figure class="case-card__media">
-    <img src="assets/img/${c.img}" alt="${esc(c.title)}" loading="lazy" decoding="async">
+    ${cardImage(c.img, '', '(max-width: 760px) 90vw, 31vw')}
     <span class="case-card__period">${esc(c.period)}</span>
   </figure>
   <div class="case-card__body">
@@ -155,7 +160,7 @@ const blogCard = (a, featured = false) => `
 <article class="post-card${featured ? ' post-card--featured' : ''}" data-item data-cat="${esc(a.category)}" data-search="${esc((a.title + ' ' + a.excerpt + ' ' + a.category).toLowerCase())}">
   <a class="post-card__link" href="blog-${a.slug}.html">
     <figure class="post-card__media">
-      <img src="assets/img/${a.cover}" alt="${esc(a.coverAlt)}" loading="lazy" decoding="async">
+      ${cardImage(a.cover, a.coverAlt, '(max-width: 760px) 90vw, 31vw')}
     </figure>
     <div class="post-card__body">
       <p class="post-card__meta"><span>${esc(a.category)}</span><time datetime="${a.date}">${esc(a.dateLabel)}</time><span>${esc(a.read)}</span></p>

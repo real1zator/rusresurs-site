@@ -32,7 +32,11 @@ self.addEventListener('fetch', event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {
-      return await fetch(request, { cache: 'no-cache' });
+      const response = await fetch(request, { cache: 'no-cache' });
+      if (asset && !url.search && response.ok && response.type === 'basic') {
+        await cache.put(request, response.clone()).catch(() => undefined);
+      }
+      return response;
     } catch (error) {
       const match = await cache.match(url.pathname);
       if (match) return match;
