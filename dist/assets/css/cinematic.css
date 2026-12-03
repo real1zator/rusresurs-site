@@ -388,15 +388,30 @@ h3, h4 {
   z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 0.94fr) minmax(430px, 0.9fr);
-  gap: clamp(28px, 4.8vw, 72px);
+  column-gap: clamp(28px, 4.8vw, 72px);
+  row-gap: 0;
   align-items: center;
   align-content: center;
   width: 100%;
 }
 
 .shift-hero--console .shift-hero__copy {
+  grid-column: 1;
+  grid-row: 1;
   max-width: 680px;
   padding-block: clamp(18px, 3vh, 34px);
+}
+
+.shift-hero--console .shift-hero__metrics {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+}
+
+.shift-hero--console .shift-console {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
 }
 
 .shift-hero__region {
@@ -1416,9 +1431,30 @@ body.page-home #industries {
     gap: 28px;
   }
 
+  .shift-hero--console .shift-hero__copy,
+  .shift-hero--console .shift-hero__metrics,
+  .shift-hero--console .shift-console {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
   .shift-hero--console .shift-hero__copy {
+    order: 1;
     max-width: 760px;
     padding-bottom: 0;
+  }
+
+  .shift-hero--console .shift-console {
+    order: 2;
+  }
+
+  .shift-hero--console .shift-hero__metrics {
+    order: 3;
+    margin-top: 0;
+  }
+
+  .shift-hero--console .shift-hero__links {
+    order: 4;
   }
 
   .shift-console {
@@ -1444,7 +1480,7 @@ body.page-home #industries {
   }
 
   .shift-hero--console {
-    padding-top: calc(var(--header-h) + 8px);
+    padding-top: calc(var(--header-h) + 4px);
   }
 
   .shift-hero--console .shift-hero__media img {
@@ -1452,45 +1488,51 @@ body.page-home #industries {
     opacity: 0.2;
   }
 
+  .shift-hero--console .shift-hero__grid {
+    gap: 18px;
+  }
+
   .shift-hero--console .shift-hero__copy {
-    padding-top: 20px;
+    padding-top: 8px;
   }
 
   .shift-hero__region {
-    margin-bottom: 15px;
+    margin-bottom: 10px;
     font-size: 10px;
   }
 
   .shift-hero--console h1 {
-    font-size: clamp(32px, 9.6vw, 48px);
+    font-size: clamp(30px, 8.9vw, 42px);
     line-height: 0.92;
   }
 
   .shift-hero--console .shift-hero__lead {
-    margin-top: 15px;
-    font-size: 14px;
-    line-height: 1.5;
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.42;
   }
 
   .shift-hero--console .shift-hero__actions {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
-    margin-top: 18px;
+    margin-top: 14px;
   }
 
   .shift-hero--console .shift-hero__actions .btn {
     width: 100%;
-    min-height: 48px;
-    font-size: 12px;
+    min-height: 44px;
+    padding-inline: 8px;
+    font-size: 10.5px;
+    letter-spacing: 0.045em;
   }
 
   .shift-hero__metrics {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-top: 24px;
   }
 
   .shift-hero__metrics div {
+    padding-top: 10px;
     padding-right: 8px;
   }
 
@@ -1499,11 +1541,13 @@ body.page-home #industries {
   }
 
   .shift-hero__metrics dt {
-    font-size: 20px;
+    font-size: 18px;
   }
 
   .shift-hero__metrics dd {
-    font-size: 9px;
+    margin-top: 5px;
+    font-size: 8px;
+    line-height: 1.25;
   }
 
   .shift-console {
@@ -1511,12 +1555,15 @@ body.page-home #industries {
   }
 
   .shift-console__head {
+    min-height: 42px;
     padding-inline: 13px;
     font-size: 9px;
   }
 
   .shift-console__scene {
-    min-height: 235px;
+    aspect-ratio: auto;
+    height: clamp(180px, 29svh, 235px);
+    min-height: 0;
   }
 
   .station {
@@ -1527,15 +1574,27 @@ body.page-home #industries {
 
   .shift-console__readout {
     min-height: 0;
-    padding: 15px 13px;
+    gap: 5px;
+    padding: 12px 13px;
   }
 
   .shift-console__readout h2 {
-    font-size: 25px;
+    font-size: 22px;
   }
 
   .shift-console__readout > p:not(.shift-console__kicker) {
-    font-size: 12px;
+    font-size: 11px;
+    line-height: 1.38;
+  }
+
+  .shift-console__meta {
+    gap: 5px;
+    margin-top: 2px;
+  }
+
+  .shift-console__meta span {
+    padding: 5px 6px;
+    font-size: 9px;
   }
 
   .shift-hero--console .shift-hero__links {
