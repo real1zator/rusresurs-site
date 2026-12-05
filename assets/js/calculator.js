@@ -1,8 +1,7 @@
-/* РусРесурс — сбор смены: состав, график, ориентир по стоимости */
+/* РусРесурс — сбор заявки на смену: состав, график, контакты */
 (function () {
   'use strict';
 
-  const fmt = (n) => new Intl.NumberFormat('ru-RU').format(Math.round(n)).replace(/\u00A0/g, ' ');
   const plural = (n, one, few, many) => {
     const d = n % 10;
     const h = n % 100;
@@ -27,33 +26,27 @@
   document.querySelectorAll('[data-crew-form]').forEach((crew) => {
     const rows = Array.from(crew.querySelectorAll('[data-crew-item]'));
     const chips = Array.from(crew.querySelectorAll('[data-crew-filter]'));
-    let filter = 'hot';
     const { hours, shifts, start, mode } = crew.elements;
     const linesEl = crew.querySelector('[data-crew-lines]');
     const emptyEl = crew.querySelector('[data-crew-empty]');
     const peopleEl = crew.querySelector('[data-crew-people]');
-    const manHoursEl = crew.querySelector('[data-crew-manhours]');
-    const totalEl = crew.querySelector('[data-crew-total]');
+    const countEl = crew.querySelector('[data-crew-count]');
     const errorEl = crew.querySelector('[data-crew-error]');
     if (!rows.length || !hours || !shifts) return;
+    let filter = 'all';
 
     const input = (row) => row.querySelector('[data-qty]');
-    const factor = () => Number(mode?.selectedOptions[0]?.dataset.factor) || 1;
+    const people = (n) => n + ' ' + plural(n, 'человек', 'человека', 'человек');
 
     const values = () => {
-      const h = clamp(hours.value, 8, 1, 24);
-      const s = clamp(shifts.value, 1, 1, 62);
-      const k = factor();
       const picked = rows
-        .map((row) => ({ name: row.dataset.name, rate: Number(row.dataset.rate) || 0, n: clamp(input(row).value, 0, 0, 300) }))
-        .filter((item) => item.n > 0)
-        .map((item) => ({ ...item, perShift: Math.ceil(item.rate * k * item.n * h / 100) * 100 }));
-      const people = picked.reduce((sum, item) => sum + item.n, 0);
-      const perHour = picked.reduce((sum, item) => sum + item.rate * item.n, 0) * k;
+        .map((row) => ({ name: row.dataset.name, n: clamp(input(row).value, 0, 0, 300) }))
+        .filter((item) => item.n > 0);
       return {
-        picked, people, hours: h, shifts: s,
-        manHours: people * h * s,
-        total: Math.ceil(perHour * h * s / 100) * 100,
+        picked,
+        people: picked.reduce((sum, item) => sum + item.n, 0),
+        hours: clamp(hours.value, 8, 1, 24),
+        shifts: clamp(shifts.value, 1, 1, 62),
         start: start?.value || '',
         mode: mode?.value || '',
       };
@@ -62,28 +55,40 @@
     const render = () => {
       const v = values();
       rows.forEach((row) => {
-        const picked = clamp(input(row).value, 0, 0, 300) > 0;
-        row.classList.toggle('is-picked', picked);
-        row.hidden = !(filter === 'all' || filter === row.dataset.cat || (filter === 'hot' && ('hot' in row.dataset || picked)));
+        row.classList.toggle('is-picked', clamp(input(row).value, 0, 0, 300) > 0);
+        row.hidden = !(filter === 'all' || filter === row.dataset.cat);
       });
       linesEl.replaceChildren(...v.picked.map((item) => {
         const li = document.createElement('li');
         const name = document.createElement('b');
         name.textContent = item.name;
         const meta = document.createElement('span');
-        meta.textContent = item.n + ' чел. · от ' + fmt(item.perShift) + ' ₽/смена';
+        meta.textContent = item.n + ' чел.';
         li.append(name, meta);
         return li;
       }));
       emptyEl.hidden = v.people > 0;
-      peopleEl.textContent = fmt(v.people);
-      manHoursEl.textContent = fmt(v.manHours);
-      totalEl.textContent = v.people ? 'от ' + fmt(v.total) + ' ₽' : '—';
-      if (v.people) errorEl.hidden = true;
+      peopleEl.textContent = v.people + ' чел.';
+      countEl.textContent = v.people ? 'Выбрано: ' + people(v.people) : 'Никого не выбрано';
+      if (v.people) {
+        errorEl.hidden = true;
+        countEl.classList.remove('is-error');
+      }
       saveState({
         qty: Object.fromEntries(v.picked.map((item) => [item.name, item.n])),
         hours: v.hours, shifts: v.shifts, start: v.start, mode: v.mode,
       });
+    };
+
+    const requireCrew = () => {
+      const ok = values().people > 0;
+      errorEl.hidden = ok;
+      countEl.classList.toggle('is-error', !ok);
+      if (!ok) {
+        countEl.textContent = 'Добавьте хотя бы одного специалиста';
+        crew.dataset.stage = '1';
+      }
+      return ok;
     };
 
     const saved = readState();
@@ -107,6 +112,14 @@
         render();
         return;
       }
+      if (e.target.closest('[data-crew-next]')) {
+        if (requireCrew()) crew.dataset.stage = '2';
+        return;
+      }
+      if (e.target.closest('[data-crew-back]')) {
+        crew.dataset.stage = '1';
+        return;
+      }
       const btn = e.target.closest('[data-step]');
       if (!btn) return;
       const field = input(btn.closest('[data-crew-item]'));
@@ -117,12 +130,8 @@
     crew.addEventListener('change', render);
     render();
 
-    crew.rrValidate = () => {
-      const ok = values().people > 0;
-      errorEl.hidden = ok;
-      if (!ok) rows[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
-      return ok;
-    };
+    crew.rrValidate = requireCrew;
+    crew.parentElement.querySelector('[data-success-back]')?.addEventListener('click', () => { crew.dataset.stage = '1'; });
 
     crew.rrSummary = () => {
       const v = values();
@@ -130,10 +139,9 @@
       return [
         'Состав смены:',
         ...v.picked.map((item) => '— ' + item.name + ': ' + item.n + ' чел.'),
-        'Всего: ' + v.people + ' чел., ' + fmt(v.manHours) + ' чел.-ч',
+        'Всего: ' + people(v.people),
         'График: ' + v.hours + ' ч × ' + v.shifts + ' ' + plural(v.shifts, 'смена', 'смены', 'смен') + ', старт: ' + date,
         'Формат: ' + v.mode,
-        'Ориентир: от ' + fmt(v.total) + ' ₽',
       ].join('\n');
     };
 
@@ -142,6 +150,7 @@
       if (!row || crew.hidden) return false;
       const field = input(row);
       field.value = clamp(field.value, 0, 0, 299) + 1;
+      crew.dataset.stage = '1';
       render();
       crew.closest('.crew-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
       return true;

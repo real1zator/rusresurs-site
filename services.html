@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="assets/css/shift.css">
 <link rel="stylesheet" href="assets/css/actions.css">
 <link rel="stylesheet" href="assets/css/cinematic.css">
+<link rel="stylesheet" href="assets/css/crew.css">
 <link rel="manifest" href="manifest.webmanifest">
 <noscript><style>[data-reveal]{opacity:1;transform:none}.hero__media img{animation:none}</style></noscript>
 
@@ -50,11 +51,11 @@
         <div class="nav__menu">
           <a href="outsourcing.html" data-page="outsourcing.html">Аутсорсинг персонала</a>
           <a href="outstaffing.html" data-page="outstaffing.html">Аутстаффинг</a>
-          <a href="personnel.html" data-page="personnel.html">Персонал и ставки</a>
+          <a href="personnel.html" data-page="personnel.html">Рабочие специальности</a>
           <a href="industries.html" data-page="industries.html">Отрасли</a>
         </div>
       </div>
-      <a class="nav__link" href="prices.html" data-page="prices.html">Расчёт смены</a>
+      <a class="nav__link" href="prices.html" data-page="prices.html">Собрать смену</a>
       <div class="nav__group" data-nav-group>
         <button class="nav__link nav__toggle" type="button" aria-expanded="false" data-nav-toggle>
           Компания
@@ -100,7 +101,7 @@
         <h1 class="page-hero__title">Аутсорсинг, аутстаффинг и разовые смены</h1>
         <p class="lead page-hero__lead">Три формата работы с рабочим персоналом. Разница — в том, кто оформляет людей, кто ставит задачи и кто отвечает за результат.</p>
         <div class="page-hero__actions">
-          <a class="btn btn--copper" href="prices.html#calc">Рассчитать стоимость</a>
+          <a class="btn btn--copper" href="prices.html#calc">Собрать смену</a>
           <a class="btn btn--ghost" href="contacts.html">Задать вопрос</a>
         </div>
       </div>
@@ -233,14 +234,14 @@
       <div class="media-split__body">
         <p class="eyebrow"><span class="eyebrow__num">03</span><span class="eyebrow__sep"></span>Разовые работы</p>
         <h2>Один человек на четыре часа</h2>
-        <p>Переезд, демонтаж, уборка участка, помощь на даче или разовая разгрузка. Без предоплат и долгих согласований: называете задачу — говорим ставку и время.</p>
+        <p>Переезд, демонтаж, уборка участка, помощь на даче или разовая разгрузка. Без предоплат и долгих согласований: называете задачу — говорим условия и время.</p>
         <ul class="check-list">
           <li>Минимальный заказ — 4 часа</li>
           <li>Оплата после работы</li>
           <li>Можно нанять одного человека</li>
           <li>Работаем с частными лицами по договору</li>
         </ul>
-        <a class="btn btn--ghost" href="prices.html#calc">Посчитать стоимость</a>
+        <a class="btn btn--ghost" href="prices.html#calc">Собрать смену</a>
       </div>
     </div>
   </div>
@@ -284,11 +285,11 @@
   <div class="wrap cta-band__in">
     <div>
       <h2 class="cta-band__title">Подберём формат под вашу задачу</h2>
-      <p class="cta-band__text">Опишите объект, численность и график смены. Начните с запроса или расчёта стоимости.</p>
+      <p class="cta-band__text">Опишите объект, численность и график смены. Начните с заявки на смену.</p>
     </div>
     <div class="cta-band__actions">
       <button class="btn btn--copper" type="button" data-open-order>Заказать персонал</button>
-      <a class="btn btn--outline-light" href="prices.html#calc">Рассчитать стоимость</a>
+      <a class="btn btn--outline-light" href="prices.html#calc">Собрать смену</a>
     </div>
   </div>
 </section>
@@ -313,8 +314,8 @@
         <p class="footer__title">Услуги</p>
         <a href="outsourcing.html">Аутсорсинг персонала</a>
         <a href="outstaffing.html">Аутстаффинг</a>
-        <a href="personnel.html">Персонал и ставки</a>
-        <a href="prices.html">Расчёт и заказ смены</a>
+        <a href="personnel.html">Рабочие специальности</a>
+        <a href="prices.html">Собрать смену</a>
         <a href="industries.html">Отрасли</a>
       </nav>
 
@@ -341,13 +342,13 @@
       </div>
     </div>
 
-    <p class="footer__demo">Демонстрационная версия. Контакты, ставки, вакансии и примеры работ требуют подтверждения.</p>
+    <p class="footer__demo">Демонстрационная версия. Контакты, вакансии и примеры работ требуют подтверждения.</p>
     <div class="footer__bottom">
       <p>© 2026 ООО «РусРесурс». Все права защищены.</p>
       <p class="footer__req">ИНН и ОГРН — по запросу</p>
       <div class="footer__legal">
         <a href="privacy.html">Политика конфиденциальности</a>
-        <a href="prices.html#calc">Рассчитать стоимость</a>
+        <a href="prices.html#calc">Собрать смену</a>
       </div>
     </div>
   </div>
@@ -393,22 +394,22 @@
         <span class="field__label">Кто нужен</span>
         <select class="field__input" name="profession">
           <option value="">Выберите профессию</option>
-          <option value="Грузчик" data-rate="400">Грузчик — от 400 ₽/час</option>
-<option value="Комплектовщик заказов" data-rate="430">Комплектовщик заказов — от 430 ₽/час</option>
-<option value="Водитель погрузчика" data-rate="550">Водитель погрузчика — от 550 ₽/час</option>
-<option value="Кладовщик" data-rate="480">Кладовщик — от 480 ₽/час</option>
-<option value="Грузчик-экспедитор" data-rate="450">Грузчик-экспедитор — от 450 ₽/час</option>
-<option value="Разнорабочий" data-rate="420">Разнорабочий — от 420 ₽/час</option>
-<option value="Подсобный рабочий" data-rate="400">Подсобный рабочий — от 400 ₽/час</option>
-<option value="Стропальщик" data-rate="600">Стропальщик — от 600 ₽/час</option>
-<option value="Монтажник" data-rate="550">Монтажник — от 550 ₽/час</option>
-<option value="Оператор производственной линии" data-rate="450">Оператор производственной линии — от 450 ₽/час</option>
-<option value="Упаковщик" data-rate="420">Упаковщик — от 420 ₽/час</option>
-<option value="Сварщик" data-rate="650">Сварщик — от 650 ₽/час</option>
-<option value="Уборщик помещений" data-rate="350">Уборщик помещений — от 350 ₽/час</option>
-<option value="Уборщик территории" data-rate="330">Уборщик территории — от 330 ₽/час</option>
-<option value="Работник теплицы" data-rate="400">Работник теплицы — от 400 ₽/час</option>
-<option value="Кухонный работник" data-rate="400">Кухонный работник — от 400 ₽/час</option>
+          <option value="Грузчик">Грузчик</option>
+<option value="Комплектовщик заказов">Комплектовщик заказов</option>
+<option value="Водитель погрузчика">Водитель погрузчика</option>
+<option value="Кладовщик">Кладовщик</option>
+<option value="Грузчик-экспедитор">Грузчик-экспедитор</option>
+<option value="Разнорабочий">Разнорабочий</option>
+<option value="Подсобный рабочий">Подсобный рабочий</option>
+<option value="Стропальщик">Стропальщик</option>
+<option value="Монтажник">Монтажник</option>
+<option value="Оператор производственной линии">Оператор производственной линии</option>
+<option value="Упаковщик">Упаковщик</option>
+<option value="Сварщик">Сварщик</option>
+<option value="Уборщик помещений">Уборщик помещений</option>
+<option value="Уборщик территории">Уборщик территории</option>
+<option value="Работник теплицы">Работник теплицы</option>
+<option value="Кухонный работник">Кухонный работник</option>
           <option value="Другое">Другое — опишу в комментарии</option>
         </select>
       </label>
