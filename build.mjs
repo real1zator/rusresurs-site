@@ -29,7 +29,6 @@ const professionCard = (p) => `
 <article class="prof-card" data-item data-cat="${p.cat}" data-search="${esc((p.name + ' ' + p.desc + ' ' + p.tags.join(' ')).toLowerCase())}">
   <div class="prof-card__head">
     <h3 class="prof-card__name">${esc(p.name)}</h3>
-    <p class="prof-card__rate"><span>от</span> ${num(p.rate)}&nbsp;₽<small>/час</small></p>
   </div>
   <p class="prof-card__desc">${esc(p.desc)}</p>
   <ul class="tags" aria-label="Особенности">${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
@@ -42,7 +41,7 @@ const professionCard = (p) => `
 const professionsGrid = (list) => list.map(professionCard).join('\n');
 
 const professionOptions = (list) => list
-  .map((p) => `<option value="${esc(p.name)}" data-rate="${p.rate}">${esc(p.name)} — от ${num(p.rate)} ₽/час</option>`)
+  .map((p) => `<option value="${esc(p.name)}">${esc(p.name)}</option>`)
   .join('\n');
 
 const sendPanel = (back = false) => `
@@ -62,23 +61,27 @@ const sendPanel = (back = false) => `
   <p data-draft-note role="status"></p>
 </div>`;
 
-const crewBuilder = () => {
+const crewBuilder = (titleTag = 'h2') => {
   const cats = [...new Map(professions.map((p) => [p.cat, p.catLabel])).entries()];
   return `
 <div class="crew-wrap" id="calc">
-<form class="crew" data-form="order" data-crew-form novalidate>
+<form class="crew" data-form="order" data-crew-form data-stage="1" novalidate>
+  <header class="crew__head">
+    <${titleTag} class="crew__title">Заявка на смену</${titleTag}>
+    <p class="crew__hint">Отметьте, кто нужен, и укажите график — заявка уйдёт менеджеру.</p>
+    <ol class="crew__steps" aria-hidden="true"><li>1 · Состав</li><li>2 · График и контакты</li></ol>
+  </header>
+
   <div class="crew__pick">
-    <div class="crew__step"><span>01</span><h3>Кто нужен на объекте</h3></div>
     <div class="filters crew__filters">
-      <button class="chip is-active" type="button" data-crew-filter="hot">Популярные</button>
+      <button class="chip is-active" type="button" data-crew-filter="all">Все</button>
       ${cats.map(([id, label]) => `<button class="chip" type="button" data-crew-filter="${esc(id)}">${esc(label)}</button>`).join('')}
-      <button class="chip" type="button" data-crew-filter="all">Все</button>
     </div>
     <ul class="crew__list">
-      ${professions.map((p) => `<li class="crew-row" data-cat="${p.cat}"${p.hot ? ' data-hot' : ''} data-crew-item data-name="${esc(p.name)}" data-rate="${p.rate}">
+      ${professions.map((p) => `<li class="crew-row" data-cat="${p.cat}" data-crew-item data-name="${esc(p.name)}">
         <div class="crew-row__info">
           <span class="crew-row__name">${esc(p.name)}</span>
-          <span class="crew-row__rate">от ${num(p.rate)} ₽/час · ${esc(p.min)}</span>
+          <span class="crew-row__meta">${esc(p.min)}</span>
         </div>
         <div class="stepper">
           <button type="button" data-step="-1" aria-label="Убрать: ${esc(p.name)}">−</button>
@@ -87,8 +90,18 @@ const crewBuilder = () => {
         </div>
       </li>`).join('\n')}
     </ul>
+    <div class="crew__nav">
+      <p class="crew__count" data-crew-count role="status">Никого не выбрано</p>
+      <button class="btn btn--copper" type="button" data-crew-next>Далее</button>
+    </div>
+  </div>
 
-    <div class="crew__step"><span>02</span><h3>График и формат</h3></div>
+  <div class="crew__order">
+    <div class="crew__summary">
+      <p class="crew__eyebrow">Состав смены <b data-crew-people>0 чел.</b></p>
+      <ul class="crew__lines" data-crew-lines aria-live="polite"></ul>
+      <p class="crew__empty" data-crew-empty>Добавьте специалистов кнопкой «+» — состав появится здесь.</p>
+    </div>
     <div class="crew__params">
       <label class="field">
         <span class="field__label">Часов в смене</span>
@@ -109,17 +122,16 @@ const crewBuilder = () => {
       <label class="field">
         <span class="field__label">Формат</span>
         <select class="field__input" name="mode">
-          <option value="Аутсорсинг" data-factor="1">Аутсорсинг</option>
-          <option value="Аутстаффинг" data-factor="1.12">Аутстаффинг</option>
+          <option value="Аутсорсинг">Аутсорсинг</option>
+          <option value="Аутстаффинг">Аутстаффинг</option>
+          <option value="Подскажите формат">Подскажите</option>
         </select>
       </label>
     </div>
-
-    <div class="crew__step"><span>03</span><h3>Кому прислать смету</h3></div>
     <div class="crew__contacts">
       <label class="field">
         <span class="field__label">Ваше имя</span>
-        <input class="field__input" type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться" required>
+        <input class="field__input" type="text" name="name" autocomplete="name" placeholder="Как обращаться" required>
         <span class="field__error">Напишите имя</span>
       </label>
       <label class="field">
@@ -127,37 +139,21 @@ const crewBuilder = () => {
         <input class="field__input" type="tel" name="phone" autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
         <span class="field__error">Введите телефон полностью</span>
       </label>
-      <label class="field field--full">
-        <span class="field__label">Компания и объект</span>
-        <input class="field__input" type="text" name="company" autocomplete="organization" placeholder="Название, адрес или район объекта">
+      <label class="field field--full crew__extra">
+        <span class="field__label">Компания или комментарий</span>
+        <input class="field__input" type="text" name="comment" placeholder="Объект, допуски, пожелания">
       </label>
-      <label class="field field--full">
-        <span class="field__label">Комментарий</span>
-        <textarea class="field__input" name="comment" rows="2" placeholder="Допуски, спецодежда, ночные смены — всё, что важно"></textarea>
-      </label>
+    </div>
+    <p class="crew__error" data-crew-error hidden role="alert">Добавьте хотя бы одного специалиста.</p>
+    <label class="check">
+      <input type="checkbox" name="consent" required>
+      <span>Согласен на обработку персональных данных по <a href="privacy.html">политике конфиденциальности</a></span>
+    </label>
+    <div class="crew__submit">
+      <button class="btn btn--outline-light crew__back" type="button" data-crew-back>Назад</button>
+      <button class="btn btn--copper" type="submit">Отправить менеджеру</button>
     </div>
   </div>
-
-  <aside class="crew__order">
-    <div class="crew__order-in">
-      <p class="crew__eyebrow">Ваша смена</p>
-      <ul class="crew__lines" data-crew-lines aria-live="polite"></ul>
-      <p class="crew__empty" data-crew-empty>Добавьте специалистов кнопкой «+» — состав и ориентир по стоимости появятся здесь.</p>
-      <dl class="crew__totals">
-        <div><dt>Людей в смене</dt><dd data-crew-people>0</dd></div>
-        <div><dt>Человеко-часов</dt><dd data-crew-manhours>0</dd></div>
-      </dl>
-      <p class="crew__total-label">Ориентировочная стоимость</p>
-      <p class="crew__total" data-crew-total>—</p>
-      <p class="crew__note">В ставку входят оформление, налоги, менеджер и резерв на замену. Точную смету менеджер пришлёт после брифа.</p>
-      <p class="crew__error" data-crew-error hidden role="alert">Добавьте хотя бы одного специалиста.</p>
-      <label class="check">
-        <input type="checkbox" name="consent" required>
-        <span>Согласен на обработку персональных данных по <a href="privacy.html">политике конфиденциальности</a></span>
-      </label>
-      <button class="btn btn--copper btn--wide" type="submit">Отправить менеджеру</button>
-    </div>
-  </aside>
 </form>
 ${sendPanel(true)}
 </div>`;
@@ -421,8 +417,8 @@ const pages = [
   {
     file: 'index.html', layout: 'index.html',
     title: 'РусРесурс — рабочий персонал в Калининграде по договору',
-    desc: 'Аутсорсинг и аутстаффинг рабочего персонала в Калининграде: грузчики, разнорабочие, комплектовщики, операторы линий. Расчёт смены, подбор профессий и сравнение форматов работы.',
-    nav: 'home', bodyClass: 'page-home', og: 'hero-crew-1920.webp', jsonld: true,
+    desc: 'Аутсорсинг и аутстаффинг рабочего персонала в Калининграде: грузчики, разнорабочие, комплектовщики, операторы линий. Сбор заявки на смену, подбор профессий и сравнение форматов работы.',
+    nav: 'home', bodyClass: 'page-home', og: 'hero-team-1024.webp', jsonld: true,
   },
   {
     file: 'services.html', layout: 'services.html',
@@ -433,7 +429,7 @@ const pages = [
   {
     file: 'outsourcing.html', layout: 'outsourcing.html',
     title: 'Аутсорсинг персонала в Калининграде — работы под ключ | РусРесурс',
-    desc: 'Аутсорсинг рабочего персонала: мы оформляем людей, ставим задачи и отвечаем за результат. Смены на складе, производстве, стройке. Ставки от 350 ₽/час.',
+    desc: 'Аутсорсинг рабочего персонала: мы оформляем людей, ставим задачи и отвечаем за результат. Смены на складе, производстве, стройке.',
     nav: 'services', bodyClass: 'page-outsourcing', og: 'service-outsourcing.jpg',
   },
   {
@@ -450,14 +446,14 @@ const pages = [
   },
   {
     file: 'personnel.html', layout: 'personnel.html',
-    title: 'Персонал и ставки — кого выводим на объекты | РусРесурс',
-    desc: 'Грузчики, комплектовщики, разнорабочие, операторы линий, уборщики: ставки от 350 ₽/час, минимальный заказ от 4 часов. Выберите профессию и оставьте заявку.',
+    title: 'Рабочие специальности — кого выводим на объекты | РусРесурс',
+    desc: 'Грузчики, комплектовщики, разнорабочие, операторы линий, уборщики. Минимальный заказ — от 4 часов. Выберите профессию и оставьте заявку.',
     nav: 'services', bodyClass: 'page-personnel', og: 'hero-main.jpg',
   },
   {
     file: 'prices.html', layout: 'prices.html',
-    title: 'Расчёт и заказ смены — соберите персонал онлайн | РусРесурс',
-    desc: 'Соберите состав смены по рабочим специальностям, укажите график и получите ориентир по стоимости. Заявка с расчётом уходит менеджеру «РусРесурс».',
+    title: 'Заявка на смену — соберите состав персонала онлайн | РусРесурс',
+    desc: 'Соберите состав смены по рабочим специальностям, укажите график и контакты — заявка уйдёт менеджеру «РусРесурс».',
     nav: 'prices', bodyClass: 'page-prices', og: 'hero-main.jpg',
   },
   {
@@ -515,6 +511,7 @@ const tokenMap = {
   '{{PROFESSIONS_FULL}}': professionsGrid(professions),
   '{{PROFESSION_FILTERS}}': professionFilters(),
   '{{CREW_BUILDER}}': crewBuilder(),
+  '{{CREW_BUILDER_H1}}': crewBuilder('h1'),
   '{{HOW_SCHEME}}': read('layout/how-scheme.html').trim(),
   '{{INDUSTRIES}}': industriesGrid(),
   '{{CASES_3}}': casesGrid(3),

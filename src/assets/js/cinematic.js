@@ -41,6 +41,7 @@
 
     const snapSelector = [
       '.shift-hero__copy',
+      '.shift-hero__shot',
       '.shift-console',
       '.shift-hero__metrics',
       '.shift-hero__links',
@@ -217,7 +218,7 @@
       });
 
       if (window.ScrollTrigger) {
-        const heroImage = document.querySelector('.shift-hero__photo img');
+        const heroImage = document.querySelector('.shift-hero__shot img');
         if (heroImage) {
           gsap.to(heroImage, {
             scale: 1.06,

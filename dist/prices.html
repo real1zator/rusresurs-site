@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Расчёт и заказ смены — соберите персонал онлайн | РусРесурс</title>
-<meta name="description" content="Соберите состав смены по рабочим специальностям, укажите график и получите ориентир по стоимости. Заявка с расчётом уходит менеджеру «РусРесурс».">
+<title>Заявка на смену — соберите состав персонала онлайн | РусРесурс</title>
+<meta name="description" content="Соберите состав смены по рабочим специальностям, укажите график и контакты — заявка уйдёт менеджеру «РусРесурс».">
 <link rel="canonical" href="https://real1zator.github.io/rusresurs-site/prices.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="РусРесурс">
-<meta property="og:title" content="Расчёт и заказ смены — соберите персонал онлайн | РусРесурс">
-<meta property="og:description" content="Соберите состав смены по рабочим специальностям, укажите график и получите ориентир по стоимости. Заявка с расчётом уходит менеджеру «РусРесурс».">
+<meta property="og:title" content="Заявка на смену — соберите состав персонала онлайн | РусРесурс">
+<meta property="og:description" content="Соберите состав смены по рабочим специальностям, укажите график и контакты — заявка уйдёт менеджеру «РусРесурс».">
 <meta property="og:image" content="https://real1zator.github.io/rusresurs-site/assets/img/hero-main.jpg">
 <meta property="og:url" content="https://real1zator.github.io/rusresurs-site/prices.html">
 <meta name="theme-color" content="#0B0A08">
@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="assets/css/shift.css">
 <link rel="stylesheet" href="assets/css/actions.css">
 <link rel="stylesheet" href="assets/css/cinematic.css">
+<link rel="stylesheet" href="assets/css/crew.css">
 <link rel="manifest" href="manifest.webmanifest">
 <noscript><style>[data-reveal]{opacity:1;transform:none}.hero__media img{animation:none}</style></noscript>
 
@@ -50,11 +51,11 @@
         <div class="nav__menu">
           <a href="outsourcing.html" data-page="outsourcing.html">Аутсорсинг персонала</a>
           <a href="outstaffing.html" data-page="outstaffing.html">Аутстаффинг</a>
-          <a href="personnel.html" data-page="personnel.html">Персонал и ставки</a>
+          <a href="personnel.html" data-page="personnel.html">Рабочие специальности</a>
           <a href="industries.html" data-page="industries.html">Отрасли</a>
         </div>
       </div>
-      <a class="nav__link" href="prices.html" data-page="prices.html">Расчёт смены</a>
+      <a class="nav__link" href="prices.html" data-page="prices.html">Собрать смену</a>
       <div class="nav__group" data-nav-group>
         <button class="nav__link nav__toggle" type="button" aria-expanded="false" data-nav-toggle>
           Компания
@@ -86,48 +87,27 @@
 
 </div>
 <main id="main" class="main">
-<section class="page-hero page-hero--ruled">
-  <div class="wrap">
-    <nav aria-label="Хлебные крошки">
-      <ol class="breadcrumbs">
-        <li><a href="index.html">Главная</a></li>
-        <li><span aria-current="page">Расчёт и заказ смены</span></li>
-      </ol>
-    </nav>
-    <div class="page-hero__grid">
-      <div>
-        <p class="eyebrow"><span class="eyebrow__num">04</span><span class="eyebrow__sep"></span>Расчёт и заказ</p>
-        <h1 class="page-hero__title">Соберите смену онлайн</h1>
-        <p class="lead page-hero__lead">Добавьте специалистов, укажите график — стоимость пересчитается сразу. Готовый состав с расчётом уйдёт менеджеру.</p>
-      </div>
-      <div class="page-hero__aside">
-        <div class="fact-list">
-          <div class="fact-list__item"><span class="fact-list__num">от 330 ₽</span><span class="fact-list__label">час работы</span></div>
-          <div class="fact-list__item"><span class="fact-list__num">от 4 ч</span><span class="fact-list__label">минимальный заказ</span></div>
-          <div class="fact-list__item"><span class="fact-list__num">по акту</span><span class="fact-list__label">оплата за фактические смены</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--dark">
+<section class="section section--dark crew-section crew-section--top">
   <div class="wrap">
 
 <div class="crew-wrap" id="calc">
-<form class="crew" data-form="order" data-crew-form novalidate>
+<form class="crew" data-form="order" data-crew-form data-stage="1" novalidate>
+  <header class="crew__head">
+    <h1 class="crew__title">Заявка на смену</h1>
+    <p class="crew__hint">Отметьте, кто нужен, и укажите график — заявка уйдёт менеджеру.</p>
+    <ol class="crew__steps" aria-hidden="true"><li>1 · Состав</li><li>2 · График и контакты</li></ol>
+  </header>
+
   <div class="crew__pick">
-    <div class="crew__step"><span>01</span><h3>Кто нужен на объекте</h3></div>
     <div class="filters crew__filters">
-      <button class="chip is-active" type="button" data-crew-filter="hot">Популярные</button>
+      <button class="chip is-active" type="button" data-crew-filter="all">Все</button>
       <button class="chip" type="button" data-crew-filter="sklad">Склад и логистика</button><button class="chip" type="button" data-crew-filter="stroyka">Строительство</button><button class="chip" type="button" data-crew-filter="proizvodstvo">Производство</button><button class="chip" type="button" data-crew-filter="klining">Клининг</button><button class="chip" type="button" data-crew-filter="agro">Сельское хозяйство</button><button class="chip" type="button" data-crew-filter="pischeprom">Пищевое производство</button>
-      <button class="chip" type="button" data-crew-filter="all">Все</button>
     </div>
     <ul class="crew__list">
-      <li class="crew-row" data-cat="sklad" data-hot data-crew-item data-name="Грузчик" data-rate="400">
+      <li class="crew-row" data-cat="sklad" data-crew-item data-name="Грузчик">
         <div class="crew-row__info">
           <span class="crew-row__name">Грузчик</span>
-          <span class="crew-row__rate">от 400 ₽/час · от 4 часов</span>
+          <span class="crew-row__meta">от 4 часов</span>
         </div>
         <div class="stepper">
           <button type="button" data-step="-1" aria-label="Убрать: Грузчик">−</button>
@@ -135,10 +115,10 @@
           <button type="button" data-step="1" aria-label="Добавить: Грузчик">+</button>
         </div>
       </li>
-<li class="crew-row" data-cat="sklad" data-hot data-crew-item data-name="Комплектовщик заказов" data-rate="430">
+<li class="crew-row" data-cat="sklad" data-crew-item data-name="Комплектовщик заказов">
         <div class="crew-row__info">
           <span class="crew-row__name">Комплектовщик заказов</span>
-          <span class="crew-row__rate">от 430 ₽/час · от смены</span>
+          <span class="crew-row__meta">от смены</span>
         </div>
         <div class="stepper">
           <button type="button" data-step="-1" aria-label="Убрать: Комплектовщик заказов">−</button>
@@ -146,10 +126,10 @@
           <button type="button" data-step="1" aria-label="Добавить: Комплектовщик заказов">+</button>
         </div>
       </li>
-<li class="crew-row" data-cat="sklad" data-crew-item data-name="Водитель погрузчика" data-rate="550">
+<li class="crew-row" data-cat="sklad" data-crew-item data-name="Водитель погрузчика">
         <div class="crew-row__info">
           <span class="crew-row__name">Водитель погрузчика</span>
-          <span class="crew-row__rate">от 550 ₽/час · от смены</span>
+          <span class="crew-row__meta">от смены</span>
         </div>
         <div class="stepper">
           <button type="button" data-step="-1" aria-label="Убрать: Водитель погрузчика">−</button>
@@ -157,10 +137,10 @@
           <button type="button" data-step="1" aria-label="Добавить: Водитель погрузчика">+</button>
         </div>
       </li>
-<li class="crew-row" data-cat="sklad" data-crew-item data-name="Кладовщик" data-rate="480">
+<li class="crew-row" data-cat="sklad" data-crew-item data-name="Кладовщик">
         <div class="crew-row__info">
           <span class="crew-row__name">Кладовщик</span>
-          <span class="crew-row__rate">от 480 ₽/час · от смены</span>
+          <span class="crew-row__meta">от смены</span>
         </div>
         <div class="stepper">
           <button type="button" data-step="-1" aria-label="Убрать: Кладовщик">−</button>
@@ -168,10 +148,10 @@
           <button type="button" data-step="1" aria-label="Добавить: Кладовщик">+</button>
         </div>
       </li>
-<li class="crew-row" data-cat="sklad" data-crew-item data-name="Грузчик-экспедитор" data-rate="450">
+<li class="crew-row" data-cat="sklad" data-crew-item data-name="Грузчик-экспедитор">
         <div class="crew-row__info">
           <span class="crew-row__name">Грузчик-экспедитор</span>
-          <span class="crew-row__rate">от 450 ₽/час · от смены</span>
+          <span class="crew-row__meta">от смены</span>
         </div>
         <div class="stepper">
           <button type="button" data-step="-1" aria-label="Убрать: Грузчик-экспедитор">−</button>
@@ -179,10 +159,10 @@
           <button type="button" data-step="1" aria-label="Добавить: Грузчик-экспедитор">+</button>
         </div>
       </li>
-<li class="crew-row" data-cat="stroyka" data-hot data-crew-item data-name="Разнорабочий" data-rate="420">
+<li class="crew-row" data-cat="stroyka" data-crew-item data-name="Разнорабочий">
         <div class="crew-row__info">
           <span class="crew-row__name">Разнорабочий</span>
-          <span class="crew-row__rate">от 420 ₽/час · от 4 часов</span>
+          <span class="crew-row__meta">от 4 часов</span>
         </div>
         <div class="stepper">
           <button type="button" data-step="-1" aria-label="Убрать: Разнорабочий">−</button>
@@ -190,10 +170,10 @@
           <button type="button" data-step="1" aria-label="Добавить: Разнорабочий">+</button>
         </div>
       </li>
-<li class="crew-row" data-cat="stroyka" data-crew-item data-name="Подсобный рабочий" data-rate="400">
+<li class="crew-row" data-cat="stroyka" data-crew-item data-name="Подсобный рабочий">
         <div class="crew-row__info">
           <span class="crew-row__name">Подсобный рабочий</span>
-          <span class="crew-row__rate">от 400 ₽/час · от 4 часов</span>
+          <span class="crew-row__meta">от 4 часов</span>
         </div>
         <div class="stepper">
           <button type="button" data-step="-1" aria-label="Убрать: Подсобный рабочий">−</button>
@@ -201,10 +181,10 @@
           <button type="button" data-step="1" aria-label="Добавить: Подсобный рабочий">+</button>
         </div>
       </li>
-<li class="crew-row" data-cat="stroyka" data-crew-item data-name="Стропальщик" data-rate="600">
+<li class="crew-row" data-cat="stroyka" data-crew-item data-name="Стропальщик">
         <div class="crew-row__info">
           <span class="crew-row__name">Стропальщик</span>
-          <span class="crew-row__rate">от 600 ₽/час · от смены</span>
+          <span class="crew-row__meta">от смены</span>
         </div>
         <div class="stepper">
           <button type="button" data-step="-1" aria-label="Убрать: Стропальщик">−</button>
@@ -212,10 +192,10 @@
           <button type="button" data-step="1" aria-label="Добавить: Стропальщик">+</button>
         </div>
       </li>
-<li class="crew-row" data-cat="stroyka" data-crew-item data-name="Монтажник" data-rate="550">
+<li class="crew-row" data-cat="stroyka" data-crew-item data-name="Монтажник">
         <div class="crew-row__info">
           <span class="crew-row__name">Монтажник</span>
-          <span class="crew-row__rate">от 550 ₽/час · от смены</span>
+          <span class="crew-row__meta">от смены</span>
         </div>
         <div class="stepper">
           <button type="button" data-step="-1" aria-label="Убрать: Монтажник">−</button>
@@ -223,10 +203,10 @@
           <button type="button" data-step="1" aria-label="Добавить: Монтажник">+</button>
         </div>
       </li>
-<li class="crew-row" data-cat="proizvodstvo" data-hot data-crew-item data-name="Оператор производственной линии" data-rate="450">
+<li class="crew-row" data-cat="proizvodstvo" data-crew-item data-name="Оператор производственной линии">
         <div class="crew-row__info">
           <span class="crew-row__name">Оператор производственной линии</span>
-          <span class="crew-row__rate">от 450 ₽/час · от смены</span>
+          <span class="crew-row__meta">от смены</span>
         </div>
         <div class="stepper">
           <button type="button" data-step="-1" aria-label="Убрать: Оператор производственной линии">−</button>
@@ -234,10 +214,10 @@
           <button type="button" data-step="1" aria-label="Добавить: Оператор производственной линии">+</button>
         </div>
       </li>
-<li class="crew-row" data-cat="proizvodstvo" data-crew-item data-name="Упаковщик" data-rate="420">
+<li class="crew-row" data-cat="proizvodstvo" data-crew-item data-name="Упаковщик">
         <div class="crew-row__info">
           <span class="crew-row__name">Упаковщик</span>
-          <span class="crew-row__rate">от 420 ₽/час · от смены</span>
+          <span class="crew-row__meta">от смены</span>
         </div>
         <div class="stepper">
           <button type="button" data-step="-1" aria-label="Убрать: Упаковщик">−</button>
@@ -245,10 +225,10 @@
           <button type="button" data-step="1" aria-label="Добавить: Упаковщик">+</button>
         </div>
       </li>
-<li class="crew-row" data-cat="proizvodstvo" data-crew-item data-name="Сварщик" data-rate="650">
+<li class="crew-row" data-cat="proizvodstvo" data-crew-item data-name="Сварщик">
         <div class="crew-row__info">
           <span class="crew-row__name">Сварщик</span>
-          <span class="crew-row__rate">от 650 ₽/час · от смены</span>
+          <span class="crew-row__meta">от смены</span>
         </div>
         <div class="stepper">
           <button type="button" data-step="-1" aria-label="Убрать: Сварщик">−</button>
@@ -256,10 +236,10 @@
           <button type="button" data-step="1" aria-label="Добавить: Сварщик">+</button>
         </div>
       </li>
-<li class="crew-row" data-cat="klining" data-hot data-crew-item data-name="Уборщик помещений" data-rate="350">
+<li class="crew-row" data-cat="klining" data-crew-item data-name="Уборщик помещений">
         <div class="crew-row__info">
           <span class="crew-row__name">Уборщик помещений</span>
-          <span class="crew-row__rate">от 350 ₽/час · от 4 часов</span>
+          <span class="crew-row__meta">от 4 часов</span>
         </div>
         <div class="stepper">
           <button type="button" data-step="-1" aria-label="Убрать: Уборщик помещений">−</button>
@@ -267,10 +247,10 @@
           <button type="button" data-step="1" aria-label="Добавить: Уборщик помещений">+</button>
         </div>
       </li>
-<li class="crew-row" data-cat="klining" data-crew-item data-name="Уборщик территории" data-rate="330">
+<li class="crew-row" data-cat="klining" data-crew-item data-name="Уборщик территории">
         <div class="crew-row__info">
           <span class="crew-row__name">Уборщик территории</span>
-          <span class="crew-row__rate">от 330 ₽/час · от 4 часов</span>
+          <span class="crew-row__meta">от 4 часов</span>
         </div>
         <div class="stepper">
           <button type="button" data-step="-1" aria-label="Убрать: Уборщик территории">−</button>
@@ -278,10 +258,10 @@
           <button type="button" data-step="1" aria-label="Добавить: Уборщик территории">+</button>
         </div>
       </li>
-<li class="crew-row" data-cat="agro" data-crew-item data-name="Работник теплицы" data-rate="400">
+<li class="crew-row" data-cat="agro" data-crew-item data-name="Работник теплицы">
         <div class="crew-row__info">
           <span class="crew-row__name">Работник теплицы</span>
-          <span class="crew-row__rate">от 400 ₽/час · от смены</span>
+          <span class="crew-row__meta">от смены</span>
         </div>
         <div class="stepper">
           <button type="button" data-step="-1" aria-label="Убрать: Работник теплицы">−</button>
@@ -289,10 +269,10 @@
           <button type="button" data-step="1" aria-label="Добавить: Работник теплицы">+</button>
         </div>
       </li>
-<li class="crew-row" data-cat="pischeprom" data-crew-item data-name="Кухонный работник" data-rate="400">
+<li class="crew-row" data-cat="pischeprom" data-crew-item data-name="Кухонный работник">
         <div class="crew-row__info">
           <span class="crew-row__name">Кухонный работник</span>
-          <span class="crew-row__rate">от 400 ₽/час · от смены</span>
+          <span class="crew-row__meta">от смены</span>
         </div>
         <div class="stepper">
           <button type="button" data-step="-1" aria-label="Убрать: Кухонный работник">−</button>
@@ -301,8 +281,18 @@
         </div>
       </li>
     </ul>
+    <div class="crew__nav">
+      <p class="crew__count" data-crew-count role="status">Никого не выбрано</p>
+      <button class="btn btn--copper" type="button" data-crew-next>Далее</button>
+    </div>
+  </div>
 
-    <div class="crew__step"><span>02</span><h3>График и формат</h3></div>
+  <div class="crew__order">
+    <div class="crew__summary">
+      <p class="crew__eyebrow">Состав смены <b data-crew-people>0 чел.</b></p>
+      <ul class="crew__lines" data-crew-lines aria-live="polite"></ul>
+      <p class="crew__empty" data-crew-empty>Добавьте специалистов кнопкой «+» — состав появится здесь.</p>
+    </div>
     <div class="crew__params">
       <label class="field">
         <span class="field__label">Часов в смене</span>
@@ -323,17 +313,16 @@
       <label class="field">
         <span class="field__label">Формат</span>
         <select class="field__input" name="mode">
-          <option value="Аутсорсинг" data-factor="1">Аутсорсинг</option>
-          <option value="Аутстаффинг" data-factor="1.12">Аутстаффинг</option>
+          <option value="Аутсорсинг">Аутсорсинг</option>
+          <option value="Аутстаффинг">Аутстаффинг</option>
+          <option value="Подскажите формат">Подскажите</option>
         </select>
       </label>
     </div>
-
-    <div class="crew__step"><span>03</span><h3>Кому прислать смету</h3></div>
     <div class="crew__contacts">
       <label class="field">
         <span class="field__label">Ваше имя</span>
-        <input class="field__input" type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться" required>
+        <input class="field__input" type="text" name="name" autocomplete="name" placeholder="Как обращаться" required>
         <span class="field__error">Напишите имя</span>
       </label>
       <label class="field">
@@ -341,37 +330,21 @@
         <input class="field__input" type="tel" name="phone" autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
         <span class="field__error">Введите телефон полностью</span>
       </label>
-      <label class="field field--full">
-        <span class="field__label">Компания и объект</span>
-        <input class="field__input" type="text" name="company" autocomplete="organization" placeholder="Название, адрес или район объекта">
+      <label class="field field--full crew__extra">
+        <span class="field__label">Компания или комментарий</span>
+        <input class="field__input" type="text" name="comment" placeholder="Объект, допуски, пожелания">
       </label>
-      <label class="field field--full">
-        <span class="field__label">Комментарий</span>
-        <textarea class="field__input" name="comment" rows="2" placeholder="Допуски, спецодежда, ночные смены — всё, что важно"></textarea>
-      </label>
+    </div>
+    <p class="crew__error" data-crew-error hidden role="alert">Добавьте хотя бы одного специалиста.</p>
+    <label class="check">
+      <input type="checkbox" name="consent" required>
+      <span>Согласен на обработку персональных данных по <a href="privacy.html">политике конфиденциальности</a></span>
+    </label>
+    <div class="crew__submit">
+      <button class="btn btn--outline-light crew__back" type="button" data-crew-back>Назад</button>
+      <button class="btn btn--copper" type="submit">Отправить менеджеру</button>
     </div>
   </div>
-
-  <aside class="crew__order">
-    <div class="crew__order-in">
-      <p class="crew__eyebrow">Ваша смена</p>
-      <ul class="crew__lines" data-crew-lines aria-live="polite"></ul>
-      <p class="crew__empty" data-crew-empty>Добавьте специалистов кнопкой «+» — состав и ориентир по стоимости появятся здесь.</p>
-      <dl class="crew__totals">
-        <div><dt>Людей в смене</dt><dd data-crew-people>0</dd></div>
-        <div><dt>Человеко-часов</dt><dd data-crew-manhours>0</dd></div>
-      </dl>
-      <p class="crew__total-label">Ориентировочная стоимость</p>
-      <p class="crew__total" data-crew-total>—</p>
-      <p class="crew__note">В ставку входят оформление, налоги, менеджер и резерв на замену. Точную смету менеджер пришлёт после брифа.</p>
-      <p class="crew__error" data-crew-error hidden role="alert">Добавьте хотя бы одного специалиста.</p>
-      <label class="check">
-        <input type="checkbox" name="consent" required>
-        <span>Согласен на обработку персональных данных по <a href="privacy.html">политике конфиденциальности</a></span>
-      </label>
-      <button class="btn btn--copper btn--wide" type="submit">Отправить менеджеру</button>
-    </div>
-  </aside>
 </form>
 
 <div class="form-success" data-success hidden role="status" aria-live="polite">
@@ -393,52 +366,18 @@
   </div>
 </section>
 
-<section class="section section--paper2">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <div class="sec-head__main">
-        <p class="eyebrow"><span class="eyebrow__num">05</span><span class="eyebrow__sep"></span>Что влияет на цену</p>
-        <h2 class="sec-head__title">Четыре фактора, которые меняют ставку</h2>
-      </div>
-    </div>
-    <div class="card-grid card-grid--4">
-      <article class="mini-card" data-reveal><p class="mini-card__num">01</p><h3>График</h3><p>Ночные и праздничные смены дороже. Смена 12 часов обычно выгоднее двух по 6.</p></article>
-      <article class="mini-card" data-reveal style="--d:60ms"><p class="mini-card__num">02</p><h3>Требования</h3><p>Допуски, удостоверения, медкнижки и опыт — это время на проверку и подбор.</p></article>
-      <article class="mini-card" data-reveal style="--d:120ms"><p class="mini-card__num">03</p><h3>Срочность</h3><p>Смена «на завтра» требует резерва. Если люди есть — успеваем без наценки.</p></article>
-      <article class="mini-card" data-reveal style="--d:180ms"><p class="mini-card__num">04</p><h3>Объём и срок</h3><p>На длинных проектах ставка ниже, чем на разовых выходах: меньше затрат на запуск.</p></article>
-    </div>
-  </div>
-</section>
-
 <section class="section">
   <div class="wrap split">
     <div class="split__aside" data-reveal>
-      <p class="eyebrow"><span class="eyebrow__num">06</span><span class="eyebrow__sep"></span>Оплата</p>
-      <h2 class="split__title">Как платить и какие документы получите</h2>
-      <p class="split__note">Работаем по договору, безналичный расчёт. Отсрочка и график платежей обсуждаются и фиксируются.</p>
+      <p class="eyebrow"><span class="eyebrow__num">01</span><span class="eyebrow__sep"></span>После заявки</p>
+      <h2 class="split__title">Что будет дальше</h2>
+      <p class="split__note">Менеджер получает состав смены, уточняет объект и присылает условия. Работаем по договору, безналичный расчёт.</p>
     </div>
     <div class="value-list" data-reveal>
-      <div class="value-item"><span class="value-item__num">01</span><div><h3 class="value-item__title">Договор</h3><p class="value-item__text">Объём, ставка, сроки, порядок замен и ответственность сторон. Подписываем до выхода людей.</p></div></div>
-      <div class="value-item"><span class="value-item__num">02</span><div><h3 class="value-item__title">Табель</h3><p class="value-item__text">Фиксируем фактические смены. Вы видите, за что платите, до выставления счёта.</p></div></div>
-      <div class="value-item"><span class="value-item__num">03</span><div><h3 class="value-item__title">Акт и счёт</h3><p class="value-item__text">Закрывающие документы по графику. Налоги и взносы уже внутри ставки.</p></div></div>
-      <div class="value-item"><span class="value-item__num">04</span><div><h3 class="value-item__title">Отсрочка</h3><p class="value-item__text">Обсуждаем индивидуально: от оплаты по факту до отсрочки на согласованный срок.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--tight">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <div class="sec-head__main">
-        <p class="eyebrow"><span class="eyebrow__num">07</span><span class="eyebrow__sep"></span>Вопросы</p>
-        <h2 class="sec-head__title">О цене и оплате</h2>
-      </div>
-    </div>
-    <div class="faq-list">
-      <details class="acc"><summary class="acc__btn"><span>Почему ставка «от», а не фиксированная?</span><span class="acc__icon" aria-hidden="true"></span></summary><div class="acc__panel"><p>Потому что на цену влияют объект, график и требования. Мы не прячем диапазон: после брифа называем точную ставку и фиксируем её в договоре.</p></div></details>
-      <details class="acc"><summary class="acc__btn"><span>Можно ли получить смету без встречи?</span><span class="acc__icon" aria-hidden="true"></span></summary><div class="acc__panel"><p>Да. Достаточно телефона и описания задачи: профессия, количество людей, график, адрес объекта. Смету пришлём в течение рабочего дня.</p></div></details>
-      <details class="acc"><summary class="acc__btn"><span>Что входит в ставку?</span><span class="acc__icon" aria-hidden="true"></span></summary><div class="acc__panel"><p>Оплата труда, НДФЛ и страховые взносы, оформление, работа менеджера и резерв на замену. Спецодежда и СИЗ — по договорённости.</p></div></details>
-      <details class="acc"><summary class="acc__btn"><span>Работаете ли с НДС?</span><span class="acc__icon" aria-hidden="true"></span></summary><div class="acc__panel"><p>Уточним при подготовке сметы: условия зависят от вашей системы налогообложения и требований бухгалтерии. Все цифры фиксируем в договоре.</p></div></details>
+      <div class="value-item"><span class="value-item__num">01</span><div><h3 class="value-item__title">Звонок менеджера</h3><p class="value-item__text">Уточняем объект, допуски и график. Обычно — в течение рабочего дня.</p></div></div>
+      <div class="value-item"><span class="value-item__num">02</span><div><h3 class="value-item__title">Договор</h3><p class="value-item__text">Объём, сроки, порядок замен и ответственность сторон. Подписываем до выхода людей.</p></div></div>
+      <div class="value-item"><span class="value-item__num">03</span><div><h3 class="value-item__title">Вывод смены</h3><p class="value-item__text">Оформляем людей, проводим инструктаж и выводим на объект — от 24 часов.</p></div></div>
+      <div class="value-item"><span class="value-item__num">04</span><div><h3 class="value-item__title">Табель и акт</h3><p class="value-item__text">Фиксируем фактические смены. Закрывающие документы приходят по графику.</p></div></div>
     </div>
   </div>
 </section>
@@ -455,7 +394,6 @@
     </div>
   </div>
 </section>
-
 
 </main>
 <footer class="footer">
@@ -477,8 +415,8 @@
         <p class="footer__title">Услуги</p>
         <a href="outsourcing.html">Аутсорсинг персонала</a>
         <a href="outstaffing.html">Аутстаффинг</a>
-        <a href="personnel.html">Персонал и ставки</a>
-        <a href="prices.html">Расчёт и заказ смены</a>
+        <a href="personnel.html">Рабочие специальности</a>
+        <a href="prices.html">Собрать смену</a>
         <a href="industries.html">Отрасли</a>
       </nav>
 
@@ -505,13 +443,13 @@
       </div>
     </div>
 
-    <p class="footer__demo">Демонстрационная версия. Контакты, ставки, вакансии и примеры работ требуют подтверждения.</p>
+    <p class="footer__demo">Демонстрационная версия. Контакты, вакансии и примеры работ требуют подтверждения.</p>
     <div class="footer__bottom">
       <p>© 2026 ООО «РусРесурс». Все права защищены.</p>
       <p class="footer__req">ИНН и ОГРН — по запросу</p>
       <div class="footer__legal">
         <a href="privacy.html">Политика конфиденциальности</a>
-        <a href="prices.html#calc">Рассчитать стоимость</a>
+        <a href="prices.html#calc">Собрать смену</a>
       </div>
     </div>
   </div>
@@ -557,22 +495,22 @@
         <span class="field__label">Кто нужен</span>
         <select class="field__input" name="profession">
           <option value="">Выберите профессию</option>
-          <option value="Грузчик" data-rate="400">Грузчик — от 400 ₽/час</option>
-<option value="Комплектовщик заказов" data-rate="430">Комплектовщик заказов — от 430 ₽/час</option>
-<option value="Водитель погрузчика" data-rate="550">Водитель погрузчика — от 550 ₽/час</option>
-<option value="Кладовщик" data-rate="480">Кладовщик — от 480 ₽/час</option>
-<option value="Грузчик-экспедитор" data-rate="450">Грузчик-экспедитор — от 450 ₽/час</option>
-<option value="Разнорабочий" data-rate="420">Разнорабочий — от 420 ₽/час</option>
-<option value="Подсобный рабочий" data-rate="400">Подсобный рабочий — от 400 ₽/час</option>
-<option value="Стропальщик" data-rate="600">Стропальщик — от 600 ₽/час</option>
-<option value="Монтажник" data-rate="550">Монтажник — от 550 ₽/час</option>
-<option value="Оператор производственной линии" data-rate="450">Оператор производственной линии — от 450 ₽/час</option>
-<option value="Упаковщик" data-rate="420">Упаковщик — от 420 ₽/час</option>
-<option value="Сварщик" data-rate="650">Сварщик — от 650 ₽/час</option>
-<option value="Уборщик помещений" data-rate="350">Уборщик помещений — от 350 ₽/час</option>
-<option value="Уборщик территории" data-rate="330">Уборщик территории — от 330 ₽/час</option>
-<option value="Работник теплицы" data-rate="400">Работник теплицы — от 400 ₽/час</option>
-<option value="Кухонный работник" data-rate="400">Кухонный работник — от 400 ₽/час</option>
+          <option value="Грузчик">Грузчик</option>
+<option value="Комплектовщик заказов">Комплектовщик заказов</option>
+<option value="Водитель погрузчика">Водитель погрузчика</option>
+<option value="Кладовщик">Кладовщик</option>
+<option value="Грузчик-экспедитор">Грузчик-экспедитор</option>
+<option value="Разнорабочий">Разнорабочий</option>
+<option value="Подсобный рабочий">Подсобный рабочий</option>
+<option value="Стропальщик">Стропальщик</option>
+<option value="Монтажник">Монтажник</option>
+<option value="Оператор производственной линии">Оператор производственной линии</option>
+<option value="Упаковщик">Упаковщик</option>
+<option value="Сварщик">Сварщик</option>
+<option value="Уборщик помещений">Уборщик помещений</option>
+<option value="Уборщик территории">Уборщик территории</option>
+<option value="Работник теплицы">Работник теплицы</option>
+<option value="Кухонный работник">Кухонный работник</option>
           <option value="Другое">Другое — опишу в комментарии</option>
         </select>
       </label>
