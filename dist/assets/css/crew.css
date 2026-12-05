@@ -14,9 +14,8 @@
   align-self: center;
   margin: 0;
   overflow: hidden;
-  border: 1px solid rgba(240, 180, 71, 0.34);
+  border: 0;
   background: var(--ink-2);
-  box-shadow: 0 42px 110px -58px rgba(0, 0, 0, 0.95), var(--amber-glow);
   aspect-ratio: 16 / 9;
 }
 
