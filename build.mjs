@@ -22,7 +22,6 @@ const esc = (s) => String(s)
   .replace(/"/g, '&quot;');
 const num = (n) => Number(n).toLocaleString('ru-RU').replace(/\u00A0/g, ' ');
 const read = (p) => fs.readFileSync(path.join(src, p), 'utf8').replace(/^\uFEFF/, '');
-const money = (n) => num(Math.round(n / 10) * 10);
 
 /* ---------- renderers ---------- */
 
@@ -46,24 +45,123 @@ const professionOptions = (list) => list
   .map((p) => `<option value="${esc(p.name)}" data-rate="${p.rate}">${esc(p.name)} — от ${num(p.rate)} ₽/час</option>`)
   .join('\n');
 
-const ratesTable = () => `
-<div class="table-wrap">
-<table class="table rates-table">
-  <caption class="visually-hidden">Ориентировочные ставки на рабочий персонал</caption>
-  <thead>
-    <tr><th scope="col">Профессия</th><th scope="col">Ставка, ₽/час</th><th scope="col">Смена 8 ч</th><th scope="col">Смена 12 ч</th><th scope="col">Минимальный заказ</th></tr>
-  </thead>
-  <tbody>
-    ${professions.map((p) => `<tr>
-      <th scope="row">${esc(p.name)}<span class="table__cat">${esc(p.catLabel)}</span></th>
-      <td class="num">от ${num(p.rate)}</td>
-      <td class="num">от ${money(p.rate * 8)}</td>
-      <td class="num">от ${money(p.rate * 12)}</td>
-      <td>${esc(p.min)}</td>
-    </tr>`).join('\n')}
-  </tbody>
-</table>
+const sendPanel = (back = false) => `
+<div class="form-success" data-success hidden role="status" aria-live="polite">
+  <p class="form-success__mark" data-success-mark>Заявка собрана</p>
+  <p class="form-success__text" data-success-text>Выберите, куда отправить её менеджеру — текст уже подставлен.</p>
+  <div class="send-channels" data-send-channels>
+    <a class="btn btn--copper" data-send="wa" target="_blank" rel="noopener">Отправить в WhatsApp</a>
+    <a class="btn btn--ghost" data-send="tg" target="_blank" rel="noopener">Отправить в Telegram</a>
+    <a class="btn btn--ghost" data-send="mail">Отправить на почту</a>
+  </div>
+  <textarea class="field__input" data-draft-text aria-label="Текст заявки" readonly rows="7"></textarea>
+  <div class="form-success__actions">
+    <button class="btn btn--ghost" type="button" data-copy-draft>Скопировать текст</button>
+    ${back ? '<button class="btn btn--ghost" type="button" data-success-back>Изменить состав</button>' : ''}
+  </div>
+  <p data-draft-note role="status"></p>
 </div>`;
+
+const crewBuilder = () => {
+  const cats = [...new Map(professions.map((p) => [p.cat, p.catLabel])).entries()];
+  return `
+<div class="crew-wrap" id="calc">
+<form class="crew" data-form="order" data-crew-form novalidate>
+  <div class="crew__pick">
+    <div class="crew__step"><span>01</span><h3>Кто нужен на объекте</h3></div>
+    <div class="filters crew__filters">
+      <button class="chip is-active" type="button" data-crew-filter="hot">Популярные</button>
+      ${cats.map(([id, label]) => `<button class="chip" type="button" data-crew-filter="${esc(id)}">${esc(label)}</button>`).join('')}
+      <button class="chip" type="button" data-crew-filter="all">Все</button>
+    </div>
+    <ul class="crew__list">
+      ${professions.map((p) => `<li class="crew-row" data-cat="${p.cat}"${p.hot ? ' data-hot' : ''} data-crew-item data-name="${esc(p.name)}" data-rate="${p.rate}">
+        <div class="crew-row__info">
+          <span class="crew-row__name">${esc(p.name)}</span>
+          <span class="crew-row__rate">от ${num(p.rate)} ₽/час · ${esc(p.min)}</span>
+        </div>
+        <div class="stepper">
+          <button type="button" data-step="-1" aria-label="Убрать: ${esc(p.name)}">−</button>
+          <input type="number" data-qty value="0" min="0" max="300" inputmode="numeric" aria-label="${esc(p.name)}: количество человек">
+          <button type="button" data-step="1" aria-label="Добавить: ${esc(p.name)}">+</button>
+        </div>
+      </li>`).join('\n')}
+    </ul>
+
+    <div class="crew__step"><span>02</span><h3>График и формат</h3></div>
+    <div class="crew__params">
+      <label class="field">
+        <span class="field__label">Часов в смене</span>
+        <select class="field__input" name="hours">
+          <option value="4">4 часа</option>
+          <option value="8" selected>8 часов</option>
+          <option value="12">12 часов</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field__label">Смен</span>
+        <input class="field__input" type="number" name="shifts" value="1" min="1" max="62" inputmode="numeric">
+      </label>
+      <label class="field">
+        <span class="field__label">Дата старта</span>
+        <input class="field__input" type="date" name="start">
+      </label>
+      <label class="field">
+        <span class="field__label">Формат</span>
+        <select class="field__input" name="mode">
+          <option value="Аутсорсинг" data-factor="1">Аутсорсинг</option>
+          <option value="Аутстаффинг" data-factor="1.12">Аутстаффинг</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="crew__step"><span>03</span><h3>Кому прислать смету</h3></div>
+    <div class="crew__contacts">
+      <label class="field">
+        <span class="field__label">Ваше имя</span>
+        <input class="field__input" type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться" required>
+        <span class="field__error">Напишите имя</span>
+      </label>
+      <label class="field">
+        <span class="field__label">Телефон</span>
+        <input class="field__input" type="tel" name="phone" autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
+        <span class="field__error">Введите телефон полностью</span>
+      </label>
+      <label class="field field--full">
+        <span class="field__label">Компания и объект</span>
+        <input class="field__input" type="text" name="company" autocomplete="organization" placeholder="Название, адрес или район объекта">
+      </label>
+      <label class="field field--full">
+        <span class="field__label">Комментарий</span>
+        <textarea class="field__input" name="comment" rows="2" placeholder="Допуски, спецодежда, ночные смены — всё, что важно"></textarea>
+      </label>
+    </div>
+  </div>
+
+  <aside class="crew__order">
+    <div class="crew__order-in">
+      <p class="crew__eyebrow">Ваша смена</p>
+      <ul class="crew__lines" data-crew-lines aria-live="polite"></ul>
+      <p class="crew__empty" data-crew-empty>Добавьте специалистов кнопкой «+» — состав и ориентир по стоимости появятся здесь.</p>
+      <dl class="crew__totals">
+        <div><dt>Людей в смене</dt><dd data-crew-people>0</dd></div>
+        <div><dt>Человеко-часов</dt><dd data-crew-manhours>0</dd></div>
+      </dl>
+      <p class="crew__total-label">Ориентировочная стоимость</p>
+      <p class="crew__total" data-crew-total>—</p>
+      <p class="crew__note">В ставку входят оформление, налоги, менеджер и резерв на замену. Точную смету менеджер пришлёт после брифа.</p>
+      <p class="crew__error" data-crew-error hidden role="alert">Добавьте хотя бы одного специалиста.</p>
+      <label class="check">
+        <input type="checkbox" name="consent" required>
+        <span>Согласен на обработку персональных данных по <a href="privacy.html">политике конфиденциальности</a></span>
+      </label>
+      <button class="btn btn--copper btn--wide" type="submit">Отправить менеджеру</button>
+    </div>
+  </aside>
+</form>
+${sendPanel(true)}
+</div>`;
+};
 
 const cardImage = (image, alt, sizes) => {
   const name = esc(image.replace(/\.jpg$/i, ''));
@@ -205,7 +303,7 @@ const orderModal = () => `
     <div class="order-intro">
     <p class="modal__kicker" data-modal-kicker>Заявка на персонал</p>
     <h2 class="modal__title" id="order-modal-title" data-modal-title>Запросить персонал</h2>
-    <p class="modal__lead" data-modal-lead>Соберите данные о смене. Готовый текст можно скопировать.</p>
+    <p class="modal__lead" data-modal-lead>Укажите профессию, численность и график — заявка уйдёт менеджеру.</p>
     </div>
     <form class="form" data-form="order" novalidate>
       <div class="form__row form__row--2">
@@ -244,22 +342,13 @@ const orderModal = () => `
       </label>
       <label class="check">
         <input type="checkbox" name="consent" required>
-        <span>Понимаю, что форма готовит черновик в браузере</span>
+        <span>Согласен на обработку персональных данных по <a href="privacy.html">политике конфиденциальности</a></span>
       </label>
       <div class="form__actions">
-        <button class="btn btn--copper" type="submit">Подготовить черновик</button>
-
+        <button class="btn btn--copper" type="submit">Отправить заявку</button>
       </div>
     </form>
-    <div class="form-success" data-success hidden role="status" aria-live="polite">
-      <p class="form-success__mark">Черновик готов</p>
-      <p class="form-success__text" data-success-text>Данные остались в этой вкладке.</p>
-      <textarea class="field__input" data-draft-text aria-label="Текст черновика" readonly rows="6"></textarea>
-      <div class="form-success__actions">
-        <button class="btn btn--copper" type="button" data-copy-draft>Скопировать текст</button>
-      </div>
-      <p data-draft-note role="status"></p>
-    </div>
+    ${sendPanel()}
   </div>
 </dialog>`;
 
@@ -323,6 +412,7 @@ const common = {
   '{{OGRN}}': site.ogrn,
   '{{LEGAL}}': site.legal,
   '{{SITE_URL}}': site.url,
+  '{{ORDER_ENDPOINT}}': esc(site.orderEndpoint || ''),
   '{{PROFESSION_OPTIONS}}': professionOptions(professions),
   '{{IND_FOOTER}}': industries.map((i) => `<a href="industries.html#${i.id}">${esc(i.title)}</a>`).join('\n'),
 };
@@ -332,7 +422,7 @@ const pages = [
     file: 'index.html', layout: 'index.html',
     title: 'РусРесурс — рабочий персонал в Калининграде по договору',
     desc: 'Аутсорсинг и аутстаффинг рабочего персонала в Калининграде: грузчики, разнорабочие, комплектовщики, операторы линий. Расчёт смены, подбор профессий и сравнение форматов работы.',
-    nav: 'home', bodyClass: 'page-home', og: 'warehouse-hero.webp', jsonld: true,
+    nav: 'home', bodyClass: 'page-home', og: 'hero-crew-1920.webp', jsonld: true,
   },
   {
     file: 'services.html', layout: 'services.html',
@@ -366,8 +456,8 @@ const pages = [
   },
   {
     file: 'prices.html', layout: 'prices.html',
-    title: 'Цены и калькулятор смены — от 350 ₽/час | РусРесурс',
-    desc: 'Ориентировочные ставки на рабочий персонал в Калининграде и калькулятор стоимости смены: профессия, количество людей, часы, формат работы.',
+    title: 'Расчёт и заказ смены — соберите персонал онлайн | РусРесурс',
+    desc: 'Соберите состав смены по рабочим специальностям, укажите график и получите ориентир по стоимости. Заявка с расчётом уходит менеджеру «РусРесурс».',
     nav: 'prices', bodyClass: 'page-prices', og: 'hero-main.jpg',
   },
   {
@@ -424,7 +514,8 @@ const tokenMap = {
   '{{PROFESSIONS_6}}': professionsGrid(professions.slice(0, 6)),
   '{{PROFESSIONS_FULL}}': professionsGrid(professions),
   '{{PROFESSION_FILTERS}}': professionFilters(),
-  '{{RATES_TABLE}}': ratesTable(),
+  '{{CREW_BUILDER}}': crewBuilder(),
+  '{{HOW_SCHEME}}': read('layout/how-scheme.html').trim(),
   '{{INDUSTRIES}}': industriesGrid(),
   '{{CASES_3}}': casesGrid(3),
   '{{CASES_ALL}}': casesGrid(4),

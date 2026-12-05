@@ -3,14 +3,14 @@
     <nav aria-label="Хлебные крошки">
       <ol class="breadcrumbs">
         <li><a href="index.html">Главная</a></li>
-        <li><span aria-current="page">Цены и калькулятор</span></li>
+        <li><span aria-current="page">Расчёт и заказ смены</span></li>
       </ol>
     </nav>
     <div class="page-hero__grid">
       <div>
-        <p class="eyebrow"><span class="eyebrow__num">04</span><span class="eyebrow__sep"></span>Цены</p>
-        <h1 class="page-hero__title">Сколько стоит смена</h1>
-        <p class="lead page-hero__lead">Ставки за час, смена целиком и калькулятор, который считает по вашим вводным. Никаких «цена по запросу» — ориентиры открыты.</p>
+        <p class="eyebrow"><span class="eyebrow__num">04</span><span class="eyebrow__sep"></span>Расчёт и заказ</p>
+        <h1 class="page-hero__title">Соберите смену онлайн</h1>
+        <p class="lead page-hero__lead">Добавьте специалистов, укажите график — стоимость пересчитается сразу. Готовый состав с расчётом уйдёт менеджеру.</p>
       </div>
       <div class="page-hero__aside">
         <div class="fact-list">
@@ -23,83 +23,9 @@
   </div>
 </section>
 
-<section class="section section--flush-top" id="calc">
+<section class="section section--dark">
   <div class="wrap">
-    <div class="calc calc--full ring" data-calc>
-      <div class="calc__form">
-        <h2 class="calc__title">Калькулятор смены</h2>
-        <p class="calc__sub">Укажите профессию, количество людей и график — покажем ориентир и структуру цены.</p>
-        <div class="calc__grid">
-          <label class="field">
-            <span class="field__label">Кто нужен</span>
-            <select class="field__input" name="profession">
-{{PROFESSION_OPTIONS}}
-            </select>
-          </label>
-          <div class="calc__grid calc__grid--3">
-            <label class="field">
-              <span class="field__label">Человек</span>
-              <input class="field__input" type="number" name="people" value="5" min="1" max="500" inputmode="numeric">
-            </label>
-            <label class="field">
-              <span class="field__label">Часов в смене</span>
-              <select class="field__input" name="hours">
-                <option value="4">4</option>
-                <option value="8" selected>8</option>
-                <option value="12">12</option>
-              </select>
-            </label>
-            <label class="field">
-              <span class="field__label">Смен</span>
-              <input class="field__input" type="number" name="shifts" value="1" min="1" max="31" inputmode="numeric">
-            </label>
-          </div>
-          <label class="field">
-            <span class="field__label">Формат работы</span>
-            <select class="field__input" name="mode">
-              <option value="outstaffing" data-factor="1">Аутсорсинг — работаем под ключ</option>
-              <option value="staff" data-factor="1.12">Аутстаффинг — люди в вашем процессе</option>
-            </select>
-          </label>
-          <p class="calc__hint">Расчёт включает оформление, налоги и взносы, работу менеджера и резерв на замену. Спецодежда и СИЗ — по договорённости. Итоговая смета фиксируется в договоре.</p>
-        </div>
-      </div>
-      <div class="calc__result">
-        <div>
-          <p class="calc__eyebrow">Ориентировочная стоимость</p>
-          <p class="calc__total" data-calc-total>от 16 000 ₽</p>
-          <div class="calc__breakdown">
-            <div class="calc__line"><span>Смен</span><b data-calc-shifts>1</b></div>
-            <div class="calc__line"><span>Человеко-часов</span><b data-calc-hours>40 чел.-ч</b></div>
-            <div class="calc__line"><span>Смена целиком</span><b data-calc-shift>от 16 000 ₽</b></div>
-            <div class="calc__line"><span>Ставка на человека</span><b data-calc-person>400 ₽/час</b></div>
-          </div>
-        </div>
-        <div>
-          <button class="btn btn--copper btn--wide" type="button" data-calc-order>Подготовить заявку с расчётом</button>
-          <p class="calc__note" style="margin-top: 14px">Менеджер перезвонит, уточнит объект и пришлёт смету в течение рабочего дня.</p>
-          <p class="calc__note" style="margin-top: 10px">Ставки — ориентир для Калининграда и области на 2026 год и не являются публичной офертой.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <div class="sec-head__main">
-        <p class="eyebrow"><span class="eyebrow__num">05</span><span class="eyebrow__sep"></span>Прайс</p>
-        <h2 class="sec-head__title">Ставки по профессиям</h2>
-      </div>
-      <div class="sec-head__aside">
-        <p>Ставка за час и смена целиком. Для аутстаффинга добавляется кадровое администрирование — обычно 8–12%.</p>
-      </div>
-    </div>
-    <div data-reveal>
-{{RATES_TABLE}}
-    </div>
-    <p class="table-note">Ставки указаны как ориентир и зависят от объекта, графика, ночных смен и требований к допускам. Точная цена — в смете и договоре.</p>
+{{CREW_BUILDER}}
   </div>
 </section>
 
@@ -107,7 +33,7 @@
   <div class="wrap">
     <div class="sec-head" data-reveal>
       <div class="sec-head__main">
-        <p class="eyebrow"><span class="eyebrow__num">06</span><span class="eyebrow__sep"></span>Что влияет на цену</p>
+        <p class="eyebrow"><span class="eyebrow__num">05</span><span class="eyebrow__sep"></span>Что влияет на цену</p>
         <h2 class="sec-head__title">Четыре фактора, которые меняют ставку</h2>
       </div>
     </div>
@@ -123,7 +49,7 @@
 <section class="section">
   <div class="wrap split">
     <div class="split__aside" data-reveal>
-      <p class="eyebrow"><span class="eyebrow__num">07</span><span class="eyebrow__sep"></span>Оплата</p>
+      <p class="eyebrow"><span class="eyebrow__num">06</span><span class="eyebrow__sep"></span>Оплата</p>
       <h2 class="split__title">Как платить и какие документы получите</h2>
       <p class="split__note">Работаем по договору, безналичный расчёт. Отсрочка и график платежей обсуждаются и фиксируются.</p>
     </div>
@@ -140,7 +66,7 @@
   <div class="wrap">
     <div class="sec-head" data-reveal>
       <div class="sec-head__main">
-        <p class="eyebrow"><span class="eyebrow__num">08</span><span class="eyebrow__sep"></span>Вопросы</p>
+        <p class="eyebrow"><span class="eyebrow__num">07</span><span class="eyebrow__sep"></span>Вопросы</p>
         <h2 class="sec-head__title">О цене и оплате</h2>
       </div>
     </div>
@@ -156,12 +82,12 @@
 <section class="cta-band">
   <div class="wrap cta-band__in">
     <div>
-      <h2 class="cta-band__title">Подготовьте запрос на смену</h2>
-      <p class="cta-band__text">Добавьте к расчёту дату начала и требования к персоналу. Готовый текст можно скопировать.</p>
+      <h2 class="cta-band__title">Нужна помощь с составом?</h2>
+      <p class="cta-band__text">Опишите задачу в двух словах — менеджер сам подберёт специальности и численность.</p>
     </div>
     <div class="cta-band__actions">
       <button class="btn btn--copper" type="button" data-open-order>Оставить заявку</button>
-      <a class="btn btn--outline-light" href="personnel.html">Персонал и ставки</a>
+      <a class="btn btn--outline-light" href="personnel.html">Рабочие специальности</a>
     </div>
   </div>
 </section>

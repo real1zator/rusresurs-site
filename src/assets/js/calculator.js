@@ -1,10 +1,20 @@
-/* РусРесурс — калькулятор смены */
+/* РусРесурс — сбор смены: состав, график, ориентир по стоимости */
 (function () {
   'use strict';
 
   const fmt = (n) => new Intl.NumberFormat('ru-RU').format(Math.round(n)).replace(/\u00A0/g, ' ');
-  const STORAGE = 'rr-calc-state';
-
+  const plural = (n, one, few, many) => {
+    const d = n % 10;
+    const h = n % 100;
+    if (d === 1 && h !== 11) return one;
+    if (d >= 2 && d <= 4 && (h < 12 || h > 14)) return few;
+    return many;
+  };
+  const clamp = (value, def, min, max) => {
+    const v = parseInt(value, 10);
+    return Number.isFinite(v) ? Math.max(min, Math.min(max, v)) : def;
+  };
+  const STORAGE = 'rr-crew-state';
   const readState = () => {
     try { return JSON.parse(sessionStorage.getItem(STORAGE) || 'null'); } catch (e) { return null; }
   };
@@ -12,102 +22,129 @@
     try { sessionStorage.setItem(STORAGE, JSON.stringify(state)); } catch (e) { /* noop */ }
   };
 
-  document.querySelectorAll('[data-calc]').forEach((calc) => {
-    const form = calc;
-    const profession = form.querySelector('[name="profession"]');
-    const people = form.querySelector('[name="people"]');
-    const hours = form.querySelector('[name="hours"]');
-    const shifts = form.querySelector('[name="shifts"]');
-    const mode = form.querySelector('[name="mode"]');
-    const totalEl = calc.querySelector('[data-calc-total]');
-    const shiftEl = calc.querySelector('[data-calc-shift]');
-    const personEl = calc.querySelector('[data-calc-person]');
-    const hoursEl = calc.querySelector('[data-calc-hours]');
-    const shiftsEl = calc.querySelector('[data-calc-shifts]');
-    const orderBtn = calc.querySelector('[data-calc-order]');
-    if (!profession || !people || !hours) return;
+  window.RR = window.RR || {};
 
-    const rate = () => {
-      const opt = profession.options[profession.selectedIndex];
-      return opt ? Number(opt.dataset.rate) || 400 : 400;
-    };
-    const factor = () => {
-      if (!mode) return 1;
-      const opt = mode.options[mode.selectedIndex];
-      return opt ? Number(opt.dataset.factor) || 1 : 1;
-    };
-    const int = (el, def, min, max) => {
-      const v = parseInt(el.value, 10);
-      if (!Number.isFinite(v)) return def;
-      return Math.max(min, Math.min(max, v));
-    };
+  document.querySelectorAll('[data-crew-form]').forEach((crew) => {
+    const rows = Array.from(crew.querySelectorAll('[data-crew-item]'));
+    const chips = Array.from(crew.querySelectorAll('[data-crew-filter]'));
+    let filter = 'hot';
+    const { hours, shifts, start, mode } = crew.elements;
+    const linesEl = crew.querySelector('[data-crew-lines]');
+    const emptyEl = crew.querySelector('[data-crew-empty]');
+    const peopleEl = crew.querySelector('[data-crew-people]');
+    const manHoursEl = crew.querySelector('[data-crew-manhours]');
+    const totalEl = crew.querySelector('[data-crew-total]');
+    const errorEl = crew.querySelector('[data-crew-error]');
+    if (!rows.length || !hours || !shifts) return;
 
-    const state = () => ({
-      profession: profession.value,
-      people: int(people, 1, 1, 500),
-      hours: int(hours, 8, 4, 24),
-      shifts: shifts ? int(shifts, 1, 1, 31) : 1,
-      mode: mode ? mode.value : '',
-    });
+    const input = (row) => row.querySelector('[data-qty]');
+    const factor = () => Number(mode?.selectedOptions[0]?.dataset.factor) || 1;
 
-    const calcValues = () => {
-      const s = state();
-      const base = rate() * factor();
-      const perShift = base * s.hours * s.people;
-      const total = perShift * s.shifts;
-      const rounded = Math.ceil(total / 100) * 100;
+    const values = () => {
+      const h = clamp(hours.value, 8, 1, 24);
+      const s = clamp(shifts.value, 1, 1, 62);
+      const k = factor();
+      const picked = rows
+        .map((row) => ({ name: row.dataset.name, rate: Number(row.dataset.rate) || 0, n: clamp(input(row).value, 0, 0, 300) }))
+        .filter((item) => item.n > 0)
+        .map((item) => ({ ...item, perShift: Math.ceil(item.rate * k * item.n * h / 100) * 100 }));
+      const people = picked.reduce((sum, item) => sum + item.n, 0);
+      const perHour = picked.reduce((sum, item) => sum + item.rate * item.n, 0) * k;
       return {
-        ...s,
-        rate: base,
-        perShift: Math.ceil(perShift / 100) * 100,
-        total: rounded,
-        manHours: s.people * s.hours * s.shifts,
+        picked, people, hours: h, shifts: s,
+        manHours: people * h * s,
+        total: Math.ceil(perHour * h * s / 100) * 100,
+        start: start?.value || '',
+        mode: mode?.value || '',
       };
     };
 
     const render = () => {
-      const v = calcValues();
-      if (totalEl) totalEl.innerHTML = 'от ' + fmt(v.total) + '&nbsp;₽';
-      if (shiftEl) shiftEl.textContent = 'от ' + fmt(v.perShift) + ' ₽';
-      if (personEl) personEl.textContent = fmt(v.rate) + ' ₽/час';
-      if (hoursEl) hoursEl.textContent = fmt(v.manHours) + ' чел.-ч';
-      if (shiftsEl) shiftsEl.textContent = v.shifts;
-      saveState(v);
+      const v = values();
+      rows.forEach((row) => {
+        const picked = clamp(input(row).value, 0, 0, 300) > 0;
+        row.classList.toggle('is-picked', picked);
+        row.hidden = !(filter === 'all' || filter === row.dataset.cat || (filter === 'hot' && ('hot' in row.dataset || picked)));
+      });
+      linesEl.replaceChildren(...v.picked.map((item) => {
+        const li = document.createElement('li');
+        const name = document.createElement('b');
+        name.textContent = item.name;
+        const meta = document.createElement('span');
+        meta.textContent = item.n + ' чел. · от ' + fmt(item.perShift) + ' ₽/смена';
+        li.append(name, meta);
+        return li;
+      }));
+      emptyEl.hidden = v.people > 0;
+      peopleEl.textContent = fmt(v.people);
+      manHoursEl.textContent = fmt(v.manHours);
+      totalEl.textContent = v.people ? 'от ' + fmt(v.total) + ' ₽' : '—';
+      if (v.people) errorEl.hidden = true;
+      saveState({
+        qty: Object.fromEntries(v.picked.map((item) => [item.name, item.n])),
+        hours: v.hours, shifts: v.shifts, start: v.start, mode: v.mode,
+      });
     };
 
-    const restore = () => {
-      const saved = readState();
-      if (!saved) return;
-      if (saved.profession) {
-        const exists = Array.from(profession.options).some((o) => o.value === saved.profession);
-        if (exists) profession.value = saved.profession;
-      }
-      if (saved.people) people.value = saved.people;
+    const saved = readState();
+    if (saved) {
+      rows.forEach((row) => { if (saved.qty?.[row.dataset.name]) input(row).value = saved.qty[row.dataset.name]; });
       if (saved.hours) hours.value = String(saved.hours);
-      if (shifts && saved.shifts) shifts.value = saved.shifts;
+      if (saved.shifts) shifts.value = saved.shifts;
+      if (start && saved.start) start.value = saved.start;
       if (mode && saved.mode) mode.value = saved.mode;
-    };
-    restore();
+    }
+    if (start) {
+      const now = new Date();
+      start.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    }
+
+    crew.addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-crew-filter]');
+      if (chip) {
+        filter = chip.dataset.crewFilter;
+        chips.forEach((item) => item.classList.toggle('is-active', item === chip));
+        render();
+        return;
+      }
+      const btn = e.target.closest('[data-step]');
+      if (!btn) return;
+      const field = input(btn.closest('[data-crew-item]'));
+      field.value = clamp(clamp(field.value, 0, 0, 300) + Number(btn.dataset.step), 0, 0, 300);
+      render();
+    });
+    crew.addEventListener('input', render);
+    crew.addEventListener('change', render);
     render();
 
-    [profession, people, hours, shifts, mode].forEach((el) => {
-      if (!el) return;
-      el.addEventListener('input', render);
-      el.addEventListener('change', render);
-    });
+    crew.rrValidate = () => {
+      const ok = values().people > 0;
+      errorEl.hidden = ok;
+      if (!ok) rows[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
+      return ok;
+    };
 
-    if (orderBtn) {
-      orderBtn.addEventListener('click', () => {
-        const v = calcValues();
-        const label = profession.options[profession.selectedIndex]
-          ? profession.options[profession.selectedIndex].text.split('—')[0].trim()
-          : 'персонал';
-        const modeLabel = mode ? mode.options[mode.selectedIndex].text : 'аутсорсинг';
-        const comment = 'Расчёт: ' + v.people + ' чел.\n' + label + ', ' + v.hours + ' ч, ' + v.shifts + ' смен(а), ' + modeLabel + '. Ориентир — от ' + fmt(v.total) + ' ₽.';
-        if (window.RR && window.RR.openOrder) {
-          window.RR.openOrder({ profession: profession.value, people: v.people, comment: comment });
-        }
-      });
-    }
+    crew.rrSummary = () => {
+      const v = values();
+      const date = v.start ? v.start.split('-').reverse().join('.') : 'уточнить';
+      return [
+        'Состав смены:',
+        ...v.picked.map((item) => '— ' + item.name + ': ' + item.n + ' чел.'),
+        'Всего: ' + v.people + ' чел., ' + fmt(v.manHours) + ' чел.-ч',
+        'График: ' + v.hours + ' ч × ' + v.shifts + ' ' + plural(v.shifts, 'смена', 'смены', 'смен') + ', старт: ' + date,
+        'Формат: ' + v.mode,
+        'Ориентир: от ' + fmt(v.total) + ' ₽',
+      ].join('\n');
+    };
+
+    window.RR.crewAdd = (name) => {
+      const row = rows.find((item) => item.dataset.name === name);
+      if (!row || crew.hidden) return false;
+      const field = input(row);
+      field.value = clamp(field.value, 0, 0, 299) + 1;
+      render();
+      crew.closest('.crew-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return true;
+    };
   });
 })();

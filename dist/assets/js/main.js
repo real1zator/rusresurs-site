@@ -262,7 +262,7 @@
     if (opts.mode === 'vacancy') {
       if (titleEl) titleEl.textContent = 'Отклик на вакансию';
       if (kickerEl) kickerEl.textContent = 'Работа в «РусРесурс»';
-      if (leadEl) leadEl.textContent = 'Заполните черновик отклика, чтобы сохранить контакт и сообщить о себе.';
+      if (leadEl) leadEl.textContent = 'Оставьте контакт и пару слов о себе — отклик уйдёт менеджеру по персоналу.';
       setFieldVisible('company', false);
       setFieldVisible('profession', false);
       setFieldVisible('people', false);
@@ -279,7 +279,7 @@
     } else {
       if (titleEl) titleEl.textContent = opts.title || 'Запросить персонал';
       if (kickerEl) kickerEl.textContent = 'Заявка на персонал';
-      if (leadEl) leadEl.textContent = 'Укажите профессию, численность и график. Форма подготовит текст, который можно скопировать.';
+      if (leadEl) leadEl.textContent = 'Укажите профессию, численность и график — заявка уйдёт менеджеру.';
       setFieldVisible('company', true);
       setFieldVisible('profession', true);
       setFieldVisible('people', true);
@@ -327,6 +327,7 @@
   $$('[data-order]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
+      if (window.RR.crewAdd && window.RR.crewAdd(btn.dataset.profession || '')) return;
       openOrder({ profession: btn.dataset.profession || '' });
     });
   });
@@ -348,6 +349,7 @@
     let d = value.replace(/\D/g, '');
     if (d.startsWith('8')) d = '7' + d.slice(1);
     if (!d.startsWith('7')) d = '7' + d;
+    if (d.length > 11 && /^7[78]/.test(d)) d = '7' + d.slice(2);
     d = d.slice(0, 11);
     let out = '+7';
     if (d.length > 1) out += ' (' + d.slice(1, 4);
@@ -371,11 +373,49 @@
     if (wrap) wrap.classList.toggle('has-error', on);
   };
 
+  const channels = document.body.dataset;
+  const deliver = async (successEl, text, subject) => {
+    const mark = successEl.querySelector('[data-success-mark]');
+    const info = successEl.querySelector('[data-success-text]');
+    const links = successEl.querySelector('[data-send-channels]');
+    const body = encodeURIComponent(text);
+    const setLink = (key, href) => {
+      const link = successEl.querySelector('[data-send="' + key + '"]');
+      if (!link) return;
+      link.hidden = !href;
+      if (href) link.href = href;
+    };
+    setLink('wa', channels.wa ? channels.wa + '?text=' + body : '');
+    setLink('tg', channels.tg ? channels.tg + '?text=' + body : '');
+    setLink('mail', channels.mail ? 'mailto:' + channels.mail + '?subject=' + encodeURIComponent(subject) + '&body=' + body : '');
+    if (mark) mark.textContent = 'Заявка собрана';
+    if (info) info.textContent = 'Выберите, куда отправить её менеджеру — текст уже подставлен.';
+    if (links) links.hidden = false;
+    if (!channels.endpoint) return;
+    try {
+      const res = await fetch(channels.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ subject: subject, message: text, page: location.href }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      if (mark) mark.textContent = 'Заявка отправлена';
+      if (info) info.textContent = 'Менеджер получил заявку и свяжется с вами в рабочее время.';
+      if (links) links.hidden = true;
+    } catch {
+      if (info) info.textContent = 'Автоматически отправить не получилось. Отправьте заявку менеджеру в мессенджер — текст уже подставлен.';
+    }
+  };
+
   const bindOrderForm = (f) => {
     const scope = f.closest('.modal__box') || f.parentElement;
     const successEl = scope ? scope.querySelector('[data-success]') : null;
     const draft = successEl?.querySelector('[data-draft-text]');
     const note = successEl?.querySelector('[data-draft-note]');
+    successEl?.querySelector('[data-success-back]')?.addEventListener('click', () => {
+      successEl.hidden = true;
+      f.hidden = false;
+    });
     successEl?.querySelector('[data-copy-draft]')?.addEventListener('click', async () => {
       if (!draft || !note) return;
       try {
@@ -388,9 +428,9 @@
       }
     });
 
-    f.addEventListener('submit', (e) => {
+    f.addEventListener('submit', async (e) => {
       e.preventDefault();
-      let ok = true;
+      let ok = typeof f.rrValidate !== 'function' || f.rrValidate();
       const name = f.elements.name;
       const phone = f.elements.phone;
       const consent = f.elements.consent;
@@ -411,9 +451,11 @@
 
       if (!successEl || !draft) return;
       const fields = new FormData(f);
+      const subject = f.dataset.mode === 'vacancy' ? 'Отклик на вакансию' : 'Заявка на персонал';
       const lines = [
-        f.dataset.mode === 'vacancy' ? 'Отклик на вакансию' : 'Запрос на персонал',
+        subject + ' — РусРесурс',
         scope?.querySelector('[data-order-summary]')?.textContent,
+        typeof f.rrSummary === 'function' ? f.rrSummary() : '',
       ];
       for (const [key, label] of Object.entries({
         name: 'Имя', phone: 'Телефон', company: 'Компания',
@@ -424,9 +466,13 @@
         if (value && !input?.closest('[hidden]')) lines.push(label + ': ' + value);
       }
       draft.value = lines.filter(Boolean).join('\n');
+      const submit = f.querySelector('[type="submit"]');
+      if (submit) submit.disabled = true;
+      await deliver(successEl, draft.value, subject);
+      if (submit) submit.disabled = false;
       f.hidden = true;
       successEl.hidden = false;
-      draft.focus({ preventScroll: true });
+      successEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     });
 
     f.addEventListener('input', (e) => {

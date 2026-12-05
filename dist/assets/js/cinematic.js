@@ -3,10 +3,9 @@
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const hero = document.querySelector('[data-shift-console]');
-  const consoleEl = hero && hero.querySelector('[data-console]');
+  const consoleEl = document.querySelector('[data-console]');
 
-  if (hero && consoleEl) {
+  if (consoleEl) {
     const stations = Array.from(consoleEl.querySelectorAll('.station'));
     const fields = {
       kicker: consoleEl.querySelector('[data-station-kicker]'),
@@ -56,7 +55,7 @@
       '.case-card',
       '.rev-card',
       '.post-card',
-      '.calc',
+      '.crew-wrap',
       '.cta-band',
       '.footer',
     ].join(',');
@@ -162,7 +161,7 @@
 
     window.addEventListener('touchstart', (event) => {
       if (event.touches.length !== 1) return;
-      if (event.target.closest('dialog, input, textarea, select, [data-track], .nav, .tabbar')) return;
+      if (event.target.closest('dialog, input, textarea, select, [data-track], .nav, .tabbar, .crew-wrap')) return;
       if (document.body.classList.contains('nav-open')) return;
 
       stopAnimation();
@@ -217,24 +216,12 @@
         clearProps: 'transform,opacity',
       });
 
-      if (consoleEl) {
-        gsap.from(consoleEl, {
-          y: 34,
-          opacity: 0,
-          scale: 0.975,
-          duration: 1.05,
-          delay: 0.16,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-        });
-      }
-
       if (window.ScrollTrigger) {
-        const heroImage = document.querySelector('.shift-hero__media img');
+        const heroImage = document.querySelector('.shift-hero__photo img');
         if (heroImage) {
           gsap.to(heroImage, {
-            scale: 1.12,
-            yPercent: 5,
+            scale: 1.06,
+            yPercent: 2,
             ease: 'none',
             scrollTrigger: {
               trigger: '.shift-hero',

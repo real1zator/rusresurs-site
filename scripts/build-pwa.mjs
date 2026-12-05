@@ -22,7 +22,7 @@ export function buildPwa(src, dist, routes) {
   const walk = part => fs.readdirSync(path.join(dist, part), { withFileTypes: true })
     .flatMap(entry => entry.isDirectory() ? walk(part + '/' + entry.name) : [part + '/' + entry.name]);
   const files = ['./', ...routes, 'manifest.webmanifest', 'offline.html', ...walk('assets').filter(name =>
-    /\.(css|js|woff2|svg|png)$/.test(name) || /warehouse-hero(?:-compact)?\.webp$/.test(name))];
+    /\.(css|js|woff2|svg|png)$/.test(name) || /hero-crew-\d+\.webp$/.test(name))];
   const worker = fs.readFileSync(path.join(src, 'pwa', 'sw.js'), 'utf8');
   const hash = createHash('sha256').update(worker);
   for (const name of files.slice(1)) hash.update(fs.readFileSync(path.join(dist, name)));
