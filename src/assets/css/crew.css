@@ -1288,12 +1288,23 @@ html.snap-home .rev-card {
   .plan-progress { transition: none; }
 }
 
-/* ---------- контакты: выбор «кому позвонить» и карточки команды ---------- */
+/* ---------- контакты: карточки людей, выбор «кому позвонить» ---------- */
+
+.ico {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
 
 .call-modal {
-  width: min(760px, calc(100vw - 28px));
+  width: min(820px, calc(100vw - 28px));
   background: #14120e;
   color: var(--paper);
+  border-color: rgba(240, 180, 71, 0.3);
+}
+
+.call-modal .modal__box {
+  background: #14120e;
   border-color: rgba(240, 180, 71, 0.3);
 }
 
@@ -1308,160 +1319,230 @@ html.snap-home .rev-card {
 }
 
 .call-modal .modal__title {
+  margin-bottom: 22px;
   color: var(--paper);
-}
-
-.call-modal .modal__lead {
-  color: rgba(236, 229, 215, 0.66);
+  font-size: clamp(28px, 3.4vw, 42px);
 }
 
 .call-modal .modal__kicker {
   color: var(--copper-2);
 }
 
-.call-cards,
-.team-grid {
+.pcard-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
   gap: 14px;
 }
 
-.call-card,
-.team-card {
-  display: grid;
-  align-content: start;
-  gap: 10px;
-  padding: 18px;
-  border: 1px solid rgba(240, 180, 71, 0.28);
-  background: rgba(236, 229, 215, 0.04);
-  transition: border-color 0.25s var(--ease), background 0.25s var(--ease), transform 0.25s var(--ease);
+.pcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(240, 180, 71, 0.26);
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(240, 180, 71, 0.13), transparent 60%),
+    linear-gradient(180deg, rgba(236, 229, 215, 0.06), rgba(236, 229, 215, 0.02));
+  color: var(--paper);
+  transition: border-color 0.3s var(--ease), transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 
-.call-card:hover,
-.team-card:hover {
-  border-color: var(--copper-2);
-  background: rgba(240, 180, 71, 0.08);
+.pcard:hover {
+  border-color: rgba(240, 180, 71, 0.7);
+  box-shadow: 0 24px 50px -30px rgba(240, 180, 71, 0.55);
+  transform: translateY(-3px);
 }
 
-.call-card__head,
-.team-card__head {
+.pcard__head {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
 }
 
-.call-card__ava {
+.pcard__ava {
   position: relative;
   display: grid;
   flex: none;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--copper-2), var(--copper));
+  background: linear-gradient(135deg, #f6ca72, var(--copper));
   color: #17130d;
   font-family: var(--font-display);
-  font-size: 24px;
+  font-size: 28px;
   font-weight: 650;
+  line-height: 1;
 }
 
-.call-card__ava::after {
+.pcard__ava::after {
   content: "";
   position: absolute;
   inset: -1px;
   border: 1px solid rgba(240, 180, 71, 0.7);
   border-radius: 50%;
   animation: phoneRing 3s ease-out infinite;
+  pointer-events: none;
 }
 
-.call-card__name,
-.team-card__name {
+.pcard__id {
+  min-width: 0;
+}
+
+.pcard__name {
   margin: 0;
   color: var(--paper);
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: 30px;
   font-weight: 600;
   line-height: 1;
   text-transform: uppercase;
 }
 
-.call-card__role,
-.team-card__role {
-  margin: 4px 0 0;
+.pcard__role {
+  display: inline-block;
+  margin: 8px 0 0;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(240, 180, 71, 0.16);
   color: var(--copper-2);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-.call-card__short {
-  margin: 0;
-  color: var(--paper);
-  font-size: 15px;
-  font-weight: 650;
-}
-
-.call-card__for,
-.team-card__for {
-  margin: 0;
-  color: rgba(236, 229, 215, 0.66);
-  font-size: 13.5px;
-  line-height: 1.5;
-}
-
-.call-card__actions,
-.team-card__actions {
+.pcard__duties {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 8px;
-  margin-top: 4px;
-}
-
-.call-card__actions .btn {
-  min-height: 48px;
-  padding-inline: 14px;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.call-card__num {
-  font-size: 11px;
-  font-weight: 650;
-  letter-spacing: 0.04em;
-  opacity: 0.8;
-  text-transform: none;
-}
-
-.call-card .btn--ghost,
-.team-card .btn--ghost {
-  border-color: rgba(236, 229, 215, 0.34);
-  color: var(--paper);
-}
-
-.call-card .btn--ghost:hover,
-.team-card .btn--ghost:hover {
-  border-color: var(--copper-2);
-  background: transparent;
-  color: var(--copper-2);
-}
-
-.team-card {
-  gap: 14px;
-  padding: clamp(20px, 2.4vw, 30px);
-  background: #14120e;
-  color: var(--paper);
-}
-
-.team-card__about {
+  gap: 9px;
   margin: 0;
-  color: var(--paper);
-  font-size: 15.5px;
-  line-height: 1.6;
+  padding: 0;
+  list-style: none;
 }
 
-.team-card__actions .btn {
+.pcard__duties li {
+  position: relative;
+  padding-left: 22px;
+  color: rgba(236, 229, 215, 0.9);
+  font-size: 14.5px;
+  line-height: 1.35;
+}
+
+.pcard__duties li::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 0.42em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--copper-2);
+  box-shadow: 0 0 10px rgba(240, 180, 71, 0.8);
+}
+
+.pcard__actions {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.pcard__call {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
   min-height: 52px;
+  padding: 8px 18px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #f6ca72, #d8952f);
+  color: #17130d;
+  text-decoration: none;
+  transition: filter 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.pcard__call:hover {
+  filter: brightness(1.08);
+}
+
+.pcard__call-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pcard__call-num {
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pcard__ico {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(236, 229, 215, 0.24);
+  border-radius: 14px;
+  background: rgba(236, 229, 215, 0.05);
+  font-size: 24px;
+  text-decoration: none;
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.pcard__ico--tg {
+  color: #4cb4e9;
+}
+
+.pcard__ico--wa {
+  color: #3ed17a;
+}
+
+.pcard__ico--tg:hover {
+  border-color: #4cb4e9;
+  background: #2a9fd8;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.pcard__ico--wa:hover {
+  border-color: #3ed17a;
+  background: #25b865;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.pcard--lg {
+  gap: 20px;
+  padding: clamp(24px, 2.6vw, 34px);
+}
+
+.pcard--lg .pcard__ava {
+  width: 68px;
+  height: 68px;
+  font-size: 32px;
+}
+
+.pcard--lg .pcard__name {
+  font-size: 36px;
+}
+
+.pcard--lg .pcard__duties li {
+  font-size: 16px;
+}
+
+.pcard-grid--page {
+  gap: 20px;
 }
 
 .contact-row__phones {
@@ -1486,38 +1567,188 @@ html.snap-home .rev-card {
 }
 
 @media (max-width: 700px) {
-  .call-cards,
-  .team-grid {
+  .pcard-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .call-card {
-    padding: 14px;
-    gap: 8px;
+  .pcard {
+    gap: 14px;
+    padding: 18px;
+    border-radius: 20px;
   }
 
-  .call-card__for {
-    font-size: 13px;
+  .pcard__name {
+    font-size: 27px;
+  }
+
+  .pcard__ava {
+    width: 52px;
+    height: 52px;
+    font-size: 25px;
+  }
+
+  .pcard__duties {
+    gap: 7px;
+  }
+
+  .pcard__actions {
+    gap: 6px;
+  }
+
+  .pcard__call {
+    padding: 8px 12px;
+  }
+
+  .pcard__call-num {
+    font-size: 14.5px;
+    letter-spacing: 0;
+  }
+
+  .pcard__ico {
+    width: 46px;
+    height: 46px;
+    font-size: 22px;
+  }
+
+  .pcard__duties li {
+    font-size: 14px;
   }
 
   .call-modal .modal__box {
-    padding: 22px 16px 18px;
+    padding: 22px 14px 16px;
   }
 
-  .call-modal .modal__lead {
+  .call-modal .modal__title {
     margin-bottom: 14px;
   }
 }
 
+/* ---------- отправка заявки: получатели ---------- */
+
+.send-channels {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+}
+
+.send-targets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.send-target {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid rgba(21, 18, 13, 0.18);
+  border-radius: 14px;
+  background: rgba(255, 252, 245, 0.7);
+  color: #17130d;
+  text-decoration: none;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.send-target:hover {
+  border-color: #17130d;
+  transform: translateY(-1px);
+}
+
+.send-target__ico {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  color: #fff;
+  font-size: 20px;
+}
+
+.send-target--wa .send-target__ico {
+  background: #25b865;
+}
+
+.send-target--tg .send-target__ico {
+  background: #2a9fd8;
+}
+
+.send-target__txt {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.send-target__txt b {
+  overflow: hidden;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.send-target__txt i {
+  color: var(--steel);
+  font-size: 11.5px;
+  font-style: normal;
+}
+
+.send-target__ok {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  color: #1c9c52;
+  font-weight: 800;
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.send-target.is-sent {
+  border-color: #1c9c52;
+  background: rgba(37, 184, 101, 0.1);
+}
+
+.send-target.is-sent .send-target__ok {
+  opacity: 1;
+  transform: none;
+}
+
+.send-all {
+  width: 100%;
+}
+
+.send-all:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+@media (max-width: 700px) {
+  .send-targets {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .call-card__ava::after { animation: none; }
+  .pcard__ava::after { animation: none; }
 }
 
-.call-modal .modal__box {
-  background: #14120e;
-  border-color: rgba(240, 180, 71, 0.3);
-}
+@media (max-width: 380px) {
+  .pcard {
+    padding: 16px 14px;
+  }
 
-.call-modal .modal__title {
-  font-size: clamp(28px, 3.4vw, 42px);
+  .pcard__call {
+    padding: 8px 10px;
+  }
+
+  .pcard__call-num {
+    font-size: 13px;
+  }
+
+  .pcard__ico {
+    width: 42px;
+    font-size: 20px;
+  }
 }

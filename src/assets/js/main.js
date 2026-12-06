@@ -408,17 +408,35 @@
     const info = successEl.querySelector('[data-success-text]');
     const links = successEl.querySelector('[data-send-channels]');
     const body = encodeURIComponent(text);
-    const setLink = (key, href) => {
-      const link = successEl.querySelector('[data-send="' + key + '"]');
-      if (!link) return;
-      link.hidden = !href;
-      if (href) link.href = href;
+    const targets = Array.from(successEl.querySelectorAll('[data-send-kind]'));
+    const all = successEl.querySelector('[data-send-all]');
+    const refreshAll = () => {
+      const left = targets.filter((t) => !t.classList.contains('is-sent')).length;
+      if (all) {
+        all.disabled = !left;
+        all.textContent = left === targets.length ? 'Отправить всем' : left ? 'Отправить дальше · осталось ' + left : 'Отправлено всем';
+      }
     };
-    setLink('wa', channels.wa ? channels.wa + '?text=' + body : '');
-    setLink('tg', channels.tg ? channels.tg + '?text=' + body : '');
-    setLink('mail', channels.mail ? 'mailto:' + channels.mail + '?subject=' + encodeURIComponent(subject) + '&body=' + body : '');
+    targets.forEach((t) => {
+      t.classList.remove('is-sent');
+      t.href = t.dataset.sendKind === 'wa'
+        ? 'https://wa.me/' + t.dataset.to + '?text=' + body
+        : 'https://t.me/' + t.dataset.to;
+      t.onclick = () => {
+        t.classList.add('is-sent');
+        refreshAll();
+        if (t.dataset.sendKind === 'tg' && navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+        const hint = successEl.querySelector('[data-draft-note]');
+        if (hint && t.dataset.sendKind === 'tg') hint.textContent = 'Текст заявки скопирован — вставьте его в чат Telegram.';
+      };
+    });
+    if (all) all.onclick = () => {
+      const next = targets.find((t) => !t.classList.contains('is-sent'));
+      if (next) next.click();
+    };
+    refreshAll();
     if (mark) mark.textContent = 'Заявка собрана';
-    if (info) info.textContent = 'Выберите, куда отправить её менеджеру — текст уже подставлен.';
+    if (info) info.textContent = 'Отправьте заявку менеджерам — текст уже подставлен. Нажмите «Отправить всем» или выберите получателя.';
     if (links) links.hidden = false;
     if (!channels.endpoint) return;
     try {
@@ -432,7 +450,7 @@
       if (info) info.textContent = 'Менеджер получил заявку и свяжется с вами в рабочее время.';
       if (links) links.hidden = true;
     } catch {
-      if (info) info.textContent = 'Автоматически отправить не получилось. Отправьте заявку менеджеру в мессенджер — текст уже подставлен.';
+      if (info) info.textContent = 'Автоматически отправить не получилось. Отправьте заявку менеджерам в мессенджер — текст уже подставлен.';
     }
   };
 

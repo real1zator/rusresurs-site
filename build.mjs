@@ -44,16 +44,27 @@ const professionOptions = (list) => list
   .map((p) => `<option value="${esc(p.name)}">${esc(p.name)}</option>`)
   .join('\n');
 
+const sendTargets = () => {
+  const list = (site.contacts || []);
+  const wa = list.map((c) => ({ kind: 'wa', to: c.wa, name: c.name, sub: 'WhatsApp · ' + c.role }));
+  const tg = list.map((c) => ({ kind: 'tg', to: c.tg, name: '@' + c.tg, sub: 'Telegram · ' + c.name }));
+  return [...wa, ...tg];
+};
 const sendPanel = (back = false) => `
 <div class="form-success" data-success hidden role="status" aria-live="polite">
   <p class="form-success__mark" data-success-mark>Заявка собрана</p>
-  <p class="form-success__text" data-success-text>Выберите, куда отправить её менеджеру — текст уже подставлен.</p>
+  <p class="form-success__text" data-success-text>Отправьте заявку менеджерам — текст уже подставлен. Нажмите «Отправить всем» или выберите получателя.</p>
   <div class="send-channels" data-send-channels>
-    <a class="btn btn--copper" data-send="wa" target="_blank" rel="noopener">Отправить в WhatsApp</a>
-    <a class="btn btn--ghost" data-send="tg" target="_blank" rel="noopener">Отправить в Telegram</a>
-    <a class="btn btn--ghost" data-send="mail">Отправить на почту</a>
+    <div class="send-targets">
+      ${sendTargets().map((t) => `<a class="send-target send-target--${t.kind}" data-send-kind="${t.kind}" data-to="${esc(t.to)}" target="_blank" rel="noopener">
+        <span class="send-target__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-${t.kind}"/></svg></span>
+        <span class="send-target__txt"><b>${esc(t.name)}</b><i>${esc(t.sub)}</i></span>
+        <span class="send-target__ok" aria-hidden="true">✓</span>
+      </a>`).join('\n      ')}
+    </div>
+    <button class="btn btn--copper send-all" type="button" data-send-all>Отправить всем</button>
   </div>
-  <textarea class="field__input" data-draft-text aria-label="Текст заявки" readonly rows="7"></textarea>
+  <textarea class="field__input" data-draft-text aria-label="Текст заявки" readonly rows="6"></textarea>
   <div class="form-success__actions">
     <button class="btn btn--ghost" type="button" data-copy-draft>Скопировать текст</button>
     ${back ? '<button class="btn btn--ghost" type="button" data-success-back>Изменить состав</button>' : ''}
@@ -62,6 +73,19 @@ const sendPanel = (back = false) => `
 </div>`;
 
 const contactList = site.contacts || [];
+const ico = (id) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-${id}"/></svg>`;
+const contactCard = (c, cls) => `<article class="${cls}">
+  <div class="pcard__head">
+    <span class="pcard__ava" aria-hidden="true">${esc(c.initials)}</span>
+    <div class="pcard__id"><h3 class="pcard__name">${esc(c.name)}</h3><p class="pcard__role">${esc(c.role)}</p></div>
+  </div>
+  <ul class="pcard__duties">${c.duties.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+  <div class="pcard__actions">
+    <a class="pcard__call" href="tel:${c.href}" data-call-direct><span class="pcard__call-label">Позвонить</span><span class="pcard__call-num">${esc(c.phone)}</span></a>
+    <a class="pcard__ico pcard__ico--tg" href="https://t.me/${c.tg}" target="_blank" rel="noopener" data-call-direct aria-label="Написать ${esc(c.name)} в Telegram">${ico('tg')}</a>
+    <a class="pcard__ico pcard__ico--wa" href="https://wa.me/${c.wa}" target="_blank" rel="noopener" data-call-direct aria-label="Написать ${esc(c.name)} в WhatsApp">${ico('wa')}</a>
+  </div>
+</article>`;
 const callModal = () => `
 <dialog class="modal call-modal" id="call-modal" aria-labelledby="call-modal-title">
   <div class="modal__box">
@@ -70,37 +94,14 @@ const callModal = () => `
     </button>
     <p class="modal__kicker">Позвонить</p>
     <h2 class="modal__title" id="call-modal-title">Кому позвонить?</h2>
-    <p class="modal__lead">Выберите, с кем удобнее поговорить — каждый отвечает за свой вопрос.</p>
-    <div class="call-cards">
-      ${contactList.map((c) => `<article class="call-card">
-        <div class="call-card__head">
-          <span class="call-card__ava" aria-hidden="true">${esc(c.initials)}</span>
-          <div><h3 class="call-card__name">${esc(c.name)}</h3><p class="call-card__role">${esc(c.role)}</p></div>
-        </div>
-        <p class="call-card__short">${esc(c.short)}</p>
-        <p class="call-card__for">${esc(c.callFor)}</p>
-        <div class="call-card__actions">
-          <a class="btn btn--copper" href="tel:${c.href}" data-call-direct>Позвонить<span class="call-card__num">${esc(c.phone)}</span></a>
-          <a class="btn btn--ghost call-card__wa" href="${c.wa}" target="_blank" rel="noopener" data-call-direct aria-label="Написать ${esc(c.name)} в WhatsApp">WhatsApp</a>
-        </div>
-      </article>`).join('\n')}
+    <div class="pcard-grid">
+      ${contactList.map((c) => contactCard(c, 'pcard')).join('\n')}
     </div>
   </div>
 </dialog>`;
 
-const teamCards = () => `<div class="team-grid">
-${contactList.map((c) => `  <article class="team-card">
-    <div class="team-card__head">
-      <span class="call-card__ava" aria-hidden="true">${esc(c.initials)}</span>
-      <div><h3 class="team-card__name">${esc(c.name)}</h3><p class="team-card__role">${esc(c.role)}</p></div>
-    </div>
-    <p class="team-card__about">${esc(c.about)}</p>
-    <p class="team-card__for">${esc(c.callFor)}</p>
-    <div class="team-card__actions">
-      <a class="btn btn--copper" href="tel:${c.href}" data-call-direct>${esc(c.phone)}</a>
-      <a class="btn btn--ghost" href="${c.wa}" target="_blank" rel="noopener" data-call-direct>WhatsApp</a>
-    </div>
-  </article>`).join('\n')}
+const teamCards = () => `<div class="pcard-grid pcard-grid--page">
+${contactList.map((c) => contactCard(c, 'pcard pcard--lg')).join('\n')}
 </div>`;
 
 const callLinks = () => contactList.map((c) => `<a href="tel:${c.href}" data-call-direct>${esc(c.name)} · ${esc(c.phone)}</a>`).join('\n        ');
@@ -578,6 +579,7 @@ const tokenMap = {
   '{{SHIFT_HERO}}': read('layout/shift-hero.html').trim(),
   '{{TICKER}}': ticker(),
   '{{CALL_MODAL}}': callModal(),
+  '{{ICON_SPRITE}}': `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol><symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol></svg>`,
   '{{TEAM_CARDS}}': teamCards(),
   '{{CALL_LINKS}}': callLinks(),
   '{{STAT_STAFF}}': String(site.stats.staff),
