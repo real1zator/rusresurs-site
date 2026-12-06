@@ -1071,3 +1071,38 @@
     color: var(--paper);
   }
 }
+
+/* ---------- мобильный магнит: родной scroll-snap, без JS-подтяжек ---------- */
+
+html.snap-home {
+  scroll-snap-type: y proximity;
+  overscroll-behavior-y: none;
+}
+
+html.snap-home :is(
+  .shift-hero__copy,
+  .shift-hero__metrics,
+  .shift-hero__links,
+  .shift-console,
+  .sec-head,
+  .split__aside,
+  .svc-row,
+  .action-prompt,
+  .ind-tile,
+  .prof-card,
+  .value-item,
+  .step,
+  .case-card,
+  .rev-card,
+  .post-card,
+  .crew-wrap,
+  .cta-band,
+  .footer
+) {
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+}
+
+html.snap-home .rev-card {
+  scroll-snap-align: none;
+}
