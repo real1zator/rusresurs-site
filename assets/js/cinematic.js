@@ -33,6 +33,38 @@
       button.addEventListener('focus', () => activate(button));
       if (finePointer) button.addEventListener('mouseenter', () => activate(button));
     });
+
+    // автопоказ этапов, пока пользователь сам не взял управление
+    if (!reduced && stations.length > 1 && 'IntersectionObserver' in window) {
+      const readout = consoleEl.querySelector('.shift-console__readout');
+      let timer = 0;
+      let visible = false;
+      let hovered = false;
+      let stopped = false;
+      const next = () => {
+        const i = stations.findIndex((item) => item.classList.contains('is-active'));
+        activate(stations[(i + 1) % stations.length]);
+      };
+      const sync = () => {
+        clearInterval(timer);
+        timer = 0;
+        const on = visible && !hovered && !stopped && !document.hidden;
+        consoleEl.classList.toggle('is-auto', on);
+        if (on) timer = setInterval(next, 3600);
+      };
+      const stop = () => {
+        if (stopped) return;
+        stopped = true;
+        if (readout) readout.setAttribute('aria-live', 'polite');
+        sync();
+      };
+      if (readout) readout.setAttribute('aria-live', 'off');
+      new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }, { threshold: 0.35 }).observe(consoleEl);
+      document.addEventListener('visibilitychange', sync);
+      ['pointerdown', 'keydown', 'focusin'].forEach((type) => consoleEl.addEventListener(type, stop));
+      consoleEl.addEventListener('mouseenter', () => { hovered = true; sync(); });
+      consoleEl.addEventListener('mouseleave', () => { hovered = false; sync(); });
+    }
   }
 
   const magneticScroll = () => {
