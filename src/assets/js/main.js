@@ -435,6 +435,7 @@
       if (next) next.click();
     };
     refreshAll();
+    window.RR_track?.('order_submit');
     if (mark) mark.textContent = 'Заявка собрана';
     if (info) info.textContent = 'Отправьте заявку менеджерам — текст уже подставлен. Нажмите «Отправить всем» или выберите получателя.';
     if (links) links.hidden = false;

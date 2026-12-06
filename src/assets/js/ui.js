@@ -88,4 +88,22 @@
     });
     callModal.querySelectorAll('a[data-call-direct]').forEach((a) => a.addEventListener('click', () => { if (a.target !== '_blank') closeCall(); }));
   }
+
+  /* ---------- цели Метрики и GA4 (включаются, когда в сборке указаны ID счётчиков) ---------- */
+  const M = window.RR_M || {};
+  window.RR_track = (goal) => {
+    try { if (M.ym && window.ym) window.ym(M.ym, 'reachGoal', goal); } catch (e) { /* noop */ }
+    try { if (M.ga && window.gtag) window.gtag('event', goal); } catch (e) { /* noop */ }
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href], button[data-open-order], [data-send-all]');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    if (a.matches('[data-send-all]')) window.RR_track('order_send_all');
+    else if (a.dataset.sendKind) window.RR_track('order_send_' + a.dataset.sendKind);
+    else if (href.startsWith('tel:')) window.RR_track(a.hasAttribute('data-call-direct') ? 'call_click' : 'call_open');
+    else if (/wa\.me|whatsapp/.test(href)) window.RR_track('whatsapp_click');
+    else if (/t\.me\//.test(href)) window.RR_track('telegram_click');
+    else if (a.matches('button[data-open-order]')) window.RR_track('order_open');
+  }, true);
 })();

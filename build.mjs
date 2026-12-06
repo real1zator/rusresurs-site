@@ -16,6 +16,9 @@ const reviews = readJSON('reviews.json');
 const faq = readJSON('faq.json');
 const vacancies = readJSON('vacancies.json');
 const articles = readJSON('articles.json');
+const landings = readJSON('landings.json');
+const seo = site.seo || {};
+const today = new Date().toISOString().slice(0, 10);
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -278,7 +281,7 @@ const faqFull = () => faq.map((g, gi) => `
 const faqNav = () => faq.map((g, i) => `<a href="#faq-${i + 1}">${esc(g.group)}</a>`).join('\n');
 
 const vacancyCard = (v) => `
-<article class="vac-card" data-item data-type="${esc(v.type)}" data-search="${esc((v.title + ' ' + v.city + ' ' + v.category + ' ' + v.type + ' ' + v.requirements).toLowerCase())}">
+<article class="vac-card" id="${v.id}" data-item data-type="${esc(v.type)}" data-search="${esc((v.title + ' ' + v.city + ' ' + v.category + ' ' + v.type + ' ' + v.requirements).toLowerCase())}">
   <div class="vac-card__head">
     <div>
       <p class="vac-card__cat">${esc(v.category)}</p>
@@ -441,6 +444,216 @@ const jsonld = JSON.stringify({
   founder: { '@type': 'Organization', name: site.legal },
 }, null, 2);
 
+/* ---------- SEO: schema.org, head extras, landing pages ---------- */
+
+const orgId = `${site.url}/#org`;
+const phoneIntl = (h) => h.replace(/^\+7(\d{3})(\d{3})(\d{2})(\d{2})$/, '+7-$1-$2-$3-$4');
+const orgNode = {
+  '@type': ['EmploymentAgency', 'LocalBusiness'],
+  '@id': orgId,
+  name: 'РусРесурс',
+  alternateName: ['Русресурс', 'Рус Ресурс', 'RusResurs', 'РР'],
+  legalName: site.legal,
+  url: `${site.url}/`,
+  logo: { '@type': 'ImageObject', url: `${site.url}/assets/img/icon-512.png`, width: 512, height: 512 },
+  image: [`${site.url}/assets/img/og-rusresurs.jpg`],
+  description: 'Кадровое агентство в Калининграде: аутсорсинг и аутстаффинг рабочего персонала, подработка и вакансии на складах, производствах и стройках.',
+  email: site.email,
+  telephone: (site.contacts || []).map((c) => phoneIntl(c.href)),
+  foundingDate: String(site.founded),
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Калининград',
+    streetAddress: 'Московский проспект, 44, БЦ «Балтийский», 7 этаж, офис 702',
+    addressRegion: 'Калининградская область',
+    addressCountry: 'RU',
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Калининград' },
+    { '@type': 'AdministrativeArea', name: 'Калининградская область' },
+  ],
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '09:00',
+    closes: '18:00',
+  },
+  contactPoint: (site.contacts || []).map((c) => ({
+    '@type': 'ContactPoint',
+    name: `${c.name}, ${c.role.toLowerCase()}`,
+    telephone: phoneIntl(c.href),
+    contactType: c.role === 'Директор' ? 'management' : 'customer service',
+    areaServed: 'RU',
+    availableLanguage: 'ru',
+  })),
+  sameAs: [site.telegram].filter(Boolean),
+};
+const websiteNode = {
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  url: `${site.url}/`,
+  name: 'РусРесурс',
+  alternateName: ['Русресурс', 'Рус Ресурс', 'RusResurs', 'РусРесурс — кадровое агентство в Калининграде'],
+  inLanguage: 'ru-RU',
+  publisher: { '@id': orgId },
+};
+
+const salaryOf = (v) => {
+  const nums = (v.salary.match(/\d[\d\s\u00A0]*/g) || []).map((x) => Number(x.replace(/\D/g, '')));
+  if (!nums.length) return null;
+  const value = { '@type': 'QuantitativeValue', unitText: 'DAY' };
+  if (/^\s*от/i.test(v.salary)) value.minValue = nums[0];
+  else if (nums.length > 1) { value.minValue = nums[0]; value.maxValue = nums[1]; } else value.value = nums[0];
+  return { '@type': 'MonetaryAmount', currency: 'RUB', value };
+};
+const validThrough = new Date(Date.now() + 60 * 864e5).toISOString().slice(0, 10);
+const jobNode = (v) => ({
+  '@type': 'JobPosting',
+  title: v.title,
+  description: `<p>${esc(v.title)} в Калининграде. График: ${esc(v.schedule)}. Тип занятости: ${esc(v.type.toLowerCase())}. Требования: ${esc(v.requirements)}. Официальное оформление по ТК РФ, выплаты два раза в месяц.</p>`,
+  identifier: { '@type': 'PropertyValue', name: 'РусРесурс', value: v.id },
+  datePosted: today,
+  validThrough,
+  employmentType: v.type === 'Постоянная' ? 'FULL_TIME' : 'TEMPORARY',
+  hiringOrganization: { '@type': 'Organization', name: 'РусРесурс', sameAs: `${site.url}/`, logo: `${site.url}/assets/img/icon-512.png` },
+  jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: 'Калининград', addressRegion: 'Калининградская область', addressCountry: 'RU' } },
+  baseSalary: salaryOf(v) || undefined,
+  directApply: false,
+  url: `${site.url}/vacancies.html#${v.id}`,
+});
+
+const faqNode = (items) => ({
+  '@type': 'FAQPage',
+  mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+});
+
+const schemaFor = (page, extra = []) => {
+  const url = `${site.url}/${page.file === 'index.html' ? '' : page.file}`;
+  const crumb = page.crumb || page.title.split(/ — | \| /)[0];
+  const graph = [orgNode, websiteNode, {
+    '@type': page.file === 'contacts.html' ? 'ContactPage' : page.file === 'about.html' ? 'AboutPage' : 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: page.title,
+    description: page.desc,
+    inLanguage: 'ru-RU',
+    isPartOf: { '@id': `${site.url}/#website` },
+    about: { '@id': orgId },
+  }];
+  if (page.file !== 'index.html') {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site.url}/` },
+        { '@type': 'ListItem', position: 2, name: crumb, item: url },
+      ],
+    });
+  }
+  graph.push(...extra);
+  return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>`;
+};
+
+const headExtra = (robots) => {
+  const lines = [
+    `<meta name="robots" content="${robots}">`,
+    '<meta name="geo.region" content="RU-KGD"><meta name="geo.placename" content="Калининград">',
+    '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
+    '<meta name="twitter:card" content="summary_large_image">',
+  ];
+  if (seo.yandexVerification) lines.push(`<meta name="yandex-verification" content="${esc(seo.yandexVerification)}">`);
+  if (seo.googleVerification) lines.push(`<meta name="google-site-verification" content="${esc(seo.googleVerification)}">`);
+  lines.push(`<script>window.RR_M=${JSON.stringify({ ym: seo.metrikaId ? Number(seo.metrikaId) : 0, ga: seo.ga4Id || '' })};</script>`);
+  if (seo.metrikaId) {
+    lines.push(`<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(${Number(seo.metrikaId)},"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>`);
+  }
+  if (seo.ga4Id) {
+    lines.push(`<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(seo.ga4Id)}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${esc(seo.ga4Id)}');</script>`);
+  }
+  return lines.join('\n');
+};
+const bodyStart = seo.metrikaId ? `<noscript><div><img src="https://mc.yandex.ru/watch/${Number(seo.metrikaId)}" style="position:absolute;left:-9999px" alt=""></div></noscript>` : '';
+
+const landingLinks = () => landings.map((l) => `<a href="${l.file}">${esc(l.crumb)}</a>`).join('\n        ');
+
+const landingContent = (l) => {
+  const num = (i) => String(i + 1).padStart(2, '0');
+  const sections = l.sections.map((sec, si) => {
+    const head = `<h2 class="split__title">${esc(sec.h2)}</h2>${sec.text ? `<p class="split__note">${esc(sec.text)}</p>` : ''}`;
+    let body = '';
+    if (sec.list) body = `<div class="value-list" data-reveal>${sec.list.map((t, i) => `<div class="value-item"><span class="value-item__num">${num(i)}</span><div><h3 class="value-item__title">${esc(t)}</h3></div></div>`).join('')}</div>`;
+    if (sec.steps) body = `<div class="value-list" data-reveal>${sec.steps.map((t, i) => `<div class="value-item"><span class="value-item__num">${num(i)}</span><div><h3 class="value-item__title">${esc(t)}</h3></div></div>`).join('')}</div>`;
+    if (sec.vacancies) body = `<div class="vac-list" data-reveal>${vacancies.filter((v) => v.category === sec.vacancies).map(vacancyCard).join('')}</div>`;
+    const wide = sec.vacancies;
+    return `<section class="section${si % 2 ? ' section--paper2' : ''}">
+  <div class="wrap ${wide ? '' : 'split'}">
+    ${wide ? `<div class="sec-head" data-reveal><div class="sec-head__main"><p class="eyebrow"><span class="eyebrow__sep"></span>${esc(l.eyebrow)}</p>${head.replace('split__title', 'sec-head__title').replace(/<p class="split__note">.*?<\/p>/, '')}</div><div class="sec-head__aside">${sec.text ? `<p>${esc(sec.text)}</p>` : ''}</div></div>${body}` : `<div class="split__aside" data-reveal>${head}</div>${body}`}
+  </div>
+</section>`;
+  }).join('\n');
+  const others = landings.filter((x) => x.file !== l.file).map((x) => `<a class="btn btn--ghost" href="${x.file}">${esc(x.crumb)}</a>`).join('');
+  return `<section class="page-hero page-hero--ruled">
+  <div class="wrap">
+    <nav aria-label="Хлебные крошки">
+      <ol class="breadcrumbs">
+        <li><a href="index.html">Главная</a></li>
+        <li><span aria-current="page">${esc(l.crumb)}</span></li>
+      </ol>
+    </nav>
+    <div class="page-hero__grid">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__sep"></span>${esc(l.eyebrow)}</p>
+        <h1 class="page-hero__title">${esc(l.h1)}</h1>
+        <p class="lead page-hero__lead">${esc(l.lead)}</p>
+        <div class="page-hero__actions">
+          <a class="btn btn--copper" href="vacancies.html">Смотреть вакансии</a>
+          <button class="btn btn--ghost" type="button" data-open-order>Оставить заявку</button>
+        </div>
+      </div>
+      <div class="page-hero__aside">
+        <div class="fact-list">
+          ${l.facts.map(([n, t]) => `<div class="fact-list__item"><span class="fact-list__num">${esc(n)}</span><span class="fact-list__label">${esc(t)}</span></div>`).join('\n          ')}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+${sections}
+
+<section class="section">
+  <div class="wrap split">
+    <div class="split__aside" data-reveal>
+      <h2 class="split__title">Частые вопросы</h2>
+      <p class="split__note">Если не нашли ответ — позвоните менеджеру.</p>
+    </div>
+    <div class="faq-list" data-reveal>
+      ${l.faq.map(([q, a]) => faqItem({ q, a })).join('\n')}
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap cta-band__in">
+    <div>
+      <h2 class="cta-band__title">Готовы выйти на смену?</h2>
+      <p class="cta-band__text">Оставьте заявку или позвоните — менеджер подберёт вакансию и график.</p>
+    </div>
+    <div class="cta-band__actions">
+      <a class="cta-band__phone" href="tel:{{PHONE_HREF}}">Позвонить нам</a>
+      <button class="btn btn--copper" type="button" data-open-order>Оставить заявку</button>
+      <a class="btn btn--outline-light" href="vacancies.html">Все вакансии</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <p class="section__note">Читайте также: ${others}</p>
+  </div>
+</section>
+`;
+};
+
 /* ---------- page assembly ---------- */
 
 const common = {
@@ -578,6 +791,8 @@ const tokenMap = {
   '{{ORDER_MODAL}}': '',
   '{{SHIFT_HERO}}': read('layout/shift-hero.html').trim(),
   '{{TICKER}}': ticker(),
+  '{{LANDING_LINKS}}': landingLinks(),
+  '{{BODY_START}}': bodyStart,
   '{{CALL_MODAL}}': callModal(),
   '{{ICON_SPRITE}}': `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol><symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol></svg>`,
   '{{TEAM_CARDS}}': teamCards(),
@@ -591,9 +806,9 @@ const tokenMap = {
 
 const layoutTemplate = read('layout/base.html');
 
-function renderLayout({ title, desc, file, bodyClass, og, content, jsonldFlag }) {
+function renderLayout({ title, desc, file, bodyClass, og, content, schema = '', robots = 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1' }) {
   const canonical = `${site.url}/${file === 'index.html' ? '' : file}`;
-  const ogImage = `${site.url}/assets/img/${og || 'hero-main.jpg'}`;
+  const ogImage = `${site.url}/assets/img/${og || 'og-rusresurs.jpg'}`;
   let html = layoutTemplate
     .replaceAll('{{TITLE}}', esc(title))
     .replaceAll('{{DESCRIPTION}}', esc(desc))
@@ -605,10 +820,10 @@ function renderLayout({ title, desc, file, bodyClass, og, content, jsonldFlag })
     .replaceAll('{{ORDER_MODAL}}', orderModal())
     .replaceAll('{{CONTENT}}', content)
     .replaceAll('{{EXTRA_SCRIPTS}}', '')
+    .replaceAll('{{HEAD_EXTRA}}', headExtra(robots))
     .replaceAll('{{PRELOAD}}', '<link rel="preload" href="assets/fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/oswald-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>');
 
-  const ld = jsonldFlag ? `<script type="application/ld+json">${jsonld}</script>` : '';
-  html = html.replace('{{JSONLD}}', ld);
+  html = html.replace('{{JSONLD}}', schema);
 
   for (const [k, v] of Object.entries(common)) html = html.split(k).join(v);
   for (const [k, v] of Object.entries(tokenMap)) html = html.split(k).join(v);
@@ -620,11 +835,26 @@ function renderLayout({ title, desc, file, bodyClass, og, content, jsonldFlag })
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
 
+for (const l of landings) {
+  pages.push({
+    file: l.file, title: l.title, desc: l.desc, crumb: l.crumb, nav: 'vacancies',
+    bodyClass: 'page-landing', og: 'og-rusresurs.jpg', content: landingContent(l),
+    extra: [faqNode(l.faq)],
+  });
+}
+
 for (const page of pages) {
-  const content = read(`pages/${page.layout}`).replaceAll('{{JSONLD}}', '');
+  const content = page.content ?? read(`pages/${page.layout}`).replaceAll('{{JSONLD}}', '');
+  const extra = page.extra ? [...page.extra] : [];
+  if (page.file === 'index.html') extra.push(faqNode(faq.flatMap((g) => g.items).slice(0, 5).map((i) => [i.q, i.a])));
+  if (page.file === 'faq.html') extra.push(faqNode(faq.flatMap((g) => g.items).map((i) => [i.q, i.a])));
+  if (page.file === 'vacancies.html') extra.push(...vacancies.map(jobNode));
+  const noindex = page.file === '404.html';
   const html = renderLayout({
     title: page.title, desc: page.desc, file: page.file,
-    bodyClass: page.bodyClass, og: page.og, content, jsonldFlag: page.jsonld,
+    bodyClass: page.bodyClass, og: 'og-rusresurs.jpg', content,
+    schema: noindex ? '' : schemaFor(page, extra),
+    robots: noindex ? 'noindex,follow' : undefined,
   });
   fs.writeFileSync(path.join(dist, page.file), html);
 }
@@ -649,7 +879,18 @@ for (const a of articles) {
     bodyClass: 'page-article',
     og: a.cover,
     content,
-    jsonldFlag: false,
+    schema: schemaFor({ file: `blog-${a.slug}.html`, title: `${a.title} — РусРесурс`, desc: a.excerpt, crumb: a.title }, [{
+      '@type': 'BlogPosting',
+      headline: a.title,
+      description: a.excerpt,
+      image: `${site.url}/assets/img/${a.cover}`,
+      datePublished: a.date,
+      dateModified: a.date,
+      inLanguage: 'ru-RU',
+      mainEntityOfPage: `${site.url}/blog-${a.slug}.html`,
+      author: { '@id': orgId },
+      publisher: { '@id': orgId },
+    }]),
   });
   fs.writeFileSync(path.join(dist, `blog-${a.slug}.html`), html);
 }
@@ -679,10 +920,12 @@ for (const f of fs.readdirSync(path.join(src, 'img'))) {
 buildPwa(src, dist, [...pages.map(page => page.file), ...articles.map(article => 'blog-' + article.slug + '.html')]);
 
 /* sitemap + robots */
-const urls = pages.filter((p) => p.file !== '404.html').map((p) => `  <url><loc>${site.url}/${p.file === 'index.html' ? '' : p.file}</loc><changefreq>monthly</changefreq><priority>${p.file === 'index.html' ? '1.0' : '0.7'}</priority></url>`);
-for (const a of articles) urls.push(`  <url><loc>${site.url}/blog-${a.slug}.html</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>`);
+const prio = (f) => (f === 'index.html' ? '1.0' : /^(vacancies|prices|kadrovoe|podrabotka|rabota)/.test(f) ? '0.9' : '0.7');
+const urls = pages.filter((p) => p.file !== '404.html').map((p) => `  <url><loc>${site.url}/${p.file === 'index.html' ? '' : p.file}</loc><lastmod>${today}</lastmod><changefreq>${/^(vacancies|index)/.test(p.file) ? 'weekly' : 'monthly'}</changefreq><priority>${prio(p.file)}</priority></url>`);
+for (const a of articles) urls.push(`  <url><loc>${site.url}/blog-${a.slug}.html</loc><lastmod>${a.date}</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>`);
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
-fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
+fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /offline.html\nDisallow: /404.html\n\nSitemap: ${site.url}/sitemap.xml\n`);
+if (seo.indexNowKey) fs.writeFileSync(path.join(dist, `${seo.indexNowKey}.txt`), seo.indexNowKey);
 fs.writeFileSync(path.join(dist, '.nojekyll'), '');
 
 console.log(`Built ${pages.length} pages + ${articles.length} articles into dist/`);
