@@ -34,6 +34,7 @@
     const errorEl = crew.querySelector('[data-crew-error]');
     if (!rows.length || !hours || !shifts) return;
     let filter = 'all';
+    let shownPeople = null;
 
     const input = (row) => row.querySelector('[data-qty]');
     const people = (n) => n + ' ' + plural(n, 'человек', 'человека', 'человек');
@@ -69,6 +70,14 @@
       }));
       emptyEl.hidden = v.people > 0;
       peopleEl.textContent = v.people + ' чел.';
+      if (shownPeople !== null && shownPeople !== v.people) {
+        [peopleEl, countEl].forEach((el) => {
+          el.classList.remove('is-pop');
+          void el.offsetWidth;
+          el.classList.add('is-pop');
+        });
+      }
+      shownPeople = v.people;
       countEl.textContent = v.people ? 'Выбрано: ' + people(v.people) : 'Никого не выбрано';
       if (v.people) {
         errorEl.hidden = true;

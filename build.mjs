@@ -61,6 +61,11 @@ const sendPanel = (back = false) => `
   <p data-draft-note role="status"></p>
 </div>`;
 
+const ticker = () => {
+  const row = `<div class="ticker__row">${professions.map((p) => `<span class="ticker__item">${esc(p.name)}</span>`).join('')}</div>`;
+  return `<div class="ticker" aria-hidden="true"><div class="ticker__track" data-ticker>${row}${row}</div></div>`;
+};
+
 const crewBuilder = (titleTag = 'h2') => {
   const cats = [...new Map(professions.map((p) => [p.cat, p.catLabel])).entries()];
   return `
@@ -459,7 +464,7 @@ const pages = [
   {
     file: 'about.html', layout: 'about.html',
     title: 'О компании «РусРесурс» — кадровое агентство с 2018 года',
-    desc: 'Работаем с 2018 года, 600+ человек в штате, 20 000+ сотрудников выведено на объекты. Лицензированное кадровое агентство в Калининграде.',
+    desc: 'Работаем с 2018 года, 647 человек в штате, более 21 000 выходов на объекты. Лицензированное кадровое агентство в Калининграде.',
     nav: 'about', bodyClass: 'page-about', og: 'about-team.jpg',
   },
   {
@@ -527,6 +532,12 @@ const tokenMap = {
   '{{BLOG_FILTERS}}': blogFilters(),
   '{{ORDER_MODAL}}': '',
   '{{SHIFT_HERO}}': read('layout/shift-hero.html').trim(),
+  '{{TICKER}}': ticker(),
+  '{{STAT_STAFF}}': String(site.stats.staff),
+  '{{STAT_STAFF_FMT}}': site.stats.staff.toLocaleString('ru-RU'),
+  '{{STAT_PROVIDED}}': String(site.stats.provided),
+  '{{STAT_PROVIDED_FMT}}': site.stats.provided.toLocaleString('ru-RU'),
+  '{{STAT_LIVE}}': `data-live-rate="${site.stats.providedPerDay}" data-live-from="${site.stats.statsDate}"`,
 };
 
 const layoutTemplate = read('layout/base.html');

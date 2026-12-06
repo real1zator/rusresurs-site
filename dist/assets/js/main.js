@@ -125,19 +125,48 @@
   const numberFormat = new Intl.NumberFormat('ru-RU');
   const fmt = (n) => numberFormat.format(n).replace(/\u00A0/g, ' ');
   const counters = $$('[data-count]');
-  if (counters.length && !reduced) {
+  if (counters.length) {
+    const DAY = 864e5;
+    // «живой» счётчик растёт в течение рабочего дня (07:00–21:00) и одинаков для всех посетителей
+    const targetOf = (el) => {
+      const base = Number(el.dataset.count);
+      const rate = Number(el.dataset.liveRate);
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(el.dataset.liveFrom || '');
+      if (!rate || !m) return base;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const days = Math.max(0, Math.round((today - new Date(+m[1], m[2] - 1, +m[3])) / DAY));
+      const part = Math.max(0, Math.min(1, ((now - today) / 36e5 - 7) / 14));
+      return base + Math.floor(rate * (days + part));
+    };
+    const paint = (el, n) => {
+      el.textContent = (el.dataset.prefix || '') + fmt(n) + (el.dataset.suffix || '');
+      el.rrShown = n;
+    };
+    const watch = (el) => {
+      if (!el.dataset.liveRate) return;
+      setInterval(() => {
+        const n = targetOf(el);
+        if (n === el.rrShown) return;
+        paint(el, n);
+        if (reduced) return;
+        el.classList.remove('is-tick');
+        void el.offsetWidth;
+        el.classList.add('is-tick');
+      }, 5000);
+    };
     const run = (el) => {
-      const target = Number(el.dataset.count);
-      const suffix = el.dataset.suffix || '';
-      const dur = 1300;
+      const target = targetOf(el);
+      if (reduced) { paint(el, target); watch(el); return; }
+      const dur = 1600;
       const start = performance.now();
       const tick = (now) => {
-        const p = Math.min(1, (now - start) / dur);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = fmt(Math.round(target * eased)) + suffix;
+        const p = Math.max(0, Math.min(1, (now - start) / dur));
+        paint(el, Math.round(target * (1 - Math.pow(1 - p, 4))));
         if (p < 1) requestAnimationFrame(tick);
+        else watch(el);
       };
-      el.textContent = '0' + suffix;
+      paint(el, 0);
       requestAnimationFrame(tick);
     };
     if ('IntersectionObserver' in window) {
@@ -572,6 +601,31 @@
     wrap.setAttribute('aria-label', 'Таблица, прокручивается по горизонтали');
     table.parentNode.insertBefore(wrap, table);
     wrap.appendChild(table);
+  });
+
+  /* ---------- статус офиса: Пн–Пт 9:00–18:00 по Калининграду ---------- */
+  $$('[data-office-status]').forEach((el) => {
+    const label = el.querySelector('span');
+    const update = () => {
+      let day, hour;
+      try {
+        const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Kaliningrad', weekday: 'short', hour: 'numeric', hour12: false }).formatToParts(new Date());
+        day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.find((x) => x.type === 'weekday').value);
+        hour = Number(parts.find((x) => x.type === 'hour').value) % 24;
+      } catch (e) { return; }
+      const workday = day >= 1 && day <= 5;
+      const open = workday && hour >= 9 && hour < 18;
+      let text = 'Менеджер на связи · офис открыт до 18:00';
+      if (!open) {
+        const when = workday && hour < 9 ? 'сегодня в 9:00'
+          : (day >= 1 && day <= 4) || day === 0 ? 'завтра в 9:00' : 'в понедельник в 9:00';
+        text = 'Заявку примем сейчас · ответим ' + when;
+      }
+      el.classList.toggle('is-open', open);
+      label.textContent = text;
+    };
+    update();
+    setInterval(update, 60000);
   });
 
   $$('[data-now]').forEach((el) => { el.textContent = new Date().toLocaleDateString('ru-RU'); });

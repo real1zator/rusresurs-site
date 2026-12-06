@@ -21,9 +21,10 @@
   "region": "Калининград и Калининградская область",
   "stats": {
     "founded": "2018",
-    "staff": "600+",
-    "provided": "20 000+",
-    "industries": "6"
+    "staff": 647,
+    "provided": 21384,
+    "industries": "6",
+    "providedPerDay": 34,
+    "statsDate": "2026-12-06"
   }
 }
-

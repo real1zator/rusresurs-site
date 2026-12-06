@@ -19,8 +19,8 @@
       <div class="page-hero__aside">
         <div class="fact-list">
           <div class="fact-list__item"><span class="fact-list__num">2018</span><span class="fact-list__label">год основания</span></div>
-          <div class="fact-list__item"><span class="fact-list__num">600+</span><span class="fact-list__label">человек в штате</span></div>
-          <div class="fact-list__item"><span class="fact-list__num">20 000+</span><span class="fact-list__label">сотрудников выведено</span></div>
+          <div class="fact-list__item"><span class="fact-list__num" data-count="{{STAT_STAFF}}">{{STAT_STAFF_FMT}}</span><span class="fact-list__label">человек в штате</span></div>
+          <div class="fact-list__item"><span class="fact-list__num" data-count="{{STAT_PROVIDED}}" {{STAT_LIVE}}>{{STAT_PROVIDED_FMT}}</span><span class="fact-list__label">сотрудников выведено</span></div>
         </div>
       </div>
     </div>
@@ -31,8 +31,8 @@
   <div class="wrap">
     <div class="stat-row" data-reveal>
       <div class="stat-row__item"><p class="stat-row__num">2018</p><p class="stat-row__label">год, с которого работаем</p></div>
-      <div class="stat-row__item"><p class="stat-row__num" data-count="600" data-suffix="+">600+</p><p class="stat-row__label">человек в штате агентства</p></div>
-      <div class="stat-row__item"><p class="stat-row__num" data-count="20000" data-suffix="+">20 000+</p><p class="stat-row__label">сотрудников выведено на объекты</p></div>
+      <div class="stat-row__item"><p class="stat-row__num" data-count="{{STAT_STAFF}}">{{STAT_STAFF_FMT}}</p><p class="stat-row__label">человек в штате агентства</p></div>
+      <div class="stat-row__item"><p class="stat-row__num" data-count="{{STAT_PROVIDED}}" {{STAT_LIVE}}>{{STAT_PROVIDED_FMT}}</p><p class="stat-row__label">сотрудников выведено на объекты</p></div>
       <div class="stat-row__item"><p class="stat-row__num">6</p><p class="stat-row__label">отраслей: от автозаводов до частных заказов</p></div>
     </div>
   </div>
