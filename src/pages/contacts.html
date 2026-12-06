@@ -12,8 +12,8 @@
         <h1 class="page-hero__title">Офис в центре Калининграда</h1>
         <p class="lead page-hero__lead">Московский проспект, 44, БЦ «Балтийский», 7 этаж, офис 702. Позвоните или приезжайте — покажем документы и посчитаем смену.</p>
         <div class="page-hero__actions">
-          <a class="btn btn--copper" href="tel:+74012000000">Позвонить</a>
-          <a class="btn btn--ghost" href="https://wa.me/74012000000" target="_blank" rel="noopener">Написать в WhatsApp</a>
+          <a class="btn btn--copper" href="tel:{{PHONE_HREF}}">Позвонить</a>
+          <a class="btn btn--ghost" href="https://wa.me/79527911919" target="_blank" rel="noopener">Написать в WhatsApp</a>
         </div>
       </div>
       <div class="page-hero__aside">
@@ -27,13 +27,26 @@
   </div>
 </section>
 
+<section class="section section--flush-top team-section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-head__main">
+        <p class="eyebrow"><span class="eyebrow__num">01</span><span class="eyebrow__sep"></span>Команда</p>
+        <h2 class="sec-head__title">С кем говорить</h2>
+      </div>
+      <div class="sec-head__aside"><p>Выберите того, кто отвечает за ваш вопрос, — так вы быстрее получите ответ.</p></div>
+    </div>
+    {{TEAM_CARDS}}
+  </div>
+</section>
+
 <section class="section section--flush-top">
   <div class="wrap contact-grid">
     <div>
       <dl class="contact-list">
         <div class="contact-row">
           <dt>Телефон</dt>
-          <dd><a class="contact-row__big" href="tel:+74012000000">+7 (4012) 00-00-00</a></dd>
+          <dd class="contact-row__phones">{{CALL_LINKS}}</dd>
         </div>
         <div class="contact-row">
           <dt>Email</dt>
@@ -50,7 +63,7 @@
         <div class="contact-row">
           <dt>Мессенджеры</dt>
           <dd>
-            <a href="https://wa.me/74012000000" target="_blank" rel="noopener">WhatsApp</a> ·
+            <a href="https://wa.me/79527911919" target="_blank" rel="noopener">WhatsApp</a> ·
             <a href="https://t.me/rusresurs39" target="_blank" rel="noopener">Telegram</a>
           </dd>
         </div>

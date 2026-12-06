@@ -61,6 +61,50 @@ const sendPanel = (back = false) => `
   <p data-draft-note role="status"></p>
 </div>`;
 
+const contactList = site.contacts || [];
+const callModal = () => `
+<dialog class="modal call-modal" id="call-modal" aria-labelledby="call-modal-title">
+  <div class="modal__box">
+    <button class="modal__close" type="button" data-close aria-label="Закрыть">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 1l16 16M17 1L1 17" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+    <p class="modal__kicker">Позвонить</p>
+    <h2 class="modal__title" id="call-modal-title">Кому позвонить?</h2>
+    <p class="modal__lead">Выберите, с кем удобнее поговорить — каждый отвечает за свой вопрос.</p>
+    <div class="call-cards">
+      ${contactList.map((c) => `<article class="call-card">
+        <div class="call-card__head">
+          <span class="call-card__ava" aria-hidden="true">${esc(c.initials)}</span>
+          <div><h3 class="call-card__name">${esc(c.name)}</h3><p class="call-card__role">${esc(c.role)}</p></div>
+        </div>
+        <p class="call-card__short">${esc(c.short)}</p>
+        <p class="call-card__for">${esc(c.callFor)}</p>
+        <div class="call-card__actions">
+          <a class="btn btn--copper" href="tel:${c.href}" data-call-direct>Позвонить<span class="call-card__num">${esc(c.phone)}</span></a>
+          <a class="btn btn--ghost call-card__wa" href="${c.wa}" target="_blank" rel="noopener" data-call-direct aria-label="Написать ${esc(c.name)} в WhatsApp">WhatsApp</a>
+        </div>
+      </article>`).join('\n')}
+    </div>
+  </div>
+</dialog>`;
+
+const teamCards = () => `<div class="team-grid">
+${contactList.map((c) => `  <article class="team-card">
+    <div class="team-card__head">
+      <span class="call-card__ava" aria-hidden="true">${esc(c.initials)}</span>
+      <div><h3 class="team-card__name">${esc(c.name)}</h3><p class="team-card__role">${esc(c.role)}</p></div>
+    </div>
+    <p class="team-card__about">${esc(c.about)}</p>
+    <p class="team-card__for">${esc(c.callFor)}</p>
+    <div class="team-card__actions">
+      <a class="btn btn--copper" href="tel:${c.href}" data-call-direct>${esc(c.phone)}</a>
+      <a class="btn btn--ghost" href="${c.wa}" target="_blank" rel="noopener" data-call-direct>WhatsApp</a>
+    </div>
+  </article>`).join('\n')}
+</div>`;
+
+const callLinks = () => contactList.map((c) => `<a href="tel:${c.href}" data-call-direct>${esc(c.name)} · ${esc(c.phone)}</a>`).join('\n        ');
+
 const ticker = () => {
   const row = `<div class="ticker__row">${professions.map((p) => `<span class="ticker__item">${esc(p.name)}</span>`).join('')}</div>`;
   return `<div class="ticker" aria-hidden="true"><div class="ticker__track" data-ticker>${row}${row}</div></div>`;
@@ -533,6 +577,9 @@ const tokenMap = {
   '{{ORDER_MODAL}}': '',
   '{{SHIFT_HERO}}': read('layout/shift-hero.html').trim(),
   '{{TICKER}}': ticker(),
+  '{{CALL_MODAL}}': callModal(),
+  '{{TEAM_CARDS}}': teamCards(),
+  '{{CALL_LINKS}}': callLinks(),
   '{{STAT_STAFF}}': String(site.stats.staff),
   '{{STAT_STAFF_FMT}}': site.stats.staff.toLocaleString('ru-RU'),
   '{{STAT_PROVIDED}}': String(site.stats.provided),
