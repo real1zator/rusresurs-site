@@ -1287,3 +1287,237 @@ html.snap-home .rev-card {
 
   .plan-progress { transition: none; }
 }
+
+/* ---------- контакты: выбор «кому позвонить» и карточки команды ---------- */
+
+.call-modal {
+  width: min(760px, calc(100vw - 28px));
+  background: #14120e;
+  color: var(--paper);
+  border-color: rgba(240, 180, 71, 0.3);
+}
+
+.call-modal .modal__close {
+  color: var(--paper);
+  border-color: rgba(236, 229, 215, 0.3);
+}
+
+.call-modal .modal__close:hover {
+  background: var(--copper-2);
+  color: #17130d;
+}
+
+.call-modal .modal__title {
+  color: var(--paper);
+}
+
+.call-modal .modal__lead {
+  color: rgba(236, 229, 215, 0.66);
+}
+
+.call-modal .modal__kicker {
+  color: var(--copper-2);
+}
+
+.call-cards,
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.call-card,
+.team-card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid rgba(240, 180, 71, 0.28);
+  background: rgba(236, 229, 215, 0.04);
+  transition: border-color 0.25s var(--ease), background 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.call-card:hover,
+.team-card:hover {
+  border-color: var(--copper-2);
+  background: rgba(240, 180, 71, 0.08);
+}
+
+.call-card__head,
+.team-card__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.call-card__ava {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--copper-2), var(--copper));
+  color: #17130d;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 650;
+}
+
+.call-card__ava::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid rgba(240, 180, 71, 0.7);
+  border-radius: 50%;
+  animation: phoneRing 3s ease-out infinite;
+}
+
+.call-card__name,
+.team-card__name {
+  margin: 0;
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.call-card__role,
+.team-card__role {
+  margin: 4px 0 0;
+  color: var(--copper-2);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.call-card__short {
+  margin: 0;
+  color: var(--paper);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.call-card__for,
+.team-card__for {
+  margin: 0;
+  color: rgba(236, 229, 215, 0.66);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.call-card__actions,
+.team-card__actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.call-card__actions .btn {
+  min-height: 48px;
+  padding-inline: 14px;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.call-card__num {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+  text-transform: none;
+}
+
+.call-card .btn--ghost,
+.team-card .btn--ghost {
+  border-color: rgba(236, 229, 215, 0.34);
+  color: var(--paper);
+}
+
+.call-card .btn--ghost:hover,
+.team-card .btn--ghost:hover {
+  border-color: var(--copper-2);
+  background: transparent;
+  color: var(--copper-2);
+}
+
+.team-card {
+  gap: 14px;
+  padding: clamp(20px, 2.4vw, 30px);
+  background: #14120e;
+  color: var(--paper);
+}
+
+.team-card__about {
+  margin: 0;
+  color: var(--paper);
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.team-card__actions .btn {
+  min-height: 52px;
+}
+
+.contact-row__phones {
+  display: grid;
+  gap: 6px;
+}
+
+.footer__phones {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.footer__phones a {
+  color: var(--paper);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.footer__phones a:hover {
+  color: var(--copper-2);
+}
+
+@media (max-width: 700px) {
+  .call-cards,
+  .team-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .call-card {
+    padding: 14px;
+    gap: 8px;
+  }
+
+  .call-card__for {
+    font-size: 13px;
+  }
+
+  .call-modal .modal__box {
+    padding: 22px 16px 18px;
+  }
+
+  .call-modal .modal__lead {
+    margin-bottom: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .call-card__ava::after { animation: none; }
+}
+
+.call-modal .modal__box {
+  background: #14120e;
+  border-color: rgba(240, 180, 71, 0.3);
+}
+
+.call-modal .modal__title {
+  font-size: clamp(28px, 3.4vw, 42px);
+}

@@ -56,5 +56,31 @@
     }, { threshold: 0.15 });
     imgs.forEach((img) => io.observe(img));
   }
-})();
 
+  /* ---------- «Кому позвонить?»: любой tel-линк открывает выбор контакта ---------- */
+  const callModal = document.getElementById('call-modal');
+  if (callModal) {
+    let opener = null;
+    const closeCall = () => {
+      if (typeof callModal.close === 'function') callModal.close();
+      else callModal.removeAttribute('open');
+    };
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href^="tel:"]');
+      if (!link || link.hasAttribute('data-call-direct') || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      opener = link;
+      if (typeof callModal.showModal === 'function') callModal.showModal();
+      else callModal.setAttribute('open', '');
+      document.body.classList.add('modal-open');
+      callModal.querySelector('[data-close]')?.focus({ preventScroll: true });
+    });
+    callModal.querySelectorAll('[data-close]').forEach((btn) => btn.addEventListener('click', closeCall));
+    callModal.addEventListener('click', (e) => { if (e.target === callModal) closeCall(); });
+    callModal.addEventListener('close', () => {
+      document.body.classList.remove('modal-open');
+      opener?.focus({ preventScroll: true });
+    });
+    callModal.querySelectorAll('a[data-call-direct]').forEach((a) => a.addEventListener('click', () => { if (a.target !== '_blank') closeCall(); }));
+  }
+})();
