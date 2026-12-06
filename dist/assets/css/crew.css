@@ -902,3 +902,172 @@
     animation: none !important;
   }
 }
+
+/* ---------- header: live phone, living buttons, animated brand ---------- */
+
+.header__phone {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+}
+
+.header__phone-ico {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(240, 180, 71, 0.45);
+  border-radius: 50%;
+  color: var(--copper-2);
+  background: rgba(216, 149, 47, 0.08);
+  transition: background 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.header__phone-ico svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* пульсирующее кольцо вокруг иконки */
+.header__phone-ico::before,
+.header__phone-ico::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid rgba(240, 180, 71, 0.75);
+  animation: phoneRing 3s ease-out infinite;
+  pointer-events: none;
+}
+
+.header__phone-ico::after {
+  animation-delay: 1.5s;
+}
+
+@keyframes phoneRing {
+  0% { transform: scale(1); opacity: 0.85; }
+  70%, 100% { transform: scale(1.85); opacity: 0; }
+}
+
+/* «печатающиеся» точки внутри пузыря */
+.header__phone-dots {
+  position: absolute;
+  display: flex;
+  gap: 2.5px;
+  transform: translateY(-1px);
+}
+
+.header__phone-dots i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: phoneDots 1.6s ease-in-out infinite;
+}
+
+.header__phone-dots i:nth-child(2) { animation-delay: 0.22s; }
+.header__phone-dots i:nth-child(3) { animation-delay: 0.44s; }
+
+@keyframes phoneDots {
+  0%, 55%, 100% { transform: translateY(0); opacity: 0.45; }
+  22% { transform: translateY(-2.5px); opacity: 1; }
+}
+
+.header__phone:hover .header__phone-ico {
+  border-color: var(--copper-2);
+  background: rgba(216, 149, 47, 0.2);
+}
+
+.header__phone:hover .header__phone-num {
+  color: var(--copper-2);
+}
+
+.header__phone-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.header__phone-num {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.015em;
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.25s var(--ease);
+}
+
+.header__phone-note {
+  margin-top: 3px;
+  color: rgba(236, 229, 215, 0.52);
+  font-size: 10px;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1280px) {
+  .header__phone-note { display: none; }
+}
+
+@media (max-width: 700px) {
+  .header__phone-text { display: none; }
+  .header__actions { gap: 12px; }
+}
+
+/* ---------- кнопки: блик пробегает сам, без наведения ---------- */
+
+.btn--copper:not(:hover)::after {
+  animation: btnIdleShine 4.8s ease-in-out infinite;
+}
+
+@keyframes btnIdleShine {
+  0%, 58% { transform: translateX(-130%); }
+  86%, 100% { transform: translateX(130%); }
+}
+
+/* ---------- логотип: золотой блик по буквам, свечение знака ---------- */
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .brand__name {
+    background: linear-gradient(105deg, var(--paper) 38%, #f7cd76 50%, var(--paper) 62%);
+    background-size: 260% 100%;
+    background-position: 115% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: brandShine 7s ease-in-out infinite;
+  }
+}
+
+@keyframes brandShine {
+  0%, 52% { background-position: 115% 0; }
+  82%, 100% { background-position: -65% 0; }
+}
+
+.brand__mark {
+  animation: brandMarkGlow 7s ease-in-out infinite;
+}
+
+@keyframes brandMarkGlow {
+  0%, 52%, 100% { filter: none; }
+  67% { filter: brightness(1.14) drop-shadow(0 0 9px rgba(240, 180, 71, 0.7)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header__phone-ico::before,
+  .header__phone-ico::after,
+  .header__phone-dots i,
+  .btn--copper:not(:hover)::after,
+  .brand__name,
+  .brand__mark {
+    animation: none !important;
+  }
+
+  .brand__name {
+    color: var(--paper);
+  }
+}
