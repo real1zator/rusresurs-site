@@ -115,22 +115,14 @@
         </label>
         <label class="check">
           <input type="checkbox" name="consent" required>
-          <span>Понимаю, что форма готовит черновик в браузере</span>
+          <span>Согласен на обработку персональных данных по <a href="privacy.html">политике конфиденциальности</a></span>
         </label>
         <div class="form__actions">
-          <button class="btn btn--copper" type="submit">Подготовить черновик</button>
+          <button class="btn btn--copper" type="submit">Отправить менеджерам</button>
 
         </div>
       </form>
-      <div class="form-success" data-success hidden role="status" aria-live="polite">
-        <p class="form-success__mark">Черновик готов</p>
-      <p class="form-success__text" data-success-text>Данные остались в этой вкладке.</p>
-      <textarea class="field__input" data-draft-text aria-label="Текст черновика" readonly rows="6"></textarea>
-      <div class="form-success__actions">
-        <button class="btn btn--copper" type="button" data-copy-draft>Скопировать текст</button>
-      </div>
-      <p data-draft-note role="status"></p>
-      </div>
+{{SEND_PANEL}}
     </div>
   </div>
 </section>

@@ -732,10 +732,10 @@ const pages = [
     nav: 'vacancies', bodyClass: 'page-vacancies', og: 'forklift.jpg',
   },
   {
-    file: 'reviews.html', layout: 'reviews.html',
-    title: 'Отзывы и кейсы клиентов — РусРесурс',
-    desc: 'Как мы закрывали смены на автозаводе, агрохолдинге, стройке и пищевом производстве. Отзывы руководителей и разбор проектов.',
-    nav: 'reviews', bodyClass: 'page-reviews', og: 'case-1.jpg',
+    file: 'cases.html', layout: 'cases.html',
+    title: 'Кейсы: как РусРесурс закрывал смены на заводе, в агро и на стройке',
+    desc: 'Как мы закрывали смены на автозаводе, агрохолдинге, стройке и пищевом производстве: задача, решение и результат.',
+    nav: 'cases', bodyClass: 'page-reviews', og: 'case-1.jpg',
   },
   {
     file: 'blog.html', layout: 'blog.html',
@@ -791,6 +791,7 @@ const tokenMap = {
   '{{ORDER_MODAL}}': '',
   '{{SHIFT_HERO}}': read('layout/shift-hero.html').trim(),
   '{{TICKER}}': ticker(),
+  '{{SEND_PANEL}}': sendPanel(),
   '{{LANDING_LINKS}}': landingLinks(),
   '{{BODY_START}}': bodyStart,
   '{{CALL_MODAL}}': callModal(),

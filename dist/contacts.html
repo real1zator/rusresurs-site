@@ -70,7 +70,7 @@
         </button>
         <div class="nav__menu">
           <a href="about.html" data-page="about.html">О компании</a>
-          <a href="reviews.html" data-page="reviews.html">Отзывы и кейсы</a>
+          <a href="cases.html" data-page="cases.html">Кейсы</a>
           <a href="blog.html" data-page="blog.html">Блог</a>
           <a href="faq.html" data-page="faq.html">Вопросы и ответы</a>
         </div>
@@ -262,22 +262,49 @@
         </label>
         <label class="check">
           <input type="checkbox" name="consent" required>
-          <span>Понимаю, что форма готовит черновик в браузере</span>
+          <span>Согласен на обработку персональных данных по <a href="privacy.html">политике конфиденциальности</a></span>
         </label>
         <div class="form__actions">
-          <button class="btn btn--copper" type="submit">Подготовить черновик</button>
+          <button class="btn btn--copper" type="submit">Отправить менеджерам</button>
 
         </div>
       </form>
-      <div class="form-success" data-success hidden role="status" aria-live="polite">
-        <p class="form-success__mark">Черновик готов</p>
-      <p class="form-success__text" data-success-text>Данные остались в этой вкладке.</p>
-      <textarea class="field__input" data-draft-text aria-label="Текст черновика" readonly rows="6"></textarea>
-      <div class="form-success__actions">
-        <button class="btn btn--copper" type="button" data-copy-draft>Скопировать текст</button>
-      </div>
-      <p data-draft-note role="status"></p>
-      </div>
+
+<div class="form-success" data-success hidden role="status" aria-live="polite">
+  <p class="form-success__mark" data-success-mark>Заявка собрана</p>
+  <p class="form-success__text" data-success-text>Отправьте заявку менеджерам — текст уже подставлен. Нажмите «Отправить всем» или выберите получателя.</p>
+  <div class="send-channels" data-send-channels>
+    <div class="send-targets">
+      <a class="send-target send-target--wa" data-send-kind="wa" data-to="79992558133" target="_blank" rel="noopener">
+        <span class="send-target__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg></span>
+        <span class="send-target__txt"><b>Игнат</b><i>WhatsApp · Директор</i></span>
+        <span class="send-target__ok" aria-hidden="true">✓</span>
+      </a>
+      <a class="send-target send-target--wa" data-send-kind="wa" data-to="79527911919" target="_blank" rel="noopener">
+        <span class="send-target__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg></span>
+        <span class="send-target__txt"><b>Юрий</b><i>WhatsApp · Менеджер</i></span>
+        <span class="send-target__ok" aria-hidden="true">✓</span>
+      </a>
+      <a class="send-target send-target--tg" data-send-kind="tg" data-to="northwest65" target="_blank" rel="noopener">
+        <span class="send-target__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tg"/></svg></span>
+        <span class="send-target__txt"><b>@northwest65</b><i>Telegram · Игнат</i></span>
+        <span class="send-target__ok" aria-hidden="true">✓</span>
+      </a>
+      <a class="send-target send-target--tg" data-send-kind="tg" data-to="real1zator39" target="_blank" rel="noopener">
+        <span class="send-target__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tg"/></svg></span>
+        <span class="send-target__txt"><b>@real1zator39</b><i>Telegram · Юрий</i></span>
+        <span class="send-target__ok" aria-hidden="true">✓</span>
+      </a>
+    </div>
+    <button class="btn btn--copper send-all" type="button" data-send-all>Отправить всем</button>
+  </div>
+  <textarea class="field__input" data-draft-text aria-label="Текст заявки" readonly rows="6"></textarea>
+  <div class="form-success__actions">
+    <button class="btn btn--ghost" type="button" data-copy-draft>Скопировать текст</button>
+    
+  </div>
+  <p data-draft-note role="status"></p>
+</div>
     </div>
   </div>
 </section>
@@ -385,7 +412,7 @@
       <nav class="footer__col" aria-label="Компания">
         <p class="footer__title">Компания</p>
         <a href="about.html">О компании</a>
-        <a href="reviews.html">Отзывы и кейсы</a>
+        <a href="cases.html">Кейсы</a>
         <a href="vacancies.html">Вакансии</a>
         <a href="podrabotka-v-kaliningrade.html">Подработка в Калининграде</a>
         <a href="kadrovoe-agentstvo-kaliningrad.html">Кадровое агентство в Калининграде</a>
@@ -410,8 +437,6 @@
         </div>
       </div>
     </div>
-
-    <p class="footer__demo">Демонстрационная версия. Контакты, вакансии и примеры работ требуют подтверждения.</p>
     <div class="footer__bottom">
       <p>© 2026 ООО «РусРесурс». Все права защищены.</p>
       <p class="footer__req">ИНН и ОГРН — по запросу</p>
