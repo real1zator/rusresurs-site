@@ -30,6 +30,11 @@
       item.addEventListener('click', (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
         if (item.matches('button')) return;
+        if (item.getAttribute('aria-current') === 'page') {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
         moveTo(item, true);
         e.preventDefault();
         const href = item.getAttribute('href');
