@@ -15,9 +15,20 @@
       rate: consoleEl.querySelector('[data-station-rate]'),
     };
 
+    const nodeSets = Array.from(consoleEl.querySelectorAll('.shift-console__plan')).map((svg) => Array.from(svg.querySelectorAll('.plan-node')));
+    const mark = (index) => {
+      nodeSets.forEach((nodes) => nodes.forEach((node, i) => {
+        node.classList.toggle('is-on', i === index);
+        node.classList.toggle('is-done', i < index);
+      }));
+      consoleEl.style.setProperty('--step', index);
+    };
+    mark(Math.max(0, stations.findIndex((item) => item.classList.contains('is-active'))));
+
     const activate = (button) => {
       if (!button || button.classList.contains('is-active')) return;
       stations.forEach((item) => item.classList.toggle('is-active', item === button));
+      mark(stations.indexOf(button));
       if (fields.kicker) fields.kicker.textContent = button.dataset.kicker || '';
       if (fields.title) fields.title.textContent = button.dataset.title || '';
       if (fields.text) fields.text.textContent = button.dataset.text || '';

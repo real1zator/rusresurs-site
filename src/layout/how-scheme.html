@@ -31,6 +31,10 @@
 
       <path class="plan-route" d="M192 74L235 52L405 52L448 74L533 74L533 326L192 326"/>
       <path class="plan-flow" d="M192 74L235 52L405 52L448 74L533 74L533 326L192 326"/>
+      <g class="plan-packets">
+        <circle r="4.5"><animateMotion dur="7s" repeatCount="indefinite" path="M192 74L235 52L405 52L448 74L533 74L533 326L192 326"/></circle>
+        <circle r="4.5"><animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite" path="M192 74L235 52L405 52L448 74L533 74L533 326L192 326"/></circle>
+      </g>
 
       <g class="plan-node">
         <rect x="22" y="42" width="170" height="64" rx="2"/>
@@ -99,6 +103,12 @@
       </g>
       <path class="plan-mobile-flow" d="M42 42V338"/>
       <path class="plan-mobile-flow plan-mobile-flow--bus" d="M560 42V338"/>
+      <path class="plan-progress" pathLength="100" d="M42 42V338"/>
+      <g class="plan-packets">
+        <circle r="5"><animateMotion dur="3.2s" repeatCount="indefinite" path="M42 42V338"/></circle>
+        <circle r="4"><animateMotion dur="3.2s" begin="-1.6s" repeatCount="indefinite" path="M560 338C612 292 612 88 560 42"/></circle>
+        <circle r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite" path="M516 190H560"/></circle>
+      </g>
 
       <g class="plan-node plan-node--mobile">
         <rect x="86" y="14" width="430" height="56" rx="2"/>
