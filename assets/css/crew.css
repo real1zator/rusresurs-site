@@ -1106,3 +1106,184 @@ html.snap-home :is(
 html.snap-home .rev-card {
   scroll-snap-align: none;
 }
+
+/* ---------- живая схема: активный узел, пакеты, прогресс ---------- */
+
+.plan-node rect,
+.plan-node-title,
+.plan-node-status {
+  transition: fill 0.4s var(--ease), stroke 0.4s var(--ease);
+}
+
+.plan-node.is-done rect {
+  stroke: rgba(240, 180, 71, 0.62);
+}
+
+.plan-node.is-done .plan-node-status {
+  fill: rgba(240, 180, 71, 0.95);
+}
+
+.plan-node.is-on rect {
+  fill: rgba(216, 149, 47, 0.16);
+  stroke: #f6ca72;
+  filter: drop-shadow(0 0 9px rgba(240, 180, 71, 0.55));
+  animation: nodeBreath 2.4s ease-in-out infinite;
+}
+
+.plan-node.is-on .plan-node-title {
+  fill: #fff4d6;
+}
+
+.plan-node.is-on .plan-node-status {
+  fill: #f6ca72;
+  animation: statusBlink 1.2s steps(2, jump-none) infinite;
+}
+
+@keyframes nodeBreath {
+  0%, 100% { fill: rgba(216, 149, 47, 0.1); }
+  50% { fill: rgba(216, 149, 47, 0.24); }
+}
+
+@keyframes statusBlink {
+  50% { opacity: 0.35; }
+}
+
+.plan-packets circle {
+  fill: #fff1c8;
+  filter: drop-shadow(0 0 6px rgba(240, 180, 71, 1)) drop-shadow(0 0 14px rgba(240, 180, 71, 0.7));
+}
+
+.plan-progress {
+  fill: none;
+  stroke: #f6ca72;
+  stroke-width: 3;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--step, 0) * 25);
+  filter: drop-shadow(0 0 6px rgba(240, 180, 71, 0.9));
+  transition: stroke-dashoffset 0.7s var(--ease);
+}
+
+.plan-core rect {
+  animation: coreGlow 3.4s ease-in-out infinite;
+}
+
+.plan-core circle {
+  animation: statusBlink 1.4s steps(2, jump-none) infinite;
+}
+
+.plan-core circle:last-of-type {
+  animation-delay: 0.7s;
+}
+
+.plan-core-scan {
+  stroke-dasharray: 22 126;
+  animation: coreScan 2.6s linear infinite;
+}
+
+@keyframes coreGlow {
+  0%, 100% { filter: none; }
+  50% { filter: drop-shadow(0 0 10px rgba(240, 180, 71, 0.5)); }
+}
+
+@keyframes coreScan {
+  from { stroke-dashoffset: 22; }
+  to { stroke-dashoffset: -126; }
+}
+
+.station.is-active {
+  animation: stationPulse 2s ease-out infinite;
+}
+
+@keyframes stationPulse {
+  0% { box-shadow: 0 0 0 0 rgba(240, 180, 71, 0.55), 0 0 32px rgba(240, 180, 71, 0.5); }
+  100% { box-shadow: 0 0 0 16px rgba(240, 180, 71, 0), 0 0 32px rgba(240, 180, 71, 0.5); }
+}
+
+/* ---------- логотип: молния пробегает по названию ---------- */
+
+.brand__name {
+  position: relative;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .brand__name {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: var(--paper);
+    animation: brandFlash 6.5s linear infinite;
+  }
+}
+
+.brand__bolt {
+  position: absolute;
+  left: -4px;
+  top: -30%;
+  width: calc(100% + 8px);
+  height: 160%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.brand__bolt path {
+  stroke: #fff6d8;
+  stroke-width: 1.7;
+  stroke-dasharray: 0.16 1.2;
+  stroke-dashoffset: 0.16;
+  opacity: 0;
+  filter: drop-shadow(0 0 3px #f0b447) drop-shadow(0 0 8px rgba(240, 180, 71, 0.9));
+  vector-effect: non-scaling-stroke;
+  animation: boltRun 6.5s linear infinite;
+}
+
+.brand__bolt .bolt-b {
+  stroke-width: 1.2;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 0;
+  animation-name: boltBranch;
+}
+
+@keyframes boltRun {
+  0%, 56% { stroke-dashoffset: 0.16; opacity: 0; }
+  57% { opacity: 1; }
+  66% { opacity: 1; }
+  67%, 100% { stroke-dashoffset: -1.04; opacity: 0; }
+}
+
+@keyframes boltBranch {
+  0%, 59% { opacity: 0; }
+  60%, 61% { opacity: 1; }
+  62% { opacity: 0.1; }
+  63% { opacity: 0.9; }
+  65%, 100% { opacity: 0; }
+}
+
+@keyframes brandFlash {
+  0%, 56% { color: var(--paper); text-shadow: none; }
+  60% { color: #fff8e0; text-shadow: 0 0 10px rgba(240, 180, 71, 0.95), 0 0 22px rgba(240, 180, 71, 0.6); }
+  64% { color: var(--paper); text-shadow: none; }
+  66% { color: #fff8e0; text-shadow: 0 0 8px rgba(240, 180, 71, 0.8); }
+  72%, 100% { color: var(--paper); text-shadow: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-packets,
+  .brand__bolt { display: none; }
+
+  .plan-node.is-on rect,
+  .plan-node.is-on .plan-node-status,
+  .plan-core rect,
+  .plan-core circle,
+  .plan-core-scan,
+  .station.is-active,
+  .brand__name {
+    animation: none !important;
+  }
+
+  .plan-progress { transition: none; }
+}
