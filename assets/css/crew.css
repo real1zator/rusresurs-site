@@ -1344,7 +1344,8 @@ html.snap-home .rev-card {
   overflow: hidden;
   border: 1px solid rgba(240, 180, 71, 0.26);
   border-radius: 22px;
-  background:
+  background-color: #14120e;
+  background-image:
     radial-gradient(120% 90% at 100% 0%, rgba(240, 180, 71, 0.13), transparent 60%),
     linear-gradient(180deg, rgba(236, 229, 215, 0.06), rgba(236, 229, 215, 0.02));
   color: var(--paper);
@@ -1750,5 +1751,66 @@ html.snap-home .rev-card {
   .pcard__ico {
     width: 42px;
     font-size: 20px;
+  }
+}
+
+/* ---------- крупнее цифры ---------- */
+
+.pcard__call-num {
+  font-size: 19px;
+}
+
+.pcard--lg .pcard__call-num {
+  font-size: 22px;
+}
+
+.pcard__call {
+  min-height: 58px;
+}
+
+.pcard__ico {
+  height: 58px;
+}
+
+.shift-hero--console .shift-hero__metrics dt {
+  font-size: clamp(32px, 3.2vw, 52px);
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+}
+
+.shift-hero--console .shift-hero__metrics dd {
+  margin-top: 9px;
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .pcard__call-num {
+    font-size: 15.5px;
+  }
+
+  .pcard__call,
+  .pcard__ico {
+    min-height: 54px;
+    height: 54px;
+  }
+
+  .shift-hero--console .shift-hero__metrics dt {
+    font-size: 28px;
+  }
+
+  .shift-hero--console .shift-hero__metrics dd {
+    margin-top: 7px;
+    font-size: 9.5px;
+    line-height: 1.3;
+  }
+}
+
+@media (max-width: 380px) {
+  .pcard__call-num {
+    font-size: 13.5px;
+  }
+
+  .shift-hero--console .shift-hero__metrics dt {
+    font-size: 24px;
   }
 }
