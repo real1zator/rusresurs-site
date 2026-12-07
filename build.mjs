@@ -927,6 +927,7 @@ for (const a of articles) urls.push(`  <url><loc>${site.url}/blog-${a.slug}.html
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /offline.html\nDisallow: /404.html\n\nSitemap: ${site.url}/sitemap.xml\n`);
 if (seo.indexNowKey) fs.writeFileSync(path.join(dist, `${seo.indexNowKey}.txt`), seo.indexNowKey);
+fs.writeFileSync(path.join(dist, 'yandex_8484e0442e71bf24.html'), '<html>\n\t<head>\n\t\t<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n\t</head>\n\t<body>Verification: 8484e0442e71bf24</body>\n</html>');
 fs.writeFileSync(path.join(dist, '.nojekyll'), '');
 
 console.log(`Built ${pages.length} pages + ${articles.length} articles into dist/`);
