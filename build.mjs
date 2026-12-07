@@ -435,7 +435,7 @@ const jsonld = JSON.stringify({
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Калининград',
-    streetAddress: 'Московский проспект, 44, БЦ «Балтийский», 7 этаж, офис 702',
+    streetAddress: 'Московский проспект, 40, БЦ «Балтийский», 7 этаж, офис 702',
     addressRegion: 'Калининградская область',
     addressCountry: 'RU',
   },
@@ -464,7 +464,7 @@ const orgNode = {
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Калининград',
-    streetAddress: 'Московский проспект, 44, БЦ «Балтийский», 7 этаж, офис 702',
+    streetAddress: 'Московский проспект, 40, БЦ «Балтийский», 7 этаж, офис 702',
     addressRegion: 'Калининградская область',
     addressCountry: 'RU',
   },
@@ -751,8 +751,8 @@ const pages = [
   },
   {
     file: 'contacts.html', layout: 'contacts.html',
-    title: 'Контакты — Калининград, Московский проспект, 44 | РусРесурс',
-    desc: 'Офис в БЦ «Балтийский», Московский проспект, 44, 7 этаж, офис 702. Телефон, email, WhatsApp, Telegram, форма заявки.',
+    title: 'Контакты — Калининград, Московский проспект, 40 | РусРесурс',
+    desc: 'Офис в БЦ «Балтийский», Московский проспект, 40, 7 этаж, офис 702. Телефон, email, WhatsApp, Telegram, форма заявки.',
     nav: 'contacts', bodyClass: 'page-contacts', og: 'office.jpg', jsonld: true,
   },
   {
